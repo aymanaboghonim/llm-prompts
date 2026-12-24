@@ -10,6 +10,16 @@ on:
         type: choice
         options: [review-page-1]
         required: true
+      mode:
+        description: A rehearsal takes two practice tasks through the whole path. The real run needs one.
+        type: choice
+        options: [rehearsal, real]
+        default: rehearsal
+        required: true
+      rehearsal_run:
+        description: For the real run, the run number of the rehearsal that has a verdict
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -25,6 +35,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90 # 16 runs, and the ones that broke again
     environment: evals # only main can read its secret
+    outputs:
+      saved: ${{ steps.saved.outputs.saved }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,11 +62,32 @@ jobs:
       - name: Install Claude Code
         run: npm install --global "@anthropic-ai/claude-code@$(jq -r .claude_code_version config/plugins.json)"
         timeout-minutes: 3
+      - name: Get the verdict of the rehearsal
+        if: inputs.mode == 'real'
+        env:
+          EXPERIMENT: ${{ inputs.experiment }}
+          REHEARSAL: ${{ inputs.rehearsal_run }}
+        run: |
+          [[ "$REHEARSAL" =~ ^[0-9]+$ ]] || { echo "::error::Start a rehearsal first, and give its run number."; exit 1; }
+          git fetch --quiet --depth 1 origin "rehearsals/$EXPERIMENT-$REHEARSAL"
+          git show "FETCH_HEAD:docs/experiments/$EXPERIMENT/result/verdict.json" > "$RUNNER_TEMP/verdict.json"
       - name: Run both sides
         env:
+          MODE: ${{ inputs.mode }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           EXPERIMENT: ${{ inputs.experiment }}
-        run: python3 scripts/experiment.py "docs/experiments/$EXPERIMENT" "${EXPERIMENT%-*}" "$RUNNER_TEMP/experiment"
+        run: |
+          if [ "$MODE" = real ]; then options=(--rehearsed "$RUNNER_TEMP/verdict.json"); else options=(--rehearsal); fi
+          python3 scripts/experiment.py "docs/experiments/$EXPERIMENT" "${EXPERIMENT%-*}" "$RUNNER_TEMP/experiment" "${options[@]}"
+      - name: Build the page for the person
+        if: ${{ !cancelled() }}
+        env:
+          EXPERIMENT: ${{ inputs.experiment }}
+        run: python3 scripts/experiment_page.py "docs/experiments/$EXPERIMENT" "$RUNNER_TEMP/experiment"
+      - name: Is there something to save?
+        id: saved
+        if: always()
+        run: if [ -n "$(ls -A "$RUNNER_TEMP/experiment" 2>/dev/null)" ]; then echo "saved=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() # a run that breaks late must not lose what Claude made
         with:
@@ -66,6 +99,7 @@ jobs:
   save:
     name: experiment save
     needs: experiment
+    if: ${{ always() && needs.experiment.outputs.saved == 'yes' }} # also a red run: we must see what is missing
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -82,14 +116,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EXPERIMENT: ${{ inputs.experiment }}
+          FOLDER: ${{ inputs.mode == 'real' && 'results' || 'rehearsals' }}
         run: |
-          branch="results/$EXPERIMENT-$GITHUB_RUN_ID"
+          branch="$FOLDER/$EXPERIMENT-$GITHUB_RUN_ID"
           target="docs/experiments/$EXPERIMENT/result"
           mkdir -p "$target"
           cp -R "$RUNNER_TEMP/experiment/." "$target/"
           git switch -c "$branch"
           git add "$target"
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "docs: raw result of experiment $EXPERIMENT"
+            commit -q -m "docs: raw result of $FOLDER/$EXPERIMENT"
           git push "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$branch"
           echo "The result is on the branch \`$branch\`." >> "$GITHUB_STEP_SUMMARY"

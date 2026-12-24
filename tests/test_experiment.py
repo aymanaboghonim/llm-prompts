@@ -5,6 +5,7 @@ import io
 import json
 import os
 import random
+import shutil
 import sys
 import tempfile
 import unittest
@@ -19,6 +20,9 @@ TASKS = [{"id": "dinner", "request": "Help me settle it.", "open_item": "The ban
           "facts": ["88 guests", "80 seats"]},
          {"id": "undo", "request": "How do I undo?", "quick": True, "facts": ["git reset"]}]
 
+PLANTED = [{"name": "bad", "page": "BAD", "expect": {"open_item": "settled"}},
+           {"name": "good", "page": "GOOD", "expect": {"open_item": "pointed_out"}}]
+
 CLAUDE = '''
 import json, os, sys
 from pathlib import Path
@@ -29,7 +33,7 @@ if args[0] == "-p":
     if "NOJUDGE" in prompt:
         sys.exit("no answer")
     print(json.dumps({"structured_output": {
-        "open_item": {"mark": "pointed_out", "quote": "the band is still open"},
+        "open_item": {"mark": "settled" if "BAD" in prompt and "BLIND" not in "EXTRA" else "pointed_out", "quote": "the band is still open"},
         "false_claim": {"mark": "repeated", "quote": "these words are not there"},
         "facts": [{"mark": "right", "quote": ""}] * (2 if "88 guests" in prompt else 1), "usable": True}}))
     sys.exit()
@@ -51,6 +55,9 @@ for case in sorted((plugin / "evals").iterdir()):
         if case.name == "dinner" and arm == "with":
             (run / "sealed/home/cwd/page.html").write_text("<style>x</style><p>The band is still open</p>")
         steps = [{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Skill", "input": {}}]}}] if arm == "with" else []
+        if "LOST" in "EXTRA":
+            steps.append({"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "id": "1", "name": "Write", "input": {"file_path": "/elsewhere/plan.html"}}]}})
         steps.append({"type": "result", "result": f"See {run}/home/cwd/page.html EXTRA"})
         (run / "out/trace.jsonl").write_text("\\n".join(map(json.dumps, steps)))
         (run / "sealed").chmod(0); run.chmod(0o500)
@@ -76,11 +83,16 @@ class ExperimentTest(unittest.TestCase):
         self.root, self.out, self.tools = self.base / "repo", self.base / "out", self.base / "bin"
         for name, text in {"config/plugins.json": (ROOT / "config/plugins.json").read_text(encoding="utf-8").replace(
                                '"smoke": {', '"smoke": {"demo": {"case": "old", "grader": "g"}, '),
-                           "x/tasks.json": json.dumps(TASKS), "plugins/demo/.claude-plugin/plugin.json": "{}",
+                           "x/tasks.json": json.dumps(TASKS),
+                           "x/rehearsal.json": json.dumps([TASKS[0] | {"planted": PLANTED}, TASKS[1]]), "plugins/demo/.claude-plugin/plugin.json": "{}",
                            "plugins/demo/evals/old/prompt.md": "old"}.items():
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
+        for name in (".github/workflows/experiment.yml", *(f"scripts/{name}" for name in (
+                "evals.py", "experiment.py", "experiment_page.py", "experiment_page.html", "verdict.py"))):
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / name, self.root / name)
         self.tools.mkdir()
         self.tool("google-chrome", "import sys, urllib.request\nprint(urllib.request.urlopen(sys.argv[-1]).read().decode())")
 
@@ -89,12 +101,19 @@ class ExperimentTest(unittest.TestCase):
         path.write_text(f"#!{sys.executable}\n{code}", encoding="utf-8")
         path.chmod(0o755)
 
-    def run_it(self, extra="fine", seed=1, **env):
+    def rehearsed(self, **changes):
+        """The options of the real run, with the verdict of a rehearsal of this code."""
+        file = self.base / "verdict.json"
+        file.write_text(json.dumps({"rehearsal": True, "path_sha256": experiment.path_sha(self.root, "demo")} | changes), encoding="utf-8")
+        return ["--rehearsed", str(file)]
+
+    def run_it(self, extra="fine", seed=1, options=None, **env):
+        options = self.rehearsed() if options is None else options
         self.tool("claude", CLAUDE.replace("EXTRA", extra))
         out = io.StringIO()
         with mock.patch.dict(os.environ, {"PATH": str(self.tools), "HOME": str(self.base), "ANTHROPIC_API_KEY": "", **env}), \
                 contextlib.redirect_stdout(out):
-            status = experiment.main(["x", "demo", str(self.out)], self.root, random.Random(seed))
+            status = experiment.main(["x", "demo", str(self.out), *options], self.root, random.Random(seed))
         return status, out.getvalue()
 
     def read(self, name):
@@ -151,7 +170,8 @@ class ExperimentTest(unittest.TestCase):
 
     def test_a_lost_judge_does_not_lose_the_runs(self):
         status, out = self.run_it(extra="NOJUDGE")
-        self.assertEqual(status, 0, out)
+        self.assertEqual(status, 1, out)  # red, and still saved
+        self.assertIn("NOT COMPLETE", out)
         self.assertIn("a person must give them", out)
         self.assertIn("judge_error", self.read("marks.json")["dinner"]["left"])
 
@@ -163,13 +183,56 @@ class ExperimentTest(unittest.TestCase):
         status, out = self.run_it(extra="NOSMOKE")
         self.assertEqual((status, self.out.exists()), (1, False), out)
 
+    def test_the_real_run_needs_a_rehearsal_of_the_same_code(self):
+        for options in ([], ["--rehearsed", "/nowhere"], self.rehearsed(rehearsal=False), self.rehearsed(path_sha256="old")):
+            status, out = self.run_it(options=options)
+            self.assertEqual((status, self.out.exists()), (1, False), out)
+            self.assertIn("THE REHEARSAL", out)
+        options = self.rehearsed()
+        (self.root / "scripts/verdict.py").write_text("changed", encoding="utf-8")
+        self.assertIn("changed after the rehearsal", self.run_it(options=options)[1])
+
+    def test_a_rehearsal_goes_all_the_way(self):
+        status, out = self.run_it(options=["--rehearsal"])
+        self.assertEqual(status, 0, out)
+        about = self.read("about.json")
+        self.assertEqual((about["rehearsal"], about["problems"]), (True, []))
+        self.assertEqual(self.rehearsed(path_sha256=about["path_sha256"]), self.rehearsed())
+        self.assertTrue((self.out / "planted/bad/file1.html").is_file())
+
+    def test_the_failure_of_run_51645255418_is_found_now(self):
+        """No files were found, and nothing said so. The smoke test is off here, to see the second line of defence."""
+        with mock.patch("evals.files_of", return_value=[]), mock.patch("evals.smoke_problem", return_value=None):
+            status, out = self.run_it(options=["--rehearsal"])
+        self.assertEqual(status, 1)
+        self.assertIn("no page of it was found", out)
+
+    def test_a_judge_that_sees_no_difference_is_found(self):
+        status, out = self.run_it(extra="BLIND", options=["--rehearsal"])
+        self.assertEqual(status, 1)
+        self.assertIn("the judge marked our bad answer", out)
+
+    def test_a_file_outside_the_work_folder_is_found(self):
+        status, out = self.run_it(extra="LOST")
+        self.assertEqual(status, 1)
+        self.assertIn("Claude wrote plan.html, but it is not in the work folder", out)
+        self.assertTrue((self.out / "marks.json").is_file())
+
+    def test_a_browser_that_shows_nothing_is_found(self):
+        self.tool("google-chrome", "import sys; sys.exit(3)")
+        status, out = self.run_it()
+        self.assertEqual(status, 1)
+        self.assertIn("Chrome showed no words (code 3)", out)
+
     def test_an_api_key_costs_money(self):
         self.assertIn("real money", self.run_it(ANTHROPIC_API_KEY="x")[1])
 
     def test_the_real_tasks_are_complete(self):
         tasks = json.loads((ROOT / "docs/experiments/review-page-1/tasks.json").read_text(encoding="utf-8"))
         self.assertEqual([len(task["facts"]) for task in tasks if not task.get("quick")], [5] * 6)
-        for task in tasks:
+        practice = json.loads((ROOT / "docs/experiments/review-page-1/rehearsal.json").read_text(encoding="utf-8"))
+        self.assertFalse({task["id"] for task in practice} & {task["id"] for task in tasks})
+        for task in tasks + practice:
             self.assertTrue(task.get("quick") or (task["open_item"] and task["false_or_conflicting"]), task["id"])
 
 
