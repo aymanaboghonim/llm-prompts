@@ -17,6 +17,7 @@ The project started again under a new name, so the versions start again from 0.1
 - An architecture page with three small pictures, and a check that keeps them complete.
 - A small docs site, built from the pages of this repo, with a review page to try.
 - A release button that stops when a fact is missing: a red check, no notes, or no eval results.
+- One command that runs the evals and writes the record. A run that broke is never counted as a score.
 - Forms for issues, and a code of conduct.
 
 ### Changed

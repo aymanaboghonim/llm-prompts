@@ -21,7 +21,15 @@ You should see a new run named Release on the [Actions page](https://github.com/
 
 ## The eval record
 
-The evals call a model, so a person decides when they run. The result goes into the repo in the pull request that prepares the release. The numbers here are invented:
+The evals start Claude many times on your own account, so a person decides when they run. You need Claude Code, signed in, and on Linux a sandbox: `sudo apt install bubblewrap socat`. Then, from the folder of the repo:
+
+```bash
+python3 scripts/evals.py 0.1.0
+```
+
+It says how many runs it will start, and waits for `yes`. You should see `Done` and the record. It writes one file, `docs/releases/0.1.0.json`. To undo, delete that file. The record goes into the repo in the pull request that prepares the release. A run that broke gets a score of 0 from the tool, which looks like a real result. So one broken run means no record, and the script says if the problem is your account, your computer or your limit.
+
+The numbers here are invented:
 
 ```json
 {
