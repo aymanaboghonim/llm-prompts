@@ -41,7 +41,7 @@ jobs:
 
   # On main only: the environment gives its secret to no other branch.
   live:
-    name: settings ${{ (github.event_name == 'push' || inputs.mode == 'apply') && 'apply' || 'check' }}
+    name: settings on main
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'aymanaboghonim/agent-groundwork'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
