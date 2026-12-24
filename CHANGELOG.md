@@ -14,6 +14,7 @@ The project started again under a new name, so the versions start again from 0.1
 - A check that blocks private names and never prints them.
 - Repo settings as code, with a weekly check.
 - A log of our own mistakes, and what stops each one.
+- An architecture page with two pictures, and a check that keeps them complete.
 - Forms for issues, and a code of conduct.
 
 ### Changed

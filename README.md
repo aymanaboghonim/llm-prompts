@@ -43,13 +43,13 @@ You should see `Successfully installed plugin`. Then try [the example](plugins/r
 | Repo settings as code | Keeps GitHub settings in a file, applies them after a merge, and tells you when someone changed them by hand | [Repo settings](docs/repo-settings.md) |
 | Pitfalls log | Our own mistakes, and what now stops each one | [Pitfalls](docs/pitfalls.md) |
 
-Each page also says what is not covered.
+Each page also says what is not covered. To see how the parts fit together, open the [architecture page](docs/architecture/README.md).
 
 ## What comes next
 
 | Version | Planned |
 | :-- | :-- |
-| 0.1 | The first tagged version of what is here, with an architecture page |
+| 0.1 | The first tagged version of what is here, with a small docs site |
 | 0.2 | Skills for the start of a project |
 | 0.3 | CI guards you can add to your own repo |
 | 0.4 | Safety tests for agents |

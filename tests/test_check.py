@@ -55,6 +55,18 @@ class Files(unittest.TestCase):
         self.assertEqual(check.check_json(self.root, [good]), [])
         self.assertEqual(len(check.check_json(self.root, [good, bad])), 1)
 
+    def test_architecture(self):
+        self.write("plugins/tool/.claude-plugin/plugin.json", "{}")
+        self.write(".github/workflows/ci.yml", WORKFLOW)
+        self.assertIn("missing", check.check_architecture(self.root, CONFIG)[0])
+        picture = "tool and ci.yml, in words\n```mermaid\nA[\"<b>tool</b>\"]\n{more}```\n"
+        self.write(CONFIG["architecture_file"], picture.format(more=""))
+        problems = check.check_architecture(self.root, CONFIG)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("ci.yml", problems[0])
+        self.write(CONFIG["architecture_file"], picture.format(more='B["<b>ci.yml</b>"]\n'))
+        self.assertEqual(check.check_architecture(self.root, CONFIG), [])
+
     def test_links(self):
         self.write("there.md", "x")
         good = self.write("a.md", "[a](there.md#part) [b](https://example.com) [c](#here)")
