@@ -24,7 +24,7 @@ These are the rules we follow ourselves.
 
 1. Make a branch named by its type, such as `fix/broken-link`. The types are `feat`, `fix`, `docs`, `ci`, `refactor`, `test` and `chore`.
 2. Run `make setup` once, and `make check` before you push. [What the checks do](docs/gates.md).
-3. Open a pull request and fill in the template. If it changes a workflow, a script or a setting, say the risk in plain words.
+3. Open a pull request and fill in the template. If it can open the repo, use a key or switch off a guard, say the risk in plain words. CI tells you when.
 4. The owner reviews it and merges it. Nobody pushes to `main`, and that includes the owner.
 
 A new part needs an example that people can copy, what they should see, how to undo it, and what was tested. Text or code from someone else needs its source and a licence that allows it.

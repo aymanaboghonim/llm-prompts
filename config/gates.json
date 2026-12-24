@@ -4,9 +4,10 @@
   "title_max_length": 72,
   "job_timeout_max_minutes": 20,
   "job_timeout_exceptions": {"evals.yml": 60, "experiment.yml": 90},
-  "sensitive_files": [
-    ".github/workflows/*", ".github/dependabot.yml", ".claude/*", "config/*", "scripts/*", "site/*", ".githooks/*", "Makefile"
-  ],
+  "dangerous": {
+    "files": [".claude/*", ".githooks/*", "config/repo-settings.json", "scripts/settings.py", "scripts/setup-*"],
+    "workflow_lines": "\\$\\{\\{\\s*(secrets|github\\.token)|(contents|pages|id-token|packages|actions|pull-requests|issues):\\s*write|^\\s*environment:|pull_request_target"
+  },
   "pitfalls_file": "docs/pitfalls.md",
   "architecture_file": "docs/architecture/README.md",
   "gitleaks": {
