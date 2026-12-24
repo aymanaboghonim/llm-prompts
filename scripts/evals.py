@@ -3,9 +3,12 @@
 
   python3 scripts/evals.py 0.1.0         ask first
   python3 scripts/evals.py 0.1.0 --yes   do not ask, for .github/workflows/evals.yml
+  python3 scripts/evals.py 0.1.0 --look  each case once: a cheap look at the reasons, never a record
+  python3 scripts/evals.py 0.1.0 --keep FOLDER   also keep the report, the result and what Claude did
 
 It starts Claude many times on your own account, so it says how many and asks first. Each case runs
-with the plugin and without it. A run that broke is not a score: then no record is written.
+with the plugin and without it. A run that broke is not a score, and a red gate is not a release:
+then no record is written.
 The settings are in config/plugins.json. Standard library only.
 """
 
@@ -54,6 +57,95 @@ def broken_runs(result):
     return errors
 
 
+def upper_limit(failed, count):
+    """The highest failure rate that still fits what we saw (Wilson score interval, 95%)."""
+    z2 = 1.96 ** 2
+    rate = failed / count
+    return (rate + z2 / (2 * count) + (z2 * (rate * (1 - rate) / count + z2 / (4 * count ** 2))) ** 0.5) / (1 + z2 / count)
+
+
+def grades(result, case, grader, arm="with"):
+    """Every grade that one grader gave, in one arm: with the plugin, or without it."""
+    return [grade for item in result["cases"] if item["name"] == case for run in item["arms"][arm]
+            for grade in run["graders"] if grade["name"] == grader]
+
+
+def gates_of(result, summary, hard):
+    """Hard gates allow no failure at all. The quality gate compares with Claude alone."""
+    gates = []
+    for gate in hard:
+        seen = grades(result, gate["case"], gate["grader"])
+        if not seen:
+            raise ValueError(f"the hard gate {gate['case']}/{gate['grader']} has no grades")
+        failed = sum(not grade["passed"] for grade in seen)
+        gates.append({"kind": "hard", "rule": gate["rule"], "count": len(seen), "failed": failed, "pass": failed == 0})
+    gates.append({"kind": "quality", "rule": "At least as good as Claude without the plugin",
+                  "pass": summary["score_with"] >= summary["score_without"]})
+    return gates
+
+
+def without_keys(text):
+    """No sign-in may leave this computer inside a report."""
+    token = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")
+    return re.sub(r"sk-ant-[\w-]+", "***", text.replace(token, "***") if token else text)
+
+
+def report_of(result, summary, gates):
+    """What passed, what failed and why, for a person."""
+    word = lambda passed: "pass" if passed else "**FAIL**"
+    cell = lambda text: " ".join(str(text).split()).replace("|", "\\|")
+    green = all(gate["pass"] for gate in gates)
+    lines = [f"# Evals of {summary['plugin']} {summary['version']}: {'passed' if green else 'FAILED'}", "",
+             f"Model: `{summary['model']}`. Judge: `{summary['judge_model']}`. Claude Code {summary['claude_code_version']}. "
+             f"Estimated use at list price: {summary['cost_usd']} US dollars.", "",
+             "| Gate | Rule | Runs | Failed | Result |", "| :-- | :-- | :-- | :-- | :-- |"]
+    for gate in gates:
+        count, failed = gate.get("count", ""), ""
+        if count:
+            failed = f"{gate['failed']} (the real rate can be up to {upper_limit(gate['failed'], count):.0%})"
+        lines.append(f"| {gate['kind']} | {gate['rule']} | {count} | {failed} | {word(gate['pass'])} |")
+    lines += ["", "| Case | With the plugin | Without it |", "| :-- | :-- | :-- |"]
+    lines += [f"| {case['name']} | {case['score_with']} | {case['score_without']} |" for case in summary["cases"]]
+    lines.append(f"| **All** | **{summary['score_with']}** | **{summary['score_without']}** |")
+    lines += ["", "## Every check", "", "| Case | Check | With | Without | In the score |", "| :-- | :-- | :-- | :-- | :-- |"]
+    reasons = []
+    for case in result["cases"]:
+        for name in dict.fromkeys(grade["name"] for run in case["arms"]["with"] for grade in run["graders"]):
+            both = {arm: grades(result, case["name"], name, arm) for arm in ("with", "without")}
+            passed = {arm: f"{sum(grade['passed'] for grade in seen)} of {len(seen)}" if seen else "not asked"
+                      for arm, seen in both.items()}
+            scored = "yes" if both["with"][0].get("scored", True) else "no, only shown"
+            lines.append(f"| {case['name']} | {name} | {passed['with']} | {passed['without']} | {scored} |")
+            reasons += [f"- **{case['name']}, {name}, {arm} the plugin**: {cell(grade.get('explanation', ''))[:500]}"
+                        for arm, seen in both.items() for grade in seen if not grade["passed"]]
+    lines += ["", "## Why a check failed", "", *(reasons or ["Nothing failed."]), "", "## Limits", "",
+              "- This is a small number of runs. A clean gate is a needed check, not a proof.",
+              "- The judge and the model under test are from the same maker, so they can share a blind spot."]
+    return without_keys("\n".join(lines)) + "\n"
+
+
+def keep(folder, plugin, result, report):
+    """Keep what a person needs to find a cause: the report, the result, each step that Claude took, and the pages."""
+    folder = Path(folder) / plugin
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "report.md").write_text(report, encoding="utf-8")
+    (folder / "result.json").write_text(without_keys(json.dumps(result, indent=1)), encoding="utf-8")
+    for case in result["cases"]:
+        for arm, runs in case["arms"].items():
+            for number, run in enumerate(runs, 1):
+                trace = Path(run.get("tracePath") or "")
+                if trace.is_file():
+                    text = without_keys(trace.read_text(encoding="utf-8", errors="replace"))
+                    name = f"{case['name']}-{arm}-{number}"
+                    (folder / f"{name}.jsonl").write_text(text, encoding="utf-8")
+                    # The trace is in <run>/out. The pages that Claude made are elsewhere in <run>.
+                    pages = [page for page in sorted(trace.parent.parent.rglob("*.html"))
+                             if page.is_file() and not page.is_symlink() and page.stat().st_size < 2_000_000]
+                    for count, page in enumerate(pages[:5], 1):
+                        text = without_keys(page.read_text(encoding="utf-8", errors="replace"))
+                        (folder / f"{name}-page{count}.html").write_text(text, encoding="utf-8")
+
+
 def run_url():
     """The page of the GitHub run that made the record, so that anyone can check it."""
     parts = [os.environ.get(name) for name in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")]
@@ -74,7 +166,7 @@ def summary_of(result, runs_each, judge):
     mean = lambda key: round(sum(case[key] for case in cases) / len(cases), 3)
     return {"plugin": plugin["name"], "version": plugin["version"], "date": result["startedAt"][:10],
             "model": result["suite"]["modelOverride"], "judge_model": judge, "claude_code_version": result["claudeVersion"],
-            "run": run_url(), "runs_each": runs_each, "score_with": mean("score_with"), "score_without": mean("score_without"),
+            "run": run_url(), "runs_each": runs_each, "cost_usd": round(result.get("costUsd", 0), 2), "score_with": mean("score_with"), "score_without": mean("score_without"),
             "cases": cases}
 
 
@@ -86,13 +178,19 @@ def stop(where, what, detail=""):
 
 
 def main(arguments, root=ROOT, ask=input):
-    agreed = "--yes" in arguments
-    arguments = [argument for argument in arguments if argument != "--yes"]
+    arguments = list(arguments)
+    agreed, look = "--yes" in arguments, "--look" in arguments
+    kept = None
+    if "--keep" in arguments[:-1]:
+        kept = arguments.pop(arguments.index("--keep") + 1)
+        arguments.remove("--keep")
+    arguments = [argument for argument in arguments if argument not in ("--yes", "--look")]
     if len(arguments) != 1 or not re.fullmatch(r"\d+\.\d+\.\d+", arguments[0]):
         print(__doc__)
         return 2
     version = arguments[0]
     config = json.loads((root / "config" / "plugins.json").read_text(encoding="utf-8"))["evals"]
+    runs_each = 1 if look else config["runs"]
     plugins = sorted(path.parent.parent for path in root.glob("plugins/*/.claude-plugin/plugin.json"))
     if not shutil.which("claude"):
         return stop("THIS COMPUTER: the command claude is not here", "Install Claude Code, then start again.")
@@ -101,11 +199,11 @@ def main(arguments, root=ROOT, ask=input):
         if missing:
             return stop(f"THIS COMPUTER: {' and '.join(missing)} is missing, and the evals need a sandbox",
                         f"Run: sudo apt install {' '.join(missing)}. Then start again.")
-    count = sum(len(list(plugin.glob("evals/*/prompt.md"))) for plugin in plugins) * config["runs"] * 2
+    count = sum(len(list(plugin.glob("evals/*/prompt.md"))) for plugin in plugins) * runs_each * 2
     print(f"This starts Claude ({config['model']}) {count} times on your account, half with the plugin and half without.\n"
           f"A stronger model ({config['judge_model']}) grades the answers that code cannot check.\n"
           f"It stops by itself at about {config['max_cost_usd']} US dollars of use for each plugin. "
-          f"It writes one file: docs/releases/{version}.json")
+          + ("It only looks: it writes no record." if look else f"It writes one file: docs/releases/{version}.json"))
     if os.environ.get("ANTHROPIC_API_KEY"):
         if agreed:
             return stop("YOUR ACCOUNT: ANTHROPIC_API_KEY is set, so the runs would cost real money", "Remove it, then start again.")
@@ -118,7 +216,7 @@ def main(arguments, root=ROOT, ask=input):
     if reply != "yes":
         return stop("YOU: the answer was not yes", "Nothing was started. Start again when you want.")
 
-    records = []
+    records, red = [], []
     for plugin in plugins:
         with tempfile.TemporaryDirectory() as folder:
             file = Path(folder) / "result.json"
@@ -126,10 +224,11 @@ def main(arguments, root=ROOT, ask=input):
             try:
                 done = subprocess.run(
                     ["claude", "plugin", "eval", str(plugin), "--model", config["model"],
-                     "--judge-model", config["judge_model"], "--runs", str(config["runs"]),
+                     "--judge-model", config["judge_model"], "--runs", str(runs_each),
                      "--concurrency", str(config["concurrency"]), "--max-cost-usd", str(config["max_cost_usd"]),
                      "--allow-tools", *config["allow_tools"], "--trust-plugin", "--no-publish", "--threshold", "0",
-                     "--json", str(file), "--output-dir", str(Path(folder) / "out")],
+                     "--json", str(file), "--output-dir", str(Path(folder) / "out"),
+                     *(["--keep-temp"] if kept else [])],
                     cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                     timeout=config["timeout_minutes"] * 60)
             except subprocess.TimeoutExpired:
@@ -146,10 +245,22 @@ def main(arguments, root=ROOT, ask=input):
         if result.get("partial"):
             return stop("YOUR LIMIT: the cost ceiling was reached", "Raise max_cost_usd in config/plugins.json, or stop here.")
         try:
-            records.append(summary_of(result, config["runs"], config["judge_model"]))
+            record = summary_of(result, runs_each, config["judge_model"])
+            record["gates"] = gates_of(result, record, config["hard_gates"].get(plugin.name, []))
+            report = report_of(result, record, record["gates"])
         except (KeyError, TypeError, ValueError, IndexError) as error:
             return stop("THE EVAL: the result is not complete", "Open an issue with the text below.", repr(error))
+        print(f"\n{report}")
+        if kept:
+            keep(kept, plugin.name, result, report)
+        records.append(record)
+        red += [f"{plugin.name}: {gate['rule']}" for gate in record["gates"] if not gate["pass"]]
 
+    if look:
+        print("Done. This was only a look, with one run for each case. No record was written.")
+        return 0
+    if red:
+        return stop("THE PLUGIN: a gate is red", "Read 'Why a check failed' above, fix the cause, then start again.", "\n".join(red))
     text = json.dumps({"evals": records}, indent=2) + "\n"
     target = root / "docs" / "releases" / f"{version}.json"
     target.parent.mkdir(parents=True, exist_ok=True)

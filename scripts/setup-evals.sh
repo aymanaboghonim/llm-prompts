@@ -19,7 +19,7 @@ stop() { printf 'STOPPED: %s\n' "$*" >&2; exit 1; }
 
 say "This lets GitHub run the evals of $REPO on your Claude plan:"
 say "  1. Create the environment '$ENVIRONMENT', open to the branch '$BRANCH' only."
-say "  2. Start 'claude setup-token'. Your browser opens, and you approve."
+say "  2. Start 'claude setup-token'. Approve in the browser. If it does not open, open the link that you see."
 say "  3. Test the token with one very short question, then save it as the secret '$SECRET' in that environment."
 say "The token is a key to your Claude plan for one year. It uses your plan's limit, not an API key."
 if [ "${1:-}" = "--dry-run" ]; then say "Dry run: nothing was changed."; exit 0; fi
@@ -44,7 +44,7 @@ fi
   stop "the environment is open to more than '$BRANCH'"
 say "1. Done: the environment is ready, for '$BRANCH' only."
 
-say "2. Claude Code starts now. Approve in the browser, then copy the token that it shows (it starts with sk-ant-oat)."
+say "2. Claude Code starts now. If the browser does not open, open the link that it shows. Approve there, then copy the token that it shows (it starts with sk-ant-oat)."
 claude setup-token || stop "claude setup-token did not finish"
 token=""
 # A long token can be copied as two lines, so read until nothing more comes.
