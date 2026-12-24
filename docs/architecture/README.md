@@ -1,75 +1,80 @@
 # Architecture
 
-Two pictures, from far to near. They show what is here today, not what is planned.
+Three small pictures, from far to near. They show what is here today, not what is planned.
 
-## 1. The big picture: who uses it, and what it talks to
+Brown is ours and does something. Cream with a brown edge is a file or a branch. Green is a person or the start. Grey-cream is somebody else's tool.
+
+## 1. The big picture
 
 ```mermaid
 flowchart TB
-  D["<b>Developer</b><br/>[Person]<br/>installs a plugin or copies a check"]
-  O["<b>Owner</b><br/>[Person]<br/>reviews and accepts each change"]
-  CC["<b>Claude Code</b><br/>[External system]<br/>runs the plugins"]
-  G["<b>agent-groundwork</b><br/>[This repo]<br/>plugins, checks and settings"]
-  GH["<b>GitHub</b><br/>[External system]<br/>hosts the code, runs the workflows"]
-  A["<b>Claude artifacts</b><br/>[External system]<br/>can hold a review page and its answers"]
-  D -->|"asks for a review page"| CC
-  D -->|"reads, copies, opens issues<br/>[HTTPS]"| G
-  O -->|"accepts pull requests"| G
-  CC -->|"downloads plugins<br/>[git]"| G
-  CC -->|"publishes a page, reads the answers"| A
-  G -->|"is hosted and checked by"| GH
-  classDef person fill:#0b4f8a,stroke:#0b4f8a,color:#fff
-  classDef own fill:#1168bd,stroke:#0b4f8a,color:#fff
-  classDef ext fill:#6b6b6b,stroke:#555,color:#fff
-  class D,O person
+  D(["<b>You</b><br/>a developer"])
+  CC["<b>Claude Code</b><br/>runs the plugins"]
+  G["<b>agent-groundwork</b><br/>plugins, checks, settings"]
+  A["<b>Claude artifacts</b><br/>keep the page and your answers"]
+  GH["<b>GitHub</b><br/>hosts the code, runs the checks"]
+  D -->|"ask for a review page"| CC
+  D -->|"read and copy"| G
+  CC -->|"install a plugin"| G
+  CC -.->|"save a page, if you have them"| A
+  G -->|"lives on"| GH
+  classDef person fill:#dfe8d0,stroke:#4f5d2a,color:#2b3318,stroke-width:1.5px
+  classDef own fill:#7a4a24,stroke:#5a3417,color:#fff8ec,stroke-width:2px
+  classDef ext fill:#f3ece0,stroke:#a08a6c,color:#3b3127,stroke-width:1px
+  class D person
   class G own
   class CC,GH,A ext
 ```
 
-Claude artifacts are optional. Without them, a review page is an HTML file on the developer's computer.
+Claude artifacts are optional. Without them, a review page is an HTML file on your computer.
 
-## 2. The parts inside
+## 2. What works on your computer
 
 ```mermaid
 flowchart TB
-  CC["<b>Claude Code</b><br/>[External system]"]
-  GH["<b>GitHub settings</b><br/>[External system]"]
-  subgraph S["agent-groundwork"]
-    direction TB
-    M["<b>Marketplace</b><br/>[JSON]<br/>.claude-plugin/marketplace.json"]
-    P["<b>review-page</b><br/>[Plugin]<br/>one skill and one read-only agent"]
-    GU["<b>Guard</b><br/>[Python hook]<br/>scripts/guard.py"]
-    C["<b>Checks</b><br/>[Python and shell]<br/>make check"]
-    CF["<b>Config</b><br/>[JSON]<br/>config/"]
-    W1["<b>ci.yml</b><br/>[Workflow]"]
-    W2["<b>codeql.yml</b><br/>[Workflow]"]
-    W3["<b>repo-settings.yml</b><br/>[Workflow]"]
-  end
-  CC -->|"reads the list"| M
-  M -->|"points to"| P
-  CC -->|"asks before a command or an edit"| GU
-  GU -->|"reads the dangers"| CF
-  C -->|"tests"| P
-  C -->|"reads the limits"| CF
-  W1 -->|"runs on each pull request"| C
-  W2 -->|"scans the code and the workflows"| C
-  W3 -->|"reads the settings"| CF
-  W3 -->|"applies them after a merge"| GH
-  classDef own fill:#1168bd,stroke:#0b4f8a,color:#fff
-  classDef ext fill:#6b6b6b,stroke:#555,color:#fff
-  class M,P,GU,C,CF,W1,W2,W3 own
-  class CC,GH ext
-  style S fill:transparent,stroke:#888
+  CC["<b>Claude Code</b>"]
+  M["<b>marketplace.json</b><br/>the list of plugins"]
+  P["<b>review-page</b><br/>plugin: a skill and a reviewer"]
+  GU["<b>guard.py</b><br/>stops a dangerous command"]
+  DA["<b>danger.json</b><br/>what is dangerous, and why"]
+  CC -->|"finds a plugin"| M
+  M --> P
+  CC -->|"asks before it acts"| GU
+  GU --> DA
+  classDef own fill:#7a4a24,stroke:#5a3417,color:#fff8ec,stroke-width:2px
+  classDef data fill:#f3e6d3,stroke:#7a4a24,color:#3b3127,stroke-width:1.5px
+  classDef ext fill:#f3ece0,stroke:#a08a6c,color:#3b3127,stroke-width:1px
+  class P,GU own
+  class M,DA data
+  class CC ext
 ```
 
-A plugin uses nothing outside its own folder, because people install the folder alone. The guard and the checks protect this repo. They are not part of a plugin yet, so you copy them.
+A plugin uses nothing outside its own folder, because people install the folder alone. The guard is not part of a plugin yet, so you copy it. It runs in this repo when Claude Code works here.
 
-## How a change gets in
+## 3. How a change gets in
 
-1. A branch, and `make check` on the computer.
-2. A pull request. `ci.yml` and `codeql.yml` run on it, and the owner reads a review card for that exact version.
-3. A squash merge. GitHub refuses it when a check is red, for everyone.
-4. If the settings changed, `repo-settings.yml` applies them and reads GitHub again to prove it.
+```mermaid
+flowchart TB
+  PR(["<b>A pull request</b>"])
+  CI["<b>ci.yml</b><br/>tests, links, secrets, names"]
+  CQ["<b>codeql.yml</b><br/>known security problems"]
+  O(["<b>The owner</b><br/>reads the review card"])
+  MA["<b>main</b><br/>nobody can push to it"]
+  SI["<b>site.yml</b><br/>updates the docs site"]
+  RS["<b>repo-settings.yml</b><br/>applies the settings file"]
+  PR --> CI & CQ
+  CI & CQ -->|"all green"| O
+  O -->|"accepts"| MA
+  MA --> SI & RS
+  classDef person fill:#dfe8d0,stroke:#4f5d2a,color:#2b3318,stroke-width:1.5px
+  classDef own fill:#7a4a24,stroke:#5a3417,color:#fff8ec,stroke-width:2px
+  classDef data fill:#f3e6d3,stroke:#7a4a24,color:#3b3127,stroke-width:1.5px
+  class PR,O person
+  class CI,CQ,SI,RS own
+  class MA data
+```
+
+Before the pull request, `make check` runs the same checks as `ci.yml` on your computer. After it, GitHub refuses the merge when a check is red, for everyone. `site.yml` and `repo-settings.yml` run only when a file that they use has changed.
 
 ## Why it is built like this
 
@@ -79,7 +84,7 @@ A plugin uses nothing outside its own folder, because people install the folder 
 | Checks in Python with its standard library | Almost nothing to install, and fewer outside packages to trust | We write some parts that a library would give us |
 | The same `make check` here and in CI | A problem is found before the push | It still downloads two tools: gitleaks, and Claude Code in CI |
 | Rules as data in `config/` | A limit changes without touching code | One more file to know |
-| Two pictures only | They are enough to find your way. Deeper ones get old fast. | Details are in the page of each part |
+| Three small pictures | Each one answers one question. Deeper ones get old fast. | Details are in the page of each part |
 
 ## Kept true by code
 
@@ -87,4 +92,4 @@ A plugin uses nothing outside its own folder, because people install the folder 
 
 ## Source
 
-The idea of the two levels is from the [C4 model](https://c4model.com/diagrams). In C4, level 2 shows only things that run or store data. We also show the marketplace file and the config, because they are what people look for here. That is our own choice.
+The idea to start from far away and come closer is from the [C4 model](https://c4model.com/diagrams). We do not follow its notation: in C4, the second level shows only things that run or store data. The colors, and a picture of the flow, are our own choice.

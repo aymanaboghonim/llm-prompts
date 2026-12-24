@@ -5,7 +5,7 @@ A review is late. A command that deletes a repo or prints a token does its harm 
 | What happens | For what | Example |
 | :-- | :-- | :-- |
 | It never runs | Harm with no way back | `gh repo delete`, printing a token, `rm -rf ~` |
-| It waits for you | Harm that is sometimes wanted | merging, a force push, changing secrets or rulesets, `git reset --hard`, `curl ... \| bash` |
+| It waits for you | Harm that is sometimes wanted | merging, a force push, changing secrets or rulesets, `git reset --hard`, running a script straight from the internet |
 | Nothing, it is silent | Normal work | `git push`, `make check`, `rm -rf build` |
 
 Before it asks, it tells you the risk and the way back:

@@ -1,5 +1,5 @@
 # The same checks run here and in CI.
-.PHONY: setup check without-names test files plugins secrets names
+.PHONY: setup check without-names test files plugins secrets names site
 
 # Run the checks before each push. Turn it on once in each clone.
 setup:
@@ -21,6 +21,10 @@ plugins:
 
 secrets:
 	scripts/secrets-scan.sh
+
+# Build the docs site into _site/. It installs the pinned tools in a folder of its own.
+site:
+	python3 scripts/docs_site.py build
 
 names:
 	python3 scripts/private-names.py repo
