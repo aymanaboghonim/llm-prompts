@@ -79,13 +79,7 @@ cd llm-prompts
 
 ## 💡 Background & Inspiration
 
-The methodology behind these prompts draws inspiration from **knowledge-sharing principles** and **efficient workflows** observed within professional development communities, particularly the **[El Mentor program](https://github.com/MohamedRadwan-DevOps/devops-step-by-step/tree/main/source/mentoring-service)**.
-
-Special recognition to:
-- **[Eng. Mohamed Radwan](https://github.com/MohamedRadwan-DevOps)** - DevOps expertise and structured learning approaches
-- **[Eng. Rehab Ragab](https://github.com/RehabAbotalep)** - Emphasis on knowledge transfer and continuous improvement
-
-The concept of **reusability** is central, aligning with the community's spirit of building upon shared understanding.
+These prompts grew out of everyday work: a prompt that helped more than once was cleaned up, documented and kept here so others can reuse it.
 
 ## 🛠️ How Each Prompt Works
 
