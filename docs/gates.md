@@ -38,7 +38,7 @@ The gates above run on a pull request. [The guard](working-guard.md) stops a dan
 
 ## What is not covered yet
 
-- Evals call a model and cost money, so they run by hand before a release. CI only checks that they exist.
+- Evals call a model and cost money, so they run by hand before a release. CI only checks that they exist, and [the release button](releases.md) stops without their results.
 - CI checks that a source has a link. It does not check that the source says what we wrote.
 - A plugin that changed but kept its version number.
 - A model can review a change, but that is help, not a gate.

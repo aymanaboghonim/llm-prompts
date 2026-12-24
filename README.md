@@ -41,6 +41,7 @@ You should see `Successfully installed plugin`. Then try [the example](plugins/r
 | Quality gates | One command checks tests, workflows, links and secrets, on your computer and in CI | [Gates](docs/gates.md) |
 | Private names | Blocks the name of a client or a private project before it becomes public, and never prints it | [Private names](docs/private-names.md) |
 | Repo settings as code | Keeps GitHub settings in a file, applies them after a merge, and tells you when someone changed them by hand | [Repo settings](docs/repo-settings.md) |
+| Release button | Makes the tag and the notes, and stops when a check is red or a fact is missing | [Releases](docs/releases.md) |
 | Docs site | Built from the pages of this repo, and stops on a broken link | [Docs site](docs/docs-site.md) |
 | Pitfalls log | Our own mistakes, and what now stops each one | [Pitfalls](docs/pitfalls.md) |
 
@@ -51,7 +52,7 @@ Each page also says what is not covered. To see how the parts fit together, open
 | Version | Planned |
 | :-- | :-- |
 | 0.1 | The first tagged version of what is here |
-| 0.2 | Skills for the start of a project |
+| 0.2 | Skills for the start of a project, and a skill that records a short demo video, with an agent that reviews it |
 | 0.3 | CI guards you can add to your own repo |
 | 0.4 | Safety tests for agents |
 

@@ -1,0 +1,39 @@
+# Releases
+
+A person starts a release, and code does it: the tag, the notes and the release page. Nobody writes a tag by hand. A tag here cannot be moved or deleted, so code checks the facts first.
+
+Ask if a version is ready. This changes nothing, and works from any folder:
+
+```bash
+gh workflow run release.yml --repo aymanaboghonim/agent-groundwork -f version=0.1.0 -f mode=check
+```
+
+You should see a new run named Release on the [Actions page](https://github.com/aymanaboghonim/agent-groundwork/actions/workflows/release.yml). Its summary says `is ready`, or lists each thing that is missing. To publish, run it again with `mode=publish`. Only people who can write to the repo can start it.
+
+| It stops when | Why |
+| :-- | :-- |
+| A required check did not run on this commit, or any check is red or still running | A tag says that this commit works |
+| `main` moved after the run started | The newest commit should ship, not an older one |
+| The tag is there already | People who installed a version must keep getting the same files |
+| The changelog has no dated part for the version, or lines are still under Unreleased | The notes come from there |
+| `docs/releases/<version>.json` has no eval run for the exact version of each plugin | The evals run with the plugin and without it, so we know if it helps |
+| A plugin did worse than no plugin | Then it should not ship |
+
+## The eval record
+
+The evals call a model, so a person decides when they run. The result goes into the repo in the pull request that prepares the release. The numbers here are invented:
+
+```json
+{
+  "evals": [
+    {"plugin": "example", "version": "0.1.0", "date": "2026-12-24", "model": "claude-opus-5-6",
+     "claude_code_version": "2.1.358", "score_with": 0.9, "score_without": 0.5}
+  ]
+}
+```
+
+## Not covered
+
+- Code checks that the record is there and complete. It cannot prove that the numbers are true. A person looks at the report of the run.
+- A plugin with the same score as no plugin can ship. Read the numbers before you publish.
+- To take a release back, publish the next version. The old tag stays.

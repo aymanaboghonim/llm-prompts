@@ -1,0 +1,60 @@
+name: Release
+
+# A person starts it: Actions > Release > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Three numbers, such as 0.1.0
+        type: string
+        required: true
+      mode:
+        description: check only reads, publish makes the tag and the release
+        type: choice
+        options: [check, publish]
+        default: check
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: release check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Is it ready?
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: python3 scripts/release.py check "$VERSION"
+
+  publish:
+    name: release publish
+    needs: check
+    if: inputs.mode == 'publish' && github.ref == 'refs/heads/main' && github.repository == 'aymanaboghonim/agent-groundwork'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # makes the tag and the release
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check again, then publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: python3 scripts/release.py publish "$VERSION"
