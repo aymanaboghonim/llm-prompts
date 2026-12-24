@@ -99,6 +99,8 @@ textarea{width:100%;min-height:76px;font:inherit;font-size:16px;line-height:1.6;
 @media(max-width:600px){body{font-size:16px}header{padding-top:20px}.bar{padding:6px 16px}.bar .in{gap:2px 10px}.prog{flex-basis:50%}.bar button{margin-inline-start:auto}article{scroll-margin-top:120px}#finish{padding:16px}article{padding:16px}.done{margin:-16px -16px 12px;padding:8px 16px}.act button{flex:1 1 130px}.act .st{flex-basis:100%}th,td{padding:8px 4px}table{font-size:14px}}
 /* Large monitors, such as 24 and 27 inch: larger text, and lines that stay easy to read. */
 @media(min-width:1800px){body{font-size:19px}header .in,.bar .in{width:min(100%,1400px)}.page{width:min(100% - 32px,1400px);grid-template-columns:310px minmax(0,1fr);gap:44px}#index,.k,.st,#status{font-size:16px}h2{font-size:25px}.opt,.claim,table,details ul,summary,.note{font-size:17px}pre{font-size:15px}article{padding:28px 32px}.done{margin:-28px -32px 18px;padding:12px 32px}}
+/* A 27 inch monitor turned to portrait is narrow but tall: the same column, with larger text. */
+@media(min-width:1400px) and (max-width:1799px) and (min-height:1800px){body{font-size:19px}#index,.k,.st,#status{font-size:16px}h2{font-size:25px}.opt,.claim,table,details ul,summary,.note{font-size:17px}pre{font-size:15px}}
 @media(min-width:2300px){header .in,.bar .in,.page{zoom:1.15}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>

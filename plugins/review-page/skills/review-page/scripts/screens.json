@@ -5,5 +5,7 @@
   "laptop-14": [1366, 768],
   "laptop-16": [1536, 960],
   "monitor-24": [1920, 1080],
-  "monitor-27": [2560, 1440]
+  "monitor-27": [2560, 1440],
+  "monitor-24-portrait": [1080, 1920],
+  "monitor-27-portrait": [1440, 2560]
 }
