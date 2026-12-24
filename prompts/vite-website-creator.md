@@ -147,7 +147,7 @@ The generated website will be ready for:
 - [Vite Documentation](https://vitejs.dev/)
 - [Bootstrap 5 Guide](https://getbootstrap.com/)
 - [GitHub Pages Setup](https://pages.github.com/)
-- [Website Recreation Guide](website-recreation-guide.md)
+- [Website Recreation Guide](../website-recreation-guide.md)
 
 ## 📈 Enhancement Ideas
 Once your basic site is ready, consider adding:

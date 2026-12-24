@@ -1,0 +1,11 @@
+{
+  "branch_types": ["feat", "fix", "docs", "ci", "refactor", "test", "chore"],
+  "bot_branch_prefixes": ["dependabot/"],
+  "title_max_length": 72,
+  "job_timeout_max_minutes": 20,
+  "pitfalls_file": "docs/pitfalls.md",
+  "gitleaks": {
+    "version": "8.30.1",
+    "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+  }
+}
