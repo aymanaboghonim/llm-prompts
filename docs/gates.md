@@ -18,12 +18,13 @@ You should see `OK` from the tests, a list of checks that all say `ok`, and `no 
 | Secrets | A key or token anywhere in the git history (gitleaks, pinned by checksum) | `make check` |
 | Pull request | A wrong branch name or title, or a review card for another commit | CI |
 | CodeQL | Known security problems in Python and in the workflows | CI |
+| Main branch | A direct push, a force push, or a merge with a red check, for everyone | GitHub, from [repo settings](repo-settings.md) |
+| Settings | A GitHub setting that no longer matches the file | Daily check |
 
 Dependabot opens a weekly pull request when an action has a new version, at least seven days after its release.
 
 ## What is not covered yet
 
-- The rules that protect the main branch, so today a red check warns but cannot stop a merge.
 - The check for private names, which needs a secret list.
 - Evals, licences and sources. They start with the first skill.
 - A model can review a change, but that is help, not a gate.
