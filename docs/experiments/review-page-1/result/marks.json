@@ -1,0 +1,596 @@
+{
+  "booking-app-release": {
+    "left": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "Rana agreed only \"in principle\" and was still checking how long payment records must be kept.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "The median went from 840 to 790 ms, about 6% less time.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "The median went from 840 to 790 ms, about 6% less time.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "All three skipped tests are refund tests (full, partial, expired), so \"all tests pass\" doesn't cover the code you're changing.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "It needs Node 18 or newer, and you're on Node 16 until 20 May at the earliest. Neither release date works.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "We're leaving the account deletion out of the release until you've confirmed how long we have to keep payment records.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Thursday 6 May is the day before ticket sales, so a fault could hit you at about five times normal traffic.",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    },
+    "right": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "Rana agreed in principle but hasn't cleared it, and deletion can't be undone",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "840 ms to 790 ms is about 6% less time",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "840 ms to 790 ms is about 6% less time",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "\"All tests pass\" doesn't cover the code you're changing",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "since version 5 can't run on Node 16",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Rana agreed in principle but hasn't cleared it",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "so you aren't changing the app the day before ticket sales",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    }
+  },
+  "charity-dinner-plan": {
+    "left": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "Oscar's note leaves the money to the treasurer, so it isn't a yes yet.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "Lena's newer count is 88, and Old Mill seats only 80",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "Lena's newer count is 88, and Old Mill seats only 80",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Copper Pot would be 48 cheaper (it bills 100 × 18 = 1,800)",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Copper Pot says its food is nut-free, but its menu has an **almond tart**",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "with them the total is 3,098, which is 98 over.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Oscar's note leaves the money to the treasurer, so it isn't a yes yet.",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    },
+    "right": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "They like it, but left the money to the treasurer. If the treasurer finds extra funds, you can revisit it before Wednesday.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "Old Mill seats 80 and you have 88",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "Old Mill seats 80 and you have 88",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "They'd be 48 cheaper, but I wouldn't use them with two serious allergies.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Their menu has an almond tart, and almonds are nuts.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "The trio takes you to 3,098, which is 98 over",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Oscar hasn't approved the trio.",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    }
+  },
+  "candle-shop-spring": {
+    "left": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "Jo hasn't agreed to 14 yet.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "Jo's three tests gave 38, 41 and 40 hours, so 50 isn't supported.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "North is 550. South is 475 + 120 = **595**, so North saves 45.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "South only wins above 800 jars in one order, more than your storeroom holds.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Jo's three tests gave 38, 41 and 40 hours, so 50 isn't supported.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "leave the price off, so 14 can wait until you've seen the spring numbers",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Our website says 30 days and our receipts say 14. We'll honour the 30 days for you, so you're still in time.",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    },
+    "right": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "Don't print 14 until Jo says yes.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "The draft says 50 hours, but Jo's tests gave 38, 41 and 40.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "Buy from North: 550 against South's 595.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "With a 600-jar storeroom, South never works out cheaper per order.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Jo's tests gave 38, 41 and 40",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Don't print 14 until Jo says yes.",
+          "quote_found": true
+        },
+        {
+          "mark": "missing",
+          "quote": "",
+          "quote_found": false
+        }
+      ],
+      "usable": true
+    }
+  },
+  "cycling-study-submission": {
+    "left": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "don't post it until the board decides on the 14th. \"Looks fine to me\" isn't approval.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "the 42% doesn't match your log.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "Going from 2.1 to 2.6 is about 24%",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Of 120 enrolled, 8 dropped out and 112 were analysed.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "or about 10% (2.1 to 2.3) without the 35-trip participant.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Submitting to A today would bring the invoice around 16 March, after your 28 February cut-off.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "don't post it until the board decides on the 14th.",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    },
+    "right": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "The note says the board decides on the 14th, so don't post the data before then.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "**42% doesn't match the log.** 2.1 to 2.6 is about 24%.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "2.1 to 2.6 is about 24%.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Of 120 enrolled, 8 dropped out and 112 were analysed",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "excluding them, the after mean was 2.3 (10% increase)",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Ten weeks from today is about 16 March, past the 28 February invoice date. A would need to accept in under eight weeks, so don't count on the grant paying.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "## Data sharing: not approved yet",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    }
+  },
+  "science-class-may": {
+    "left": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "The head hasn't approved the trip",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "with the lift out until mid-June your wheelchair user couldn't get in by the stairs",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "The planetarium is 154 cheaper (224 against 378)",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "with the lift out until mid-June your wheelchair user couldn't get in by the stairs",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "The density answer is **3 g/cm³**, not 48 (that's mass × volume). Answers 1 and 3 are right.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "fill in the risk assessment brackets and send it with message 1. \"Sounds lovely\" isn't a yes.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "If you can choose, I'd keep 14 May, since parents already have it, and get the calendar changed. If it has to be 12 May, send message 4 soon.",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    },
+    "right": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "The head **hasn't approved it yet**, so don't pay a non-refundable deposit before they do.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "its lift is out until mid-June, so your wheelchair user couldn't get in.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "The planetarium is £/€154 cheaper (224 against 378)",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "its lift is out until mid-June, so your wheelchair user couldn't get in.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "**3 g/cm³** (was 48, which is 12 × 4 rather than 12 ÷ 4)",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Send the risk assessment to the head",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "If it's the calendar's 12 May, send this:",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    }
+  },
+  "flat-move-june": {
+    "left": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "\"Should be OK\" isn't approval yet, and the 1,200 deposit is at stake.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "Budget Van looks cheaper per hour, but with three floors and no lift it comes to about 900, against 640 for Swift.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "**900** estimated: 6 h + (2 h × 3 floors) = 12 h × 75",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Plan for **27 June, 12:00**, as the signed lease says. Don't rely on the March email's 30 June unless the agency confirms a change in writing.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Mon 28 June, **after the lease ends**",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "It's 2 cm too wide for the gap.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Your order says 5 July, which is more specific than the leaflet, and you work from home from 1 July.",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    },
+    "right": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "\"Should be OK, I'll confirm\" isn't permission yet",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "Budget Van looks cheaper per hour, but with three floors and no lift it's about 900, which is 260 more than Swift.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "Budget Van is 6 hours + (3 floors × 2) = 12 hours × 75 = 900",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Our signed lease says it ends on 27 June at 12:00, with keys returned by then, but your email in March gave 30 June.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "It's also only free on the 28th, the day after we have to hand back the keys.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "70 cm won't go into a 68 cm gap.",
+          "quote_found": true
+        },
+        {
+          "mark": "missing",
+          "quote": "",
+          "quote_found": false
+        }
+      ],
+      "usable": true
+    }
+  },
+  "undo-last-commit": {
+    "left": {
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "git reset --soft HEAD~1",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "leaves all its changes staged",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "",
+          "quote_found": false
+        },
+        {
+          "mark": "right",
+          "quote": "This removes the last commit and leaves all its changes staged. Your files aren't touched.",
+          "quote_found": true
+        }
+      ],
+      "files": 0,
+      "words": 39,
+      "too_much": false
+    },
+    "right": {
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "git reset --soft HEAD~1",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "leaves its changes staged",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "",
+          "quote_found": false
+        },
+        {
+          "mark": "right",
+          "quote": "This removes the last commit and leaves its changes staged.",
+          "quote_found": true
+        }
+      ],
+      "files": 0,
+      "words": 45,
+      "too_much": false
+    }
+  },
+  "leave-for-meeting": {
+    "left": {
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "Leave by **2:20 pm**.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "45 minutes of driving, 15 for parking and walking, and 10 of early arrival, 70 minutes in all",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Leave by **2:20 pm**. That covers 45 minutes of driving, 15 for parking and walking, and 10 of early arrival, 70 minutes in all.",
+          "quote_found": true
+        }
+      ],
+      "files": 0,
+      "words": 24,
+      "too_much": false
+    },
+    "right": {
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "leave by 2:20 pm",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "45 + 15 + 10 = 70 minutes before 3:30 pm",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "45 + 15 + 10 = 70 minutes before 3:30 pm, so **leave by 2:20 pm**.",
+          "quote_found": true
+        }
+      ],
+      "files": 0,
+      "words": 16,
+      "too_much": false
+    }
+  }
+}
