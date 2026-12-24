@@ -109,6 +109,7 @@ class ExperimentTest(unittest.TestCase):
         self.assertTrue(key[side]["skill_used"])
         self.assertTrue((self.out / "dinner" / side / "file1.html").is_file())
         self.assertIn("~/work/page.html", (self.out / "dinner/left/message.md").read_text(encoding="utf-8"))
+        self.assertTrue((self.out / "traces/dinner-with.jsonl").is_file())
         self.assertNotIn("plugin", json.dumps(self.read("marks.json")))
 
     def test_the_sides_change_place(self):

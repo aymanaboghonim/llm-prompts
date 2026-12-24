@@ -5,7 +5,7 @@
 
 It uses the limit of your Claude plan. GitHub starts it: Actions > Experiment. The plan is in the README of the
 experiment. OUT_FOLDER gets a folder for each task with the sides `left` and `right`, `marks.json` from the judge,
-and `key.json`, which says which side had the plugin. Read the key last.
+`key.json`, which says which side had the plugin, and `traces`, with every step of every run. Read these two last.
 """
 
 import hashlib
@@ -256,6 +256,11 @@ def main(arguments, root=ROOT, choose=random.SystemRandom()):
             cases, again, result = run_tasks(tasks, plugin, config, folder)
         except Stopped as problem:
             return evals.stop(*problem.args)
+        # First what cannot be made again: every step of every run. The names say which side had the plugin.
+        (out / "traces").mkdir(parents=True)
+        for name, arms in cases.items():
+            for arm, runs in arms.items():
+                (out / "traces" / f"{name}-{arm}.jsonl").write_text(evals.without_keys(evals.trace_of(runs[0])), encoding="utf-8")
         key, marks, texts = {}, {}, {}
         for task in tasks:
             arms = ["with", "without"]
