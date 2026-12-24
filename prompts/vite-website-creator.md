@@ -163,4 +163,4 @@ Once your basic site is ready, consider adding:
 
 **Example Result**: See [aymanaboghonim.github.io](https://aymanaboghonim.github.io) for a real implementation of this prompt.
 
-*This prompt is part of the [LLM Prompts Library](https://github.com/aymanaboghonim/llm-prompts) - Battle-tested prompts for effective AI interactions.*
+*This prompt is part of the [LLM Prompts Library](https://github.com/aymanaboghonim/agent-groundwork) - Battle-tested prompts for effective AI interactions.*

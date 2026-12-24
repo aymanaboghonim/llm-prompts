@@ -40,7 +40,7 @@ This directory contains all the ready-to-use prompt templates. Each prompt is de
 
 ## 💡 Request a Prompt
 
-Missing a prompt for your use case? [Open an issue](https://github.com/aymanaboghonim/llm-prompts/issues/new) and describe:
+Missing a prompt for your use case? [Open an issue](https://github.com/aymanaboghonim/agent-groundwork/issues/new) and describe:
 - **What task** you need help with
 - **What AI tool** you're using
 - **What output** you expect

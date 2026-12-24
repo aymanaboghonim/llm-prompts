@@ -5,7 +5,7 @@ Thank you for your interest in contributing to the LLM Prompts Library! This doc
 ## 🎯 How to Contribute
 
 ### 1. 🐛 **Report Issues**
-- Use the [GitHub Issues](https://github.com/aymanaboghonim/llm-prompts/issues) page
+- Use the [GitHub Issues](https://github.com/aymanaboghonim/agent-groundwork/issues) page
 - Provide clear descriptions of problems or suggestions
 - Include examples where applicable
 
@@ -67,7 +67,7 @@ Examples:
 ---
 
 **Created by:** [Your name and GitHub link]
-**Part of:** [LLM Prompts Collection](https://github.com/aymanaboghonim/llm-prompts)
+**Part of:** [LLM Prompts Collection](https://github.com/aymanaboghonim/agent-groundwork)
 **License:** MIT
 ```
 
@@ -104,7 +104,7 @@ Current categories (add new ones as needed):
 
 ## 📞 Getting Help
 
-- **Questions?** Open a [GitHub Discussion](https://github.com/aymanaboghonim/llm-prompts/discussions)
+- **Questions?** Open a [GitHub Discussion](https://github.com/aymanaboghonim/agent-groundwork/discussions)
 - **Need help?** Contact [@aymanaboghonim](https://github.com/aymanaboghonim)
 - **Want to chat?** Connect on [LinkedIn](https://linkedin.com/in/ayman-aboghonim)
 
