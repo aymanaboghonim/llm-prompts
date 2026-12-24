@@ -18,12 +18,12 @@ URL="https://github.com/settings/personal-access-tokens/new?name=groundwork-sett
 say() { printf '%s\n' "$*"; }
 stop() { printf 'STOPPED: %s\n' "$*" >&2; exit 1; }
 
-open_page() {
-  if command -v wslview >/dev/null 2>&1; then wslview "$1"
-  elif command -v powershell.exe >/dev/null 2>&1; then powershell.exe -NoProfile -Command "Start-Process '$1'"
+open_page() {  # on Windows (WSL) ask PowerShell first: it reports a failure
+  if command -v powershell.exe >/dev/null 2>&1; then powershell.exe -NoProfile -Command "Start-Process '$1'"
+  elif command -v wslview >/dev/null 2>&1; then wslview "$1"
   elif command -v open >/dev/null 2>&1; then open "$1"
   elif command -v xdg-open >/dev/null 2>&1; then xdg-open "$1"
-  else return 1; fi >/dev/null 2>&1
+  else say "   No program found that opens a browser."; return 1; fi
 }
 
 say "This will change $REPO:"
@@ -48,9 +48,15 @@ fi
   stop "the environment is open to more than '$BRANCH'"
 say "1. Done: the environment is ready, for '$BRANCH' only."
 
-say "2. In the page: Repository access > Only select repositories > ${REPO#*/}. Then Generate token, and copy it."
-open_page "$URL" || say "   Open this link yourself:"
+say "2. The token is a key that lets the workflow on '$BRANCH' change the settings of $REPO for you."
+say "   It has these permissions, already filled in, and no others:"
+say "     Administration: read and write   changes the settings, such as the rules that protect '$BRANCH'"
+say "     Contents: read and write         GitHub shows the merge settings only to a token that has it"
+say "     Metadata: read                   GitHub adds it by itself"
+say "   Open this link, if your browser does not open it now:"
 say "   $URL"
+open_page "$URL" || say "   The browser did not open. Use the link above."
+say "   In the page: Repository access > Only select repositories > ${REPO#*/}. Then Generate token, and copy it."
 read -r -s -p "   Paste the token here (it stays hidden), then press Enter: " token
 say ""
 case "$token" in github_pat_*) ;; *) stop "this is not a fine-grained token (it should start with github_pat_)";; esac

@@ -192,7 +192,7 @@ class SetupToken(unittest.TestCase):
             gh.chmod(0o755)
             log.touch()
             for name in ("wslview", "powershell.exe", "open", "xdg-open"):
-                Path(folder, name).write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+                Path(folder, name).write_text("#!/bin/sh\nexit ${FAKE_BROWSER:-0}\n", encoding="utf-8")
                 Path(folder, name).chmod(0o755)
             run = subprocess.run(["bash", str(ROOT / "scripts/setup-token.sh"), *args], input=typed,
                                  capture_output=True, text=True, timeout=30,
@@ -219,6 +219,18 @@ class SetupToken(unittest.TestCase):
                 run, _, saved = self.setup_token(typed, **env)
                 self.assertNotEqual(run.returncode, 0)
                 self.assertEqual(saved, [])
+
+    def test_the_link_and_the_permissions_are_shown_before_the_token_is_asked(self):
+        """The browser may not open, so the text alone must be enough."""
+        run, _, _ = self.setup_token("yes\ngithub_pat_example\n")
+        for part in ("https://github.com/settings/personal-access-tokens/new?", "Administration: read and write",
+                     "Contents: read and write"):
+            self.assertIn(part, run.stdout)
+
+    def test_a_browser_that_does_not_open_is_reported(self):
+        run, _, saved = self.setup_token("yes\ngithub_pat_example\n", FAKE_BROWSER="1")
+        self.assertIn("The browser did not open", run.stdout)
+        self.assertEqual(len(saved), 1)
 
     def test_dry_run_calls_nothing(self):
         run, calls, _ = self.setup_token("", "--dry-run")
