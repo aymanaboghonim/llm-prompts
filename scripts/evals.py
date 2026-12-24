@@ -59,6 +59,21 @@ def trace_of(run):
     return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
 
 
+def files_of(run):
+    """The files that Claude left in its work folder. After a run the tool moves that folder into `sealed` and closes it.
+    Its own message says how to open it. Then only read plain files: never run git or a program in there, because
+    the folder can hold settings that Claude wrote."""
+    kept = Path(run["tracePath"]).parent.parent
+    for folder in (kept, kept / "sealed"):
+        if folder.is_dir():
+            folder.chmod(0o700)
+    work = next((folder for folder in (kept / "sealed/home/cwd", kept / "home/cwd") if folder.is_dir()), None)
+    if not work:
+        raise RuntimeError(f"the work folder of a run is not in {kept}, so its files cannot be read")
+    return [path for path in sorted(work.rglob("*")) if path.is_file() and not path.is_symlink()
+            and not any(part.startswith(".") for part in path.relative_to(work).parts)]
+
+
 def story_of(run):
     """The commands that failed and the last message, so that a cause can be read in the log."""
     failed, last = [], ""
@@ -193,9 +208,7 @@ def keep(folder, plugin, result, report):
                     text = without_keys(trace.read_text(encoding="utf-8", errors="replace"))
                     name = f"{case['name']}-{arm}-{number}"
                     (folder / f"{name}.jsonl").write_text(text, encoding="utf-8")
-                    # The trace is in <run>/out. The pages that Claude made are elsewhere in <run>.
-                    pages = [page for page in sorted(trace.parent.parent.rglob("*.html"))
-                             if page.is_file() and not page.is_symlink() and page.stat().st_size < 2_000_000]
+                    pages = [page for page in files_of(run) if page.suffix == ".html" and page.stat().st_size < 2_000_000]
                     for count, page in enumerate(pages[:5], 1):
                         text = without_keys(page.read_text(encoding="utf-8", errors="replace"))
                         (folder / f"{name}-page{count}.html").write_text(text, encoding="utf-8")
@@ -265,6 +278,9 @@ def smoke_problem(plugin, config):
         errors = broken_runs(result)
         grade = grades(result, smoke["case"], smoke["grader"])
         if not errors and len(grade) == 1 and grade[0]["passed"]:
+            if not files_of(result["cases"][0]["arms"]["with"][0]):
+                return ("THE SMOKE TEST: Claude made the file, but we cannot find it", "Look at files_of in scripts/evals.py. "
+                        "The real runs did not start, because nobody could have judged their files.", "")
             print("The smoke test passed.", flush=True)
             return None
         story = [str(story_of(run)) for case in result["cases"] for runs in case["arms"].values() for run in runs]
@@ -329,6 +345,8 @@ def main(arguments, root=ROOT, ask=input):
 
     try:
         problem = next((found for plugin in plugins if (found := smoke_problem(plugin, config))), None)
+    except RuntimeError as error:
+        return stop("THE SMOKE TEST: the files of the run cannot be read", "Look at files_of in scripts/evals.py.", str(error))
     except ValueError as error:
         return stop("THIS COMPUTER: the path of the work folder is too long", "Run the evals on GitHub instead.", str(error))
     except subprocess.TimeoutExpired:

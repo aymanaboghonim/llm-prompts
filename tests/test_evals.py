@@ -26,7 +26,18 @@ def runs(score, count=3):
 # The first call is the smoke test. This is a stand-in where it passes.
 SMOKE = '''import json, sys
 if "none" in sys.argv:
-    run = {"graders": [{"name": "g", "passed": True, "explanation": ""}]}
+    import os
+    from pathlib import Path
+    # The folder as Claude Code 2.1.358 leaves it: closed, in "sealed".
+    kept = Path(os.environ["TMPDIR"], "claude-eval-abcdef")
+    (kept / "out").mkdir(parents=True)
+    (kept / "out/trace.jsonl").write_text("{}")
+    (kept / "sealed/home/cwd").mkdir(parents=True)
+    if "NOFILE" not in os.environ:
+        (kept / "sealed/home/cwd/page.html").write_text("x")
+    (kept / "sealed").chmod(0)
+    kept.chmod(0o500)
+    run = {"tracePath": str(kept / "out/trace.jsonl"), "graders": [{"name": "g", "passed": True, "explanation": ""}]}
     open(sys.argv[sys.argv.index("--json") + 1], "w").write(
         json.dumps({"cases": [{"name": "one", "arms": {"with": [run]}}]}))
     sys.exit()
@@ -143,9 +154,10 @@ class EvalsTest(unittest.TestCase):
 
     def test_what_we_keep_has_no_key(self):
         trace, kept = self.root / "run/out/trace.jsonl", self.root / "kept"
-        for folder in (trace.parent, self.root / "run/work"):
+        for folder in (trace.parent, self.root / "run/sealed/home/cwd"):
             folder.mkdir(parents=True)
-        (self.root / "run/work/page.html").write_text("<p>my-token</p>", encoding="utf-8")
+        (self.root / "run/sealed/home/cwd/page.html").write_text("<p>my-token</p>", encoding="utf-8")
+        (self.root / "run/sealed").chmod(0)
         trace.write_text('{"env": "my-token sk-ant-oat01-other"}', encoding="utf-8")
         run = self.result["cases"][0]["arms"]["with"][0]
         run["tracePath"] = str(trace)
@@ -202,9 +214,12 @@ class EvalsTest(unittest.TestCase):
 
     def test_the_real_runs_do_not_start_when_the_smoke_test_fails(self):
         log = self.tools / "calls.txt"
-        code = f"open({str(log)!r}, 'a').write('x')\n" + SMOKE.replace("True", "False")
+        code = f"open({str(log)!r}, 'a').write('x')\n" + SMOKE.replace('"passed": True', '"passed": False')
         self.stops("THE SMOKE TEST: g failed", code=code)
         self.assertEqual(log.read_text(encoding="utf-8"), "x")
+
+    def test_a_file_that_we_cannot_find_stops_everything(self):
+        self.stops("we cannot find it", NOFILE="1")
 
     def test_only_the_smoke_test(self):
         status, out = self.run_it(args=["--smoke"], code=SMOKE + "raise SystemExit('a real run')")

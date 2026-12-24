@@ -1,6 +1,6 @@
 # Experiment 1: does the review-page plugin help?
 
-Status: **plan, not run**. Written on 2026-12-24, before any result. An independent agent reviewed the first draft, and this version has its corrections.
+Status: **started, no valid result yet**. The plan was written on 2026-12-24, before any result. An independent agent reviewed the first draft, and this version has its corrections.
 
 ## Question
 
@@ -58,7 +58,13 @@ Decided now, so that nobody can move the line later. The first row that fits win
 
 Harm C means that the plugin starts when it should not: we fix that and report it. The limits of 3 and 4 are our choice.
 
-We run it once. A second run needs new tasks and a new plan.
+We run it once. A second run needs new tasks and a new plan. A run that broke does not count, if that was decided before anyone read the marks.
+
+### Runs
+
+| Run | Result |
+| :-- | :-- |
+| [51645255418](https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51645255418) | **Not valid.** All 16 runs worked, but our script did not find the files that Claude made, so the judge read only the last messages. We decided this from the missing files, before anyone opened the marks or the key. The agent that repaired the script had read four of the last messages. The raw files stay on the branch `results/review-page-1-51645255418`. |
 
 ## How it runs
 

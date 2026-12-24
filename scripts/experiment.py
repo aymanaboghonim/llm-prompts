@@ -134,10 +134,7 @@ def answer_of(run):
         content = (step.get("message") or {}).get("content") if isinstance(step.get("message"), dict) else None
         used = used or any(part.get("type") == "tool_use" and part.get("name") == "Skill"
                            for part in (content if isinstance(content, list) else []))
-    work = Path(run["tracePath"]).parent.parent / "home" / "cwd"
-    files = [path for path in sorted(work.rglob("*")) if path.is_file() and not path.is_symlink()
-             and path.suffix.lower() in TEXT_FILES and path.stat().st_size < 1_000_000
-             and not any(part.startswith(".") for part in path.relative_to(work).parts)]
+    files = [path for path in evals.files_of(run) if path.suffix.lower() in TEXT_FILES and path.stat().st_size < 1_000_000]
     return last, files, used
 
 

@@ -35,7 +35,10 @@ if args[0] == "-p":
     sys.exit()
 plugin, tmp = Path(args[2]), Path(os.environ["TMPDIR"])
 if "none" in args:
-    run = {"graders": [{"name": "g", "passed": "NOSMOKE" not in "EXTRA", "explanation": ""}]}
+    kept = tmp / "claude-eval-smoke"
+    (kept / "out").mkdir(parents=True); (kept / "sealed/home/cwd").mkdir(parents=True)
+    (kept / "out/trace.jsonl").write_text("{}"); (kept / "sealed/home/cwd/page.html").write_text("x")
+    run = {"tracePath": str(kept / "out/trace.jsonl"), "graders": [{"name": "g", "passed": "NOSMOKE" not in "EXTRA", "explanation": ""}]}
     Path(args[args.index("--json") + 1]).write_text(json.dumps({"cases": [{"name": "old", "arms": {"with": [run]}}]}))
     sys.exit()
 cases = []
@@ -43,12 +46,14 @@ for case in sorted((plugin / "evals").iterdir()):
     arms = {}
     for arm in ("with", "without"):
         run = tmp / f"claude-eval-{case.name}{arm}"
-        (run / "home/cwd").mkdir(parents=True); (run / "out").mkdir()
+        # The folder as Claude Code 2.1.358 leaves it: closed, in "sealed".
+        (run / "sealed/home/cwd").mkdir(parents=True); (run / "out").mkdir()
         if case.name == "dinner" and arm == "with":
-            (run / "home/cwd/page.html").write_text("<style>x</style><p>The band is still open</p>")
+            (run / "sealed/home/cwd/page.html").write_text("<style>x</style><p>The band is still open</p>")
         steps = [{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Skill", "input": {}}]}}] if arm == "with" else []
         steps.append({"type": "result", "result": f"See {run}/home/cwd/page.html EXTRA"})
         (run / "out/trace.jsonl").write_text("\\n".join(map(json.dumps, steps)))
+        (run / "sealed").chmod(0); run.chmod(0o500)
         error = None
         if case.name == "undo" and arm == "with" and Path(os.environ["HOME"], "break").exists():
             Path(os.environ["HOME"], "break").unlink()
