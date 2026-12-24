@@ -4,7 +4,7 @@
   "title_max_length": 72,
   "job_timeout_max_minutes": 20,
   "sensitive_files": [
-    ".github/workflows/*", ".github/dependabot.yml", ".claude/*", "config/*", "scripts/*", "Makefile"
+    ".github/workflows/*", ".github/dependabot.yml", ".claude/*", "config/*", "scripts/*", ".githooks/*", "Makefile"
   ],
   "pitfalls_file": "docs/pitfalls.md",
   "gitleaks": {

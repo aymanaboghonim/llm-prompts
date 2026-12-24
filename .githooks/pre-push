@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# The same checks as CI, before anything leaves this computer. Turn it on once with: make setup
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+exec make check

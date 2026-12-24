@@ -8,7 +8,9 @@ Run everything on your computer (Linux on x86_64; the secret scan does not run o
 make check
 ```
 
-You should see `OK` from the tests, a list of checks that all say `ok`, and `no leaks found`. CI runs the same command on every pull request.
+You should see `OK` from the tests, a list of checks that all say `ok`, and `no leaks found`. CI runs the same command on every pull request. To run it before each push too, turn it on once in your clone: `make setup`.
+
+The check for private names needs a list. [How it works, and what to do if you have none](private-names.md).
 
 | Gate | Blocks | Where |
 | :-- | :-- | :-- |
@@ -16,6 +18,7 @@ You should see `OK` from the tests, a list of checks that all say `ok`, and `no 
 | Files | Broken JSON, broken relative links, a pitfall without a guard | `make check` |
 | Workflows | An action not pinned to a full commit, missing permissions, no time limit, `pull_request_target` | `make check` |
 | Secrets | A key or token anywhere in the git history (gitleaks, pinned by checksum) | `make check` |
+| Private names | The name of a client, a private project or a person, in a file, a file name, a branch, a commit or a pull request | `make check` |
 | Pull request | A wrong branch name or title, or a review card for another commit | CI |
 | Sensitive files | A change to workflows, config, scripts or the guard that does not say its risk in plain words | CI |
 | CodeQL | Known security problems in Python and in the workflows | CI |
@@ -30,7 +33,6 @@ The gates above run on a pull request. [The guard](working-guard.md) stops a dan
 
 ## What is not covered yet
 
-- The check for private names, which needs a secret list.
 - Evals, licences and sources. They start with the first skill.
 - A model can review a change, but that is help, not a gate.
 

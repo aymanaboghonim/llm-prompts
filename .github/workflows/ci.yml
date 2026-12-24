@@ -25,7 +25,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Tests, files and secrets
+      - name: Tests, files, secrets and private names
+        env:
+          PRIVATE_NAMES: ${{ secrets.PRIVATE_NAMES }}
         run: make check
       - name: Pull request rules
         if: github.event_name == 'pull_request'
