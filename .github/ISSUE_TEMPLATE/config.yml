@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A question or an idea
+    url: https://github.com/aymanaboghonim/agent-groundwork/discussions
+    about: Discussions are the best place when nothing is broken.
+  - name: A security problem
+    url: https://github.com/aymanaboghonim/agent-groundwork/security/advisories/new
+    about: Report it in private. Do not open a public issue.

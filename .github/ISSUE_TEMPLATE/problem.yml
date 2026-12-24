@@ -1,0 +1,34 @@
+name: Something is wrong
+description: A check, a script or a plugin does not do what its page says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove keys, tokens and private names before you paste anything.
+  - type: input
+    id: part
+    attributes:
+      label: Which part?
+      placeholder: "review-page 0.1.0, or scripts/guard.py"
+    validations:
+      required: true
+  - type: textarea
+    id: ran
+    attributes:
+      label: What did you run?
+      description: Copy the command or the prompt as it is.
+    validations:
+      required: true
+  - type: textarea
+    id: saw
+    attributes:
+      label: What did you expect, and what did you see?
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system and tools, with versions
+      placeholder: "Ubuntu 24.04, Python 3.12, Claude Code 2.1.358"
+    validations:
+      required: true
