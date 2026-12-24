@@ -17,11 +17,16 @@ You should see `OK` from the tests, a list of checks that all say `ok`, and `no 
 | Workflows | An action not pinned to a full commit, missing permissions, no time limit, `pull_request_target` | `make check` |
 | Secrets | A key or token anywhere in the git history (gitleaks, pinned by checksum) | `make check` |
 | Pull request | A wrong branch name or title, or a review card for another commit | CI |
+| Sensitive files | A change to workflows, config, scripts or the guard that does not say its risk in plain words | CI |
 | CodeQL | Known security problems in Python and in the workflows | CI |
 | Main branch | A direct push, a force push, or a merge with a red check, for everyone | GitHub, from [repo settings](repo-settings.md) |
-| Settings | A GitHub setting that no longer matches the file | Daily check |
+| Settings | A GitHub setting that no longer matches the file | Weekly check |
 
 Dependabot opens a weekly pull request when an action has a new version, at least seven days after its release.
+
+## While you work
+
+The gates above run on a pull request. [The guard](working-guard.md) stops a dangerous command on your computer, before it runs.
 
 ## What is not covered yet
 

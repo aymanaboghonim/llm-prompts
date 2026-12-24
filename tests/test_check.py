@@ -122,6 +122,32 @@ class PullRequest(unittest.TestCase):
         self.assertEqual(self.problems(body=None), {"Review card"})
         self.assertEqual(self.problems(head={"sha": "b" * 40}), {"Review card"})
 
+    def test_a_sensitive_file_needs_its_risk_in_words(self):
+        def found(changed, body=""):
+            pull = {**PULL, "body": PULL["body"] + body}
+            return bool(check.check_pr(pull, CONFIG, changed)["Sensitive files"])
+        for name in (".github/workflows/ci.yml", ".claude/settings.json", "config/gates.json", "scripts/a/b.sh"):
+            with self.subTest(name):
+                self.assertTrue(found([name]))
+                self.assertTrue(found([name], "\nRisk: none\n"))
+                self.assertFalse(found([name], "\nRisk: a mistake here can open main to everyone\n"))
+        self.assertFalse(found(["README.md", "docs/gates.md"]))
+
+    def test_changed_files_come_from_git(self):
+        with tempfile.TemporaryDirectory() as folder:
+            def git(*args):
+                return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                                       "-c", "commit.gpgsign=false", *args],
+                                      cwd=folder, check=True, capture_output=True, text=True, timeout=30).stdout.strip()
+            git("init", "-q")
+            git("commit", "-q", "--allow-empty", "-m", "one")
+            base = git("rev-parse", "HEAD")
+            Path(folder, "Makefile").write_text("x", encoding="utf-8")
+            git("add", ".")
+            git("commit", "-q", "-m", "two")
+            pull = {"base": {"sha": base}, "head": {"sha": git("rev-parse", "HEAD")}}
+            self.assertEqual(check.changed_files(pull, folder), ["Makefile"])
+
     def test_only_the_real_bot_is_exempt(self):
         ref = {"ref": "dependabot/github_actions/x-1"}
         self.assertEqual(self.problems(head=ref, title="Bump x", body="", user={"login": "dependabot[bot]"}), set())

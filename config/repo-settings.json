@@ -1,5 +1,5 @@
 {
-  "environment": {"name": "repo-settings", "secret": "SETTINGS_TOKEN", "branch": "main"},
+  "environment": {"name": "repo-settings", "secret": "SETTINGS_TOKEN", "branches": ["main"], "admins_can_bypass": false},
   "token": {"days": 180, "warn_days": 14},
   "repo": {
     "description": "Skills, agents and CI guards for Claude Code and other AI coding agents, with security checks and copy-paste examples. Work in progress (0.1).",

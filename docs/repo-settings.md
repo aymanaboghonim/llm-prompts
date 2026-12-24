@@ -6,11 +6,11 @@ The settings of this repo live in [`config/repo-settings.json`](../config/repo-s
 | :-- | :-- | :-- |
 | A pull request changes the file | `plan` shows what would change | No |
 | The pull request is merged | `apply` sends only what differs, then reads GitHub again to prove it | Yes |
-| Every day | `check` fails if someone changed a setting by hand | No |
+| Every Monday | `check` fails if someone changed a setting by hand | No |
 
-A difference found by the daily check is reported, not undone, because a person may have had a reason. Start the workflow with `apply` to bring the file back. A ruleset that is not in the file is never deleted by the script.
+A difference found by the weekly check is reported, not undone, because a person may have had a reason. Start the workflow with `apply` to bring the file back. A ruleset that is not in the file is never deleted by the script.
 
-Try it without changing anything:
+Try it without changing anything, from the folder of the repo:
 
 ```bash
 GITHUB_REPOSITORY=aymanaboghonim/agent-groundwork GITHUB_TOKEN="$(gh auth token)" python3 scripts/settings.py plan
@@ -18,7 +18,7 @@ GITHUB_REPOSITORY=aymanaboghonim/agent-groundwork GITHUB_TOKEN="$(gh auth token)
 
 ## The one human step
 
-The normal token of a workflow cannot change settings, so the owner creates one token, once:
+This step is for the owner of the repo. The normal token of a workflow cannot change settings, so the owner creates one token, once:
 
 ```bash
 scripts/setup-token.sh --dry-run   # what it will do
@@ -29,7 +29,7 @@ GitHub creates these tokens in the browser only. The script does the rest: it cr
 
 - The token is for this repo only, and only jobs on `main` can read it.
 - It has two write permissions. **Administration** changes the settings. **Contents** is there because GitHub shows the merge settings only to a token that has it.
-- It is a strong token: whoever holds it can change this repo. That is why it ends after 180 days (our choice). From 14 days before that, the daily check fails and says so, and you run the script again.
+- It is a strong token: whoever holds it can change this repo. That is why it ends after 180 days (our choice). From 14 days before that, the weekly check fails and says so, and you run the script again.
 
 ## When it fails
 
@@ -39,7 +39,7 @@ The first lines of the run say where the problem is and what to do, so a token p
 | :-- | :-- | :-- |
 | THE TOKEN | It is missing, it ended, it ends soon, or it lacks a permission. Four different messages. | Run `scripts/setup-token.sh` |
 | THE SETTINGS | Someone changed GitHub by hand. The token is fine. | Update the file, or start the workflow with `apply` |
-| OUR FILE | GitHub does not accept a value in the file. | Fix the file in a pull request |
+| OUR FILE | GitHub does not accept a value, or the file asks for something dangerous: a new name, private, archived, or no protection for `main`. Then nothing is sent. | Fix the file in a pull request |
 | GITHUB | GitHub is down, or it got too many requests. | Wait, then run it again |
 | OUR SCRIPT | An error we did not expect. | Open an issue with the text |
 
@@ -52,7 +52,7 @@ Each run writes who started it, the commit, every setting before, and every requ
 ## Limits
 
 - GitHub stops scheduled workflows in a public repo after 60 days without activity.
-- An admin can still change a rule by hand. The daily check finds it, up to a day later.
+- An admin can still change a rule by hand. The weekly check finds it, up to a week later. It is silent when all is fine, so it does not become noise.
 
 ## Sources
 
