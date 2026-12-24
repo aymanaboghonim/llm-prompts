@@ -10,10 +10,10 @@ on:
         type: string
         required: true
       mode:
-        description: look runs each case once and writes no record, full is for a release
+        description: smoke is one run, look is each case once, full is for a release
         type: choice
-        options: [look, full]
-        default: look
+        options: [smoke, look, full]
+        default: smoke
 
 permissions:
   contents: read
@@ -62,7 +62,7 @@ jobs:
         run: |
           set -o pipefail
           options=(--yes --keep "$RUNNER_TEMP/evals")
-          [ "$MODE" = full ] || options+=(--look)
+          [ "$MODE" = full ] || options+=("--$MODE")
           python3 scripts/evals.py "$VERSION" "${options[@]}" | tee "$RUNNER_TEMP/output.txt"
       - name: Show the report
         if: always()

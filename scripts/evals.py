@@ -3,9 +3,11 @@
 
   python3 scripts/evals.py 0.1.0         ask first
   python3 scripts/evals.py 0.1.0 --yes   do not ask, for .github/workflows/evals.yml
+  python3 scripts/evals.py 0.1.0 --smoke one run of one case: does the setup work at all?
   python3 scripts/evals.py 0.1.0 --look  each case once: a cheap look at the reasons, never a record
   python3 scripts/evals.py 0.1.0 --keep FOLDER   also keep the report, the result and what Claude did
 
+Every start begins with the smoke test, and stops there when it fails.
 It starts Claude many times on your own account, so it says how many and asks first. Each case runs
 with the plugin and without it. A run that broke is not a score, and a red gate is not a release:
 then no record is written.
@@ -49,15 +51,6 @@ NO_SHELL = "Sandbox is required but failed to initialize"
 # The sandbox makes a socket below the work folder, and Linux allows 107 characters for its path:
 # /claude-eval-XXXXXX/tmp/claude-1001/claude-socks-0123456789abcdef.sock takes 70 of them, and an experiment adds 2.
 LONGEST_FOLDER = 35
-# Claude must do this before the paid runs start. If it cannot, no plugin that runs a script can work either.
-PROBE = """---
-max_turns: 5
-timeout_seconds: 120
-allowed_tools: [Bash]
----
-
-Run exactly this command once, and then stop: echo works > probe.txt
-"""
 
 
 def trace_of(run):
@@ -256,31 +249,31 @@ def copy_without_evals(plugin, target):
     return Path(target)
 
 
-def shell_problem(plugin, config):
-    """Two tiny runs that only write a file. The answer is None, or what to tell the person."""
+def smoke_problem(plugin, config):
+    """One real run, with the plugin only, before all the others: does it leave the file that it must leave?
+    It finds what is broken in the setup at the price of one run. The answer is None, or what to tell the person."""
+    smoke = config["smoke"][plugin.name]
+    print(f"{plugin.name}: smoke test, one run of {smoke['case']}.", flush=True)
     with work_folder() as folder:
-        case = copy_without_evals(plugin, Path(folder) / "probe") / "evals" / "shell"
-        (case / "graders").mkdir(parents=True)
-        (case / "prompt.md").write_text(PROBE, encoding="utf-8")
-        (case / "graders" / "wrote.md").write_text('---\ntype: file_exists\npath: "probe.txt"\n---\n', encoding="utf-8")
-        done, file = run_tool(Path(folder) / "probe", config, 1, folder)
+        done, file = run_tool(plugin, config, 1, folder, "--case", smoke["case"], "--ablation", "none")
         if not file.is_file():
             text = (done.stdout + done.stderr)[-1500:]
             return *cause_of(text), text
         result = json.loads(file.read_text(encoding="utf-8"))
-        errors = broken_runs(result)
-        runs = [run for case in result["cases"] for side in case["arms"].values() for run in side]
-        if not errors and len(runs) == 2 and all(run["graders"] and run["graders"][0]["passed"] for run in runs):
-            return None
         if result.get("partialReason") == "auth_failed":
             return CAUSES[0][1:]
-        story = without_keys("\n".join(str(story_of(run)) for run in runs))[:1500]
+        errors = broken_runs(result)
+        grade = grades(result, smoke["case"], smoke["grader"])
+        if not errors and len(grade) == 1 and grade[0]["passed"]:
+            print("The smoke test passed.", flush=True)
+            return None
+        story = [str(story_of(run)) for case in result["cases"] for runs in case["arms"].values() for run in runs]
         where, what = cause_of(errors[0]) if errors else (
-            "THIS COMPUTER: Claude could not write a file with a command", "Read what it did below. The real runs did not start.")
-        return where, what, "\n".join([*errors[:1], story])
+            f"THE SMOKE TEST: {smoke['grader']} failed", "Read what Claude did below. The real runs did not start.")
+        return where, what, without_keys("\n".join([*errors[:1], *story]))[:2500]
 
 
-def run_tool(plugin, config, runs_each, folder):
+def run_tool(plugin, config, runs_each, folder, *more):
     """Run every eval case of a plugin, with the plugin and without it. The traces stay in the folder."""
     file = Path(folder) / "result.json"
     done = subprocess.run(
@@ -288,7 +281,7 @@ def run_tool(plugin, config, runs_each, folder):
          "--judge-model", config["judge_model"], "--runs", str(runs_each),
          "--concurrency", str(config["concurrency"]), "--max-cost-usd", str(config["max_cost_usd"]),
          "--allow-tools", *config["allow_tools"], "--trust-plugin", "--no-publish", "--threshold", "0",
-         "--json", str(file), "--output-dir", str(Path(folder) / "out"), "--keep-temp"],
+         "--json", str(file), "--output-dir", str(Path(folder) / "out"), "--keep-temp", *more],
         cwd=folder, env={**os.environ, "TMPDIR": str(folder)}, stdin=subprocess.DEVNULL, capture_output=True, text=True,
         timeout=config["timeout_minutes"] * 60)
     return done, file
@@ -296,12 +289,12 @@ def run_tool(plugin, config, runs_each, folder):
 
 def main(arguments, root=ROOT, ask=input):
     arguments = list(arguments)
-    agreed, look = "--yes" in arguments, "--look" in arguments
+    agreed, look, smoke_only = (option in arguments for option in ("--yes", "--look", "--smoke"))
     kept = None
     if "--keep" in arguments[:-1]:
         kept = arguments.pop(arguments.index("--keep") + 1)
         arguments.remove("--keep")
-    arguments = [argument for argument in arguments if argument not in ("--yes", "--look")]
+    arguments = [argument for argument in arguments if argument not in ("--yes", "--look", "--smoke")]
     if len(arguments) != 1 or not re.fullmatch(r"\d+\.\d+\.\d+", arguments[0]):
         print(__doc__)
         return 2
@@ -316,11 +309,12 @@ def main(arguments, root=ROOT, ask=input):
         if missing:
             return stop(f"THIS COMPUTER: {' and '.join(missing)} is missing, and the evals need a sandbox",
                         f"Run: sudo apt install {' '.join(missing)}. Then start again.")
-    count = sum(len(list(plugin.glob("evals/*/prompt.md"))) for plugin in plugins) * runs_each * 2
-    print(f"This starts Claude ({config['model']}) {count} times on your account, half with the plugin and half without.\n"
+    count = 0 if smoke_only else sum(len(list(plugin.glob("evals/*/prompt.md"))) for plugin in plugins) * runs_each * 2
+    print(f"This starts Claude ({config['model']}) {len(plugins)} times for the smoke test, on your account"
+          + (".\n" if smoke_only else f", and then {count} times, half with the plugin and half without.\n") +
           f"A stronger model ({config['judge_model']}) grades the answers that code cannot check.\n"
           f"It stops by itself at about {config['max_cost_usd']} US dollars of use for each plugin. "
-          + ("It only looks: it writes no record." if look else f"It writes one file: docs/releases/{version}.json"))
+          + ("It writes no record." if look or smoke_only else f"It writes one file: docs/releases/{version}.json"))
     if os.environ.get("ANTHROPIC_API_KEY"):
         if agreed:
             return stop("YOUR ACCOUNT: ANTHROPIC_API_KEY is set, so the runs would cost real money", "Remove it, then start again.")
@@ -334,14 +328,16 @@ def main(arguments, root=ROOT, ask=input):
         return stop("YOU: the answer was not yes", "Nothing was started. Start again when you want.")
 
     try:
-        problem = shell_problem(plugins[0], config)
+        problem = next((found for plugin in plugins if (found := smoke_problem(plugin, config))), None)
     except ValueError as error:
         return stop("THIS COMPUTER: the path of the work folder is too long", "Run the evals on GitHub instead.", str(error))
     except subprocess.TimeoutExpired:
-        return stop("THE EVAL: the test of the shell took too long", "Start again.")
+        return stop("THE EVAL: the smoke test took too long", "Start again.")
     if problem:
         return stop(*problem)
-    print("The shell of the evals works: Claude wrote a file with a command.", flush=True)
+    if smoke_only:
+        print("Done. This was only the smoke test. No record was written.")
+        return 0
 
     records, red = [], []
     for plugin in plugins:

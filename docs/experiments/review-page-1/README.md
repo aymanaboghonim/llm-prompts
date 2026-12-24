@@ -65,7 +65,7 @@ We run it once. A second run needs new tasks and a new plan.
 The owner starts [`experiment.yml`](../../../.github/workflows/experiment.yml) on `main`. [`experiment.py`](../../../scripts/experiment.py) does the rest:
 
 1. It copies the plugin, and gives Claude only the requests. If the notes of the judge appear in a run, nothing is saved.
-2. It lets Claude write one file with a command. If that fails, nothing else starts.
+2. It runs a smoke test: one task that is not part of the experiment, with the plugin. If no page comes out, nothing else starts.
 3. It runs both sides, and repeats a task that broke, as the table above says.
 4. It opens each page in Chrome, so that the judge reads words and not code. The judge also reads folded parts.
 5. It puts each pair on a random side. `key.json` says which side had the plugin: open it last.
