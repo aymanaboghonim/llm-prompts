@@ -67,15 +67,16 @@ flowchart TB
   O -->|"accepts"| MA
   MA --> SI & RS
   MA -->|"the owner starts it"| RE["<b>release.yml</b><br/>makes the tag and the notes"]
+  MA -->|"a person starts it"| EV["<b>evals.yml</b><br/>does a plugin really help?"]
   classDef person fill:#dfe8d0,stroke:#4f5d2a,color:#2b3318,stroke-width:1.5px
   classDef own fill:#7a4a24,stroke:#5a3417,color:#fff8ec,stroke-width:2px
   classDef data fill:#f3e6d3,stroke:#7a4a24,color:#3b3127,stroke-width:1.5px
   class PR,O person
-  class CI,CQ,SI,RS,RE own
+  class CI,CQ,SI,RS,RE,EV own
   class MA data
 ```
 
-Before the pull request, `make check` runs the same checks as `ci.yml` on your computer. After it, GitHub refuses the merge when a check is red, for everyone. `site.yml` and `repo-settings.yml` run only when a file that they use has changed. `release.yml` runs only when a person starts it.
+Before the pull request, `make check` runs the same checks as `ci.yml` on your computer. After it, GitHub refuses the merge when a check is red, for everyone. `site.yml` and `repo-settings.yml` run only when a file that they use has changed. `evals.yml` and `release.yml` run only when a person starts them.
 
 ## Why it is built like this
 

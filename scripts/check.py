@@ -79,7 +79,7 @@ def check_workflows(root, config):
             limit = re.search(r"^    timeout-minutes:\s*(\d+)", body, flags=re.M)
             if not limit:
                 problems.append(f"{name}: job {job} has no timeout-minutes")
-            elif int(limit[1]) > config["job_timeout_max_minutes"]:
+            elif int(limit[1]) > config.get("job_timeout_exceptions", {}).get(path.name, config["job_timeout_max_minutes"]):
                 problems.append(f"{name}: job {job} has a time limit that is too long")
     return problems
 

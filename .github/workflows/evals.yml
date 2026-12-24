@@ -1,0 +1,63 @@
+name: Evals
+
+# A person starts it: Actions > Evals > Run workflow. It uses the limit of the owner's Claude plan,
+# so it never runs on a pull request or on a schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version that the record is for, such as 0.1.0
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals
+  cancel-in-progress: false
+
+jobs:
+  evals:
+    name: evals
+    if: github.ref == 'refs/heads/main' && github.repository == 'aymanaboghonim/agent-groundwork'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: evals # only main can read its secret
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the sandbox tools
+        timeout-minutes: 5
+        # Ubuntu 24.04 blocks bubblewrap until it has this profile:
+        # https://code.claude.com/docs/en/sandbox-troubleshooting#add-an-apparmor-profile-for-bubblewrap
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          sudo tee /etc/apparmor.d/bwrap > /dev/null <<'EOF'
+          abi <abi/4.0>,
+          include <tunables/global>
+
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+            include if exists <local/bwrap>
+          }
+          EOF
+          sudo systemctl reload apparmor
+          bwrap --ro-bind / / --unshare-all true
+      - name: Install Claude Code
+        run: npm install --global "@anthropic-ai/claude-code@$(jq -r .claude_code_version config/plugins.json)"
+        timeout-minutes: 3
+      - name: Run the evals
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -o pipefail
+          python3 scripts/evals.py "$VERSION" --yes | tee "$RUNNER_TEMP/report.txt"
+      - name: Show the report
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/report.txt" ] || exit 0
+          { echo '```text'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

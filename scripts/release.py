@@ -75,8 +75,8 @@ def evidence_problems(root, version):
             problems.append(f"{name}: {plugin['name']} needs 'score_with' and 'score_without', from 0 to 1.")
         elif scores[0] < scores[1]:
             problems.append(f"{name}: {plugin['name']} did worse with the plugin than without it.")
-        if not real_date(run.get("date")) or not run.get("model") or not run.get("claude_code_version"):
-            problems.append(f"{name}: {plugin['name']} needs a real 'date', a 'model' and a 'claude_code_version'.")
+        if not real_date(run.get("date")) or not all(run.get(key) for key in ("model", "judge_model", "claude_code_version")):
+            problems.append(f"{name}: {plugin['name']} needs a real 'date', a 'model', a 'judge_model' and a 'claude_code_version'.")
     return problems
 
 
