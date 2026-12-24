@@ -1,6 +1,6 @@
 # Experiment 1: does the review-page plugin help?
 
-Status: **started, no valid result yet**. The plan was written on 2026-12-24, before any result. An independent agent reviewed the first draft, and this version has its corrections.
+Status: **replaced before anyone saw its result**, by [experiment 2](../review-page-2/README.md), which has the same tasks in Arabic. The plan was written on 2026-12-24, before any result. An independent agent reviewed the first draft, and this version has its corrections.
 
 ## Question
 
@@ -66,6 +66,7 @@ We run it once. A second run needs new tasks and a new plan. A run that broke do
 | Run | Result |
 | :-- | :-- |
 | [51645255418](https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51645255418) | **Not valid.** All 16 runs worked, but our script did not find the files that Claude made, so the judge read only the last messages. We decided this from the missing files, before anyone opened the marks or the key. The agent that repaired the script had read four of the last messages. The raw files stay on the branch `results/review-page-1-51645255418`. |
+| [51662857341](https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51662857341) | **Complete, but not judged.** The owner is the judge, and said that they would miss small differences in English. This was before they opened a result, and nobody has opened the marks or the key. We make no claim from this run. It stays closed on the branch `results/review-page-1-51662857341`, so that people who read English well can still judge it. |
 
 ## Rehearsal
 

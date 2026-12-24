@@ -8,7 +8,7 @@ on:
       experiment:
         description: The folder in docs/experiments/
         type: choice
-        options: [review-page-1]
+        options: [review-page-2]
         required: true
       mode:
         description: A rehearsal takes two practice tasks through the whole path. The real run needs one.

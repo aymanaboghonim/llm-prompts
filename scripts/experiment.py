@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run experiment 1: the same tasks with a plugin and without it, and hide which side is which.
+"""Run an experiment: the same tasks with a plugin and without it, and hide which side is which.
 
-    python3 scripts/experiment.py docs/experiments/review-page-1 review-page OUT_FOLDER --rehearsal
-    python3 scripts/experiment.py docs/experiments/review-page-1 review-page OUT_FOLDER --rehearsed verdict.json
+    python3 scripts/experiment.py docs/experiments/review-page-2 review-page OUT_FOLDER --rehearsal
+    python3 scripts/experiment.py docs/experiments/review-page-2 review-page OUT_FOLDER --rehearsed verdict.json
 
 A rehearsal takes the practice tasks of rehearsal.json through the same steps, up to the verdict. The real run starts
 only with the verdict of a rehearsal of the same code. Something that is missing is a problem, never an empty result:

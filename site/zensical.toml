@@ -18,6 +18,7 @@ nav = [
     { "Repo settings" = "repo-settings.md" },
     { "Releases" = "releases.md" },
     { "Experiment 1" = "experiment-1.md" },
+    { "Experiment 2" = "experiment-2.md" },
   ] },
   { "About" = [
     { "Architecture" = "architecture.md" },

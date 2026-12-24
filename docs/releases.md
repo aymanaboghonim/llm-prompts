@@ -76,7 +76,7 @@ The first three runs, on 2026-12-24, are **not valid**: 0.72, 0.78 and 0.72 with
 
 The tool also closes the work folder after a run, so the files that Claude made were missing from what we kept (P-02).
 
-Until a better design has run, we say "not shown to help". The plan for it is [experiment 1](experiments/review-page-1/README.md).
+Until a better design has run, we say "not shown to help". The plan for it is [experiment 1](experiments/review-page-1/README.md), and [experiment 2](experiments/review-page-2/README.md) runs it in Arabic.
 
 ## Not covered
 
