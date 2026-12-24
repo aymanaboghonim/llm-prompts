@@ -251,7 +251,7 @@ def main(arguments, root=ROOT, choose=random.SystemRandom()):
     tasks = json.loads(source.read_text(encoding="utf-8"))
     print(f"{len(tasks)} tasks, once with {plugin.name} and once without it. This can take many minutes.", flush=True)
     browser_path()  # stop now, not after the runs
-    problem = evals.shell_problem(plugin, config)
+    problem = evals.smoke_problem(plugin, config)
     if problem:
         return evals.stop(*problem)
     with evals.work_folder() as folder:

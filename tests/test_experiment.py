@@ -34,9 +34,9 @@ if args[0] == "-p":
         "facts": [{"mark": "right", "quote": ""}] * (2 if "88 guests" in prompt else 1), "usable": True}}))
     sys.exit()
 plugin, tmp = Path(args[2]), Path(os.environ["TMPDIR"])
-if plugin.name == "probe":
-    run = {"graders": [{"name": "wrote", "passed": "NOSHELL" not in "EXTRA", "explanation": ""}]}
-    Path(args[args.index("--json") + 1]).write_text(json.dumps({"cases": [{"name": "shell", "arms": {"with": [run], "without": [run]}}]}))
+if "none" in args:
+    run = {"graders": [{"name": "g", "passed": "NOSMOKE" not in "EXTRA", "explanation": ""}]}
+    Path(args[args.index("--json") + 1]).write_text(json.dumps({"cases": [{"name": "old", "arms": {"with": [run]}}]}))
     sys.exit()
 cases = []
 for case in sorted((plugin / "evals").iterdir()):
@@ -69,7 +69,8 @@ class ExperimentTest(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.base = Path(folder.name)
         self.root, self.out, self.tools = self.base / "repo", self.base / "out", self.base / "bin"
-        for name, text in {"config/plugins.json": (ROOT / "config/plugins.json").read_text(encoding="utf-8"),
+        for name, text in {"config/plugins.json": (ROOT / "config/plugins.json").read_text(encoding="utf-8").replace(
+                               '"smoke": {', '"smoke": {"demo": {"case": "old", "grader": "g"}, '),
                            "x/tasks.json": json.dumps(TASKS), "plugins/demo/.claude-plugin/plugin.json": "{}",
                            "plugins/demo/evals/old/prompt.md": "old"}.items():
             path = self.root / name
@@ -152,8 +153,8 @@ class ExperimentTest(unittest.TestCase):
         self.run_it()
         self.assertIn("never overwritten", self.run_it()[1])
 
-    def test_nothing_starts_without_a_shell(self):
-        status, out = self.run_it(extra="NOSHELL")
+    def test_nothing_starts_when_the_smoke_test_fails(self):
+        status, out = self.run_it(extra="NOSMOKE")
         self.assertEqual((status, self.out.exists()), (1, False), out)
 
     def test_an_api_key_costs_money(self):

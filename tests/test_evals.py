@@ -23,12 +23,12 @@ def runs(score, count=3):
     return [{"score": score, "graders": [{"name": "g", "passed": True, "explanation": "fine"}]} for _ in range(count)]
 
 
-# The first call only tests the shell. This is a stand-in where it works.
-PROBE = '''import json, sys
-if sys.argv[3].endswith("/probe"):
-    run = {"graders": [{"name": "wrote", "passed": True, "explanation": ""}]}
+# The first call is the smoke test. This is a stand-in where it passes.
+SMOKE = '''import json, sys
+if "none" in sys.argv:
+    run = {"graders": [{"name": "g", "passed": True, "explanation": ""}]}
     open(sys.argv[sys.argv.index("--json") + 1], "w").write(
-        json.dumps({"cases": [{"name": "shell", "arms": {"with": [run], "without": [run]}}]}))
+        json.dumps({"cases": [{"name": "one", "arms": {"with": [run]}}]}))
     sys.exit()
 '''
 
@@ -50,6 +50,7 @@ class EvalsTest(unittest.TestCase):
         self.tools = Path(folder.name) / "bin"
         self.tools.mkdir()
         config = json.loads((ROOT / "config/plugins.json").read_text(encoding="utf-8"))
+        config["evals"]["smoke"] = {"demo": {"case": "one", "grader": "g"}}
         config["evals"]["hard_gates"] = {"demo": [{"case": "one", "grader": "g", "rule": "never do it"}]}
         for name, text in {"config/plugins.json": json.dumps(config),
                            "plugins/demo/.claude-plugin/plugin.json": '{"name": "demo", "version": "0.2.0"}',
@@ -70,7 +71,7 @@ class EvalsTest(unittest.TestCase):
     def run_it(self, answers=("yes",), code=None, args=(), **env):
         file = self.tools / "answer.json"
         file.write_text(json.dumps(self.result), encoding="utf-8")
-        self.tool("claude", code or PROBE + "import shutil\n"
+        self.tool("claude", code or SMOKE + "import shutil\n"
                   f"shutil.copy({str(file)!r}, sys.argv[sys.argv.index('--json') + 1])\n")
         answers, out = iter(answers), io.StringIO()
         with mock.patch.dict(os.environ, {"PATH": str(self.tools), "ANTHROPIC_API_KEY": "", "HOME": str(self.root.parent), **env}), contextlib.redirect_stdout(out):
@@ -199,8 +200,21 @@ class EvalsTest(unittest.TestCase):
                                        "5 attempts. Restart to retry."))
         self.stops("the sandbox did not start, so Claude could not run any command")
 
-    def test_the_real_runs_do_not_start_when_the_shell_does_not_work(self):
-        self.stops("could not write a file with a command", code=PROBE.replace("True", "False") + "raise SystemExit('a real run')")
+    def test_the_real_runs_do_not_start_when_the_smoke_test_fails(self):
+        log = self.tools / "calls.txt"
+        code = f"open({str(log)!r}, 'a').write('x')\n" + SMOKE.replace("True", "False")
+        self.stops("THE SMOKE TEST: g failed", code=code)
+        self.assertEqual(log.read_text(encoding="utf-8"), "x")
+
+    def test_only_the_smoke_test(self):
+        status, out = self.run_it(args=["--smoke"], code=SMOKE + "raise SystemExit('a real run')")
+        self.assertEqual((status, self.record.exists()), (0, False), out)
+
+    def test_every_plugin_has_a_smoke_test_that_code_can_check(self):
+        smoke = json.loads((ROOT / "config/plugins.json").read_text(encoding="utf-8"))["evals"]["smoke"]
+        for plugin in (ROOT / "plugins").iterdir():
+            case = plugin / "evals" / smoke[plugin.name]["case"] / "graders"
+            self.assertIn("type: file_exists", (case / f"{smoke[plugin.name]['grader']}.md").read_text(encoding="utf-8"))
 
     def test_the_path_of_the_socket_fits(self):
         with mock.patch.dict(os.environ, {"HOME": str(self.root.parent)}), evals.work_folder() as folder:
