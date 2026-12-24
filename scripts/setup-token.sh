@@ -35,7 +35,10 @@ if [ "${1:-}" = "--dry-run" ]; then say "Dry run: nothing was changed."; say "$U
 
 command -v gh >/dev/null 2>&1 || stop "gh is not installed: https://cli.github.com"
 [ "$(gh api "repos/$REPO" --jq .permissions.admin 2>/dev/null)" = "true" ] || stop "gh is not signed in as an admin of $REPO"
-read -r -p "Go on? Type yes: " answer
+answer=""
+while [ -z "$answer" ]; do  # an empty line, such as one pasted with the command, is not an answer
+  read -r -p "Go on? Type the word yes, then press Enter: " answer || stop "nothing was changed"
+done
 [ "$answer" = "yes" ] || stop "nothing was changed"
 
 printf '%s' '{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' |

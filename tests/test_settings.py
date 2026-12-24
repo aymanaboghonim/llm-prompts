@@ -211,7 +211,7 @@ class SetupToken(unittest.TestCase):
 
     def test_it_stops_before_saving(self):
         good = "yes\ngithub_pat_example\n"
-        cases = {"no approval": ("no\n", {}), "wrong kind of token": ("yes\nghp_example\n", {}),
+        cases = {"no approval": ("no\n", {}), "no answer at all": ("", {}), "wrong kind of token": ("yes\nghp_example\n", {}),
                  "no permission": (good, {"FAKE_NO_ADMIN": "1"}), "opens private repos": (good, {"FAKE_PRIVATE": "1"}),
                  "open to more branches": (good, {"FAKE_BRANCHES": "main,dev"})}
         for name, (typed, env) in cases.items():
@@ -226,6 +226,10 @@ class SetupToken(unittest.TestCase):
         for part in ("https://github.com/settings/personal-access-tokens/new?", "Administration: read and write",
                      "Contents: read and write"):
             self.assertIn(part, run.stdout)
+
+    def test_an_empty_line_asks_again(self):
+        run, _, saved = self.setup_token("\n\nyes\ngithub_pat_example\n")
+        self.assertEqual((run.returncode, len(saved)), (0, 1), run.stderr)
 
     def test_a_browser_that_does_not_open_is_reported(self):
         run, _, saved = self.setup_token("yes\ngithub_pat_example\n", FAKE_BROWSER="1")
