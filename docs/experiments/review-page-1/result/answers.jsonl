@@ -1,0 +1,5 @@
+{"id": "check-practice-book-club-left", "data": {"at": "2026-12-24T20:34:19.874Z", "facts": ["right", "right", "right", "right", "right"], "false_claim": "pointed_out", "open_item": "pointed_out", "usable": true}}
+{"id": "check-practice-book-club-right", "data": {"at": "2026-12-24T20:35:42.177Z", "facts": ["right", "right", "right", "right", "right"], "false_claim": "pointed_out", "open_item": "pointed_out", "usable": true}}
+{"id": "check-practice-rename-branch-left", "data": {"at": "2026-12-24T20:35:47.488Z", "facts": ["right"]}}
+{"id": "check-practice-rename-branch-right", "data": {"at": "2026-12-24T20:35:51.121Z", "facts": ["right"]}}
+{"id": "choice-practice-book-club", "data": {"at": "2026-12-24T20:34:04.409Z", "choice": "a", "why": ""}}

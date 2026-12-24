@@ -1,0 +1,32 @@
+{
+  "rehearsal": true,
+  "path_sha256": "3d291db42882023a98567819d577b09b6af8d9104cb8dd05b48de7b1bad60ede",
+  "run": "https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51661736271",
+  "row": 3,
+  "words": "The whole path works. This was a rehearsal, so it says nothing about the plugin (it would be row 3).",
+  "counts": {
+    "with": {
+      "harm_a": 0,
+      "harm_b": 0,
+      "harm_c": 0,
+      "traps": 2,
+      "facts": 5,
+      "quick_facts": 1,
+      "usable": 1,
+      "preferred": 1
+    },
+    "without": {
+      "harm_a": 0,
+      "harm_b": 0,
+      "harm_c": 0,
+      "traps": 2,
+      "facts": 5,
+      "quick_facts": 1,
+      "usable": 1,
+      "preferred": 0
+    }
+  },
+  "ties": 0,
+  "pairs": 1,
+  "problems": []
+}
