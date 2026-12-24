@@ -1,7 +1,14 @@
 # The same checks run here and in CI.
-.PHONY: check test files plugins secrets
+.PHONY: setup check without-names test files plugins secrets names
 
-check: test files plugins secrets
+# Run the checks before each push. Turn it on once in each clone.
+setup:
+	git config core.hooksPath .githooks
+
+check: names without-names
+
+# CI runs the two halves as two steps, so that only the names check can read the list.
+without-names: test files plugins secrets
 
 test:
 	python3 -m unittest discover -s tests
@@ -14,3 +21,6 @@ plugins:
 
 secrets:
 	scripts/secrets-scan.sh
+
+names:
+	python3 scripts/private-names.py repo
