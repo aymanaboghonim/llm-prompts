@@ -60,6 +60,18 @@ Harm C means that the plugin starts when it should not: we fix that and report i
 
 We run it once. A second run needs new tasks and a new plan.
 
+## How it runs
+
+The owner starts [`experiment.yml`](../../../.github/workflows/experiment.yml) on `main`. [`experiment.py`](../../../scripts/experiment.py) does the rest:
+
+1. It copies the plugin, and gives Claude only the requests. If the notes of the judge appear in a run, nothing is saved.
+2. It lets Claude write one file with a command. If that fails, nothing else starts.
+3. It runs both sides, and repeats a task that broke, as the table above says.
+4. It opens each page in Chrome, so that the judge reads words and not code. The judge also reads folded parts.
+5. It puts each pair on a random side. `key.json` says which side had the plugin: open it last.
+6. It checks by code that each quote of the judge is really in the text. A mark without its quote needs a person.
+7. It saves everything on a new branch, `results/review-page-1-<run number>`, so that anyone can check it.
+
 ## Limits
 
 - 6 tasks are few. If the plugin really wins 8 of 10 times, 6 of 6 still happens only 1 time in 4. So "not shown to help" does not mean "does not help".

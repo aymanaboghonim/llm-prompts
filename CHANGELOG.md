@@ -18,6 +18,7 @@ The project started again under a new name, so the versions start again from 0.1
 - A small docs site, built from the pages of this repo, with a review page to try.
 - A release button that stops when a fact is missing: a red check, no notes, or no eval results.
 - Evals that run on GitHub when a person starts them, with hard gates, a quality gate and a report that says why a check failed. A run that broke is never counted as a score.
+- A runner for the first experiment: the same tasks with the plugin and without it, with hidden sides.
 - Forms for issues, and a code of conduct.
 
 ### Changed

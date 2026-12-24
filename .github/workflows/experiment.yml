@@ -1,0 +1,94 @@
+name: Experiment
+
+# A person starts it: Actions > Experiment > Run workflow. It uses the limit of the owner's Claude plan,
+# so it never runs on a pull request or on a schedule. The plan of each experiment is in docs/experiments/.
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: The folder in docs/experiments/
+        type: choice
+        options: [review-page-1]
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals # not at the same time as the evals: both use the same limit
+  cancel-in-progress: false
+
+jobs:
+  experiment:
+    name: experiment
+    if: github.ref == 'refs/heads/main' && github.repository == 'aymanaboghonim/agent-groundwork'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90 # 16 runs, and the ones that broke again
+    environment: evals # only main can read its secret
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the sandbox tools
+        timeout-minutes: 5
+        # Ubuntu 24.04 blocks bubblewrap until it has this profile:
+        # https://code.claude.com/docs/en/sandbox-troubleshooting#add-an-apparmor-profile-for-bubblewrap
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          sudo tee /etc/apparmor.d/bwrap > /dev/null <<'EOF'
+          abi <abi/4.0>,
+          include <tunables/global>
+
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+            include if exists <local/bwrap>
+          }
+          EOF
+          sudo systemctl reload apparmor
+          bwrap --ro-bind / / --unshare-all true
+      - name: Install Claude Code
+        run: npm install --global "@anthropic-ai/claude-code@$(jq -r .claude_code_version config/plugins.json)"
+        timeout-minutes: 3
+      - name: Run both sides
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          EXPERIMENT: ${{ inputs.experiment }}
+        run: python3 scripts/experiment.py "docs/experiments/$EXPERIMENT" "${EXPERIMENT%-*}" "$RUNNER_TEMP/experiment"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: experiment
+          path: ${{ runner.temp }}/experiment
+          retention-days: 30
+          if-no-files-found: error
+
+  save:
+    name: experiment save
+    needs: experiment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # puts the result on a new branch. This job never sees the Claude token.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: experiment
+          path: ${{ runner.temp }}/experiment
+      - name: Put the result on its own branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPERIMENT: ${{ inputs.experiment }}
+        run: |
+          branch="results/$EXPERIMENT-$GITHUB_RUN_ID"
+          target="docs/experiments/$EXPERIMENT/result"
+          mkdir -p "$target"
+          cp -R "$RUNNER_TEMP/experiment/." "$target/"
+          git switch -c "$branch"
+          git add "$target"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "docs: raw result of experiment $EXPERIMENT"
+          git push "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$branch"
+          echo "The result is on the branch \`$branch\`." >> "$GITHUB_STEP_SUMMARY"
