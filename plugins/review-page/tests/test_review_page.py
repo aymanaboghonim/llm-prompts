@@ -8,6 +8,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -204,6 +205,29 @@ window.claude = {use: async name => name !== "db" ? null : {
   collection: () => ({onSnapshot: next => { tell = next; }}),
 }};
 </script>"""
+
+
+@unittest.skipIf(os.name == "nt", "the stand-in browsers are shell scripts")
+class NoBrowser(Case):
+    """Exit code 3 means that nothing was checked. Only a browser that opened an empty page can say that a page is broken."""
+
+    def test_only_a_browser_that_starts_can_fail_a_page(self):
+        batch, page = PLUGIN / "examples" / "storage.json", self.folder / "page.html"
+        page.write_text(build.render(build.read_batch(batch)), encoding="utf-8")
+        for name, script, code, said in [
+            ("cannot start", "echo 'socket() Operation not permitted' >&2; exit 133", 3, "Operation not permitted"),
+            ("is killed", "kill -TRAP $$", 3, "NOT CHECKED"),
+            ("gives nothing back", "exit 0", 3, "NOT CHECKED"),
+            ("starts, then the page breaks it", 'case "$*" in *empty.html) echo started;; *) exit 1;; esac', 1, "FAIL"),
+        ]:
+            with self.subTest(name):
+                browser = self.folder / "browser"
+                browser.write_text(f"#!/bin/sh\n{script}\n", encoding="utf-8")
+                browser.chmod(0o755)
+                done = subprocess.run([sys.executable, str(SKILL / "scripts" / "check_page.py"), str(batch), str(page)],
+                                      env={**os.environ, "CHROME": str(browser)}, capture_output=True, text=True, timeout=60)
+                self.assertEqual(done.returncode, code, done.stderr)
+                self.assertIn(said, done.stderr)
 
 
 @unittest.skipUnless(BROWSER or os.environ.get("CI"), "no Chrome or Chromium")

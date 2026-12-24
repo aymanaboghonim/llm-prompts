@@ -7,7 +7,7 @@ It checks that the page has every card, has no script error, does not run off th
 has buttons that are large enough, keeps text that is being typed, and saves an answer.
 With --shots it also saves a picture per screen, before and after an answer.
 
-Exit code: 0 all passed, 1 a check failed, 3 no Chrome or Chromium was found, so nothing was checked.
+Exit code: 0 all passed, 1 a check failed, 3 there is no browser, or it cannot start here, so nothing was checked.
 Set CHROME to the path of the browser if it is not found.
 """
 
@@ -102,6 +102,16 @@ def run(browser, folder, *args):
                 raise
 
 
+def why_it_cannot_start(browser, folder):
+    """Open an empty page first, so that a browser that cannot run here is not reported as a broken page."""
+    empty = folder / "empty.html"
+    empty.write_text("<!DOCTYPE html><p>started</p>", encoding="utf-8")
+    try:
+        return "" if "started" in run(browser, folder, "--dump-dom", empty.as_uri()) else "it opened an empty page but gave nothing back"
+    except (subprocess.SubprocessError, OSError) as error:
+        return f"{error}\n{str(getattr(error, 'stderr', '') or '')[-500:]}".strip()
+
+
 def frame(width, height, name):
     return f'<iframe id="{name}" src="page.html" style="border:0;width:{width}px;height:{height}px"></iframe>'
 
@@ -188,6 +198,10 @@ def main():
     failed = False
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
         folder = Path(temp)
+        reason = why_it_cannot_start(browser, folder)
+        if reason:
+            print(f"NOT CHECKED: the browser cannot start here. Open the page and look at it.\n{reason}", file=sys.stderr)
+            return 3
         (folder / "page.html").write_text(source.replace("</body>", PROBE.replace("MIN_BUTTON", str(MIN_BUTTON)) + "</body>"), encoding="utf-8")
         try:
             for name, result in measure(browser, folder, screens).items():

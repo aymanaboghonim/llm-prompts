@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- When a browser is installed but cannot start, the browser check says "NOT CHECKED" with exit code 3. It used to report a broken page.
+- When the build script cannot run, the agent says so. It does not write its own page instead.
+
 ## 0.1.1
 
 - The browser check now covers 24 and 27 inch monitors turned to portrait, nine sizes in all.

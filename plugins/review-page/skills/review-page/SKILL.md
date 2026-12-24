@@ -24,7 +24,7 @@ Paths below start in the folder of this skill.
    - `decision`: options, one recommended, with sources.
    - `result`: what was done. Each claim shows its evidence, or shows "Unverified".
    - `text`: exact wording to accept, change or remove. Take it from its file with `file`; do not retype it.
-2. **Build it.** `python3 scripts/build.py BATCH.json --out PAGE.html`. If it lists problems, fix the batch. Never edit the page by hand.
+2. **Build it.** `python3 scripts/build.py BATCH.json --out PAGE.html`. If it lists problems, fix the batch. Never edit the page by hand. If the script cannot run or save here, say so to the person and do not replace it with a page or form of your own.
 3. **Check it.** `python3 scripts/check_page.py BATCH.json PAGE.html --shots SHOTS`. It opens the page on phone, laptop and monitor sizes. Exit code 3 means nothing was checked: say so to the person. If the `ui-reviewer` agent is available, give it the pictures.
 4. **Deliver it.** Follow [where the page lives](references/delivery.md): a private Claude artifact with a database if you have that tool, else the local file.
 5. **Wait.** Send the link or the path, with one line that says what is needed. Then stop. No answer is not a yes.

@@ -1,6 +1,6 @@
 {
   "name": "review-page",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "One page to review decisions, results and texts, card by card. Your answers are saved and your agent reads them.",
   "author": {"name": "aymanaboghonim", "url": "https://github.com/aymanaboghonim"},
   "homepage": "https://github.com/aymanaboghonim/agent-groundwork/tree/main/plugins/review-page",
