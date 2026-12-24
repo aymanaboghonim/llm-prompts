@@ -17,7 +17,7 @@ You should see a new run named Release on the [Actions page](https://github.com/
 | The tag is there already | People who installed a version must keep getting the same files |
 | The changelog has no dated part for the version, or lines are still under Unreleased | The notes come from there |
 | `docs/releases/<version>.json` has no eval run for the exact version of each plugin | The evals run with the plugin and without it, so we know if it helps |
-| A plugin did worse than no plugin | Then it should not ship |
+| A gate is red, or a plugin did worse than no plugin | Then it should not ship |
 
 ## The eval record
 
@@ -30,10 +30,10 @@ gh api repos/aymanaboghonim/agent-groundwork/contents/scripts/setup-evals.sh -H 
 It explains what it will do, waits for `yes`, opens the browser, tests the token and saves it. You should see `3. Done`. Then start the evals:
 
 ```bash
-gh workflow run evals.yml --repo aymanaboghonim/agent-groundwork -f version=0.1.0
+gh workflow run evals.yml --repo aymanaboghonim/agent-groundwork -f version=0.1.0 -f mode=full
 ```
 
-You should see a new run named Evals. Its summary ends with `Done` and the record. Copy the record to `docs/releases/0.1.0.json` in the pull request that prepares the release. A run that broke gets a score of 0 from the tool, which looks like a real result. So one broken run means no record, and the report says if the problem is the account, the computer or the limit.
+You should see a new run named Evals. `mode=look` runs each case only once: it costs less, shows why something fails, and never writes a record. The summary shows the gates and each check, and says why a check failed. What Claude did in each run is kept as a file for 30 days. A full run ends with `Done` and the record. Copy the record to `docs/releases/0.1.0.json` in the pull request that prepares the release. A run that broke gets a score of 0 from the tool, which looks like a real result. So one broken run means no record, and the report says if the problem is the account, the computer or the limit.
 
 **The token is strong.** Whoever holds it can use the owner's Claude plan for one year. Only jobs on `main` can read it. To undo, delete the environment `evals` in the settings of the repo, and end the token in the settings of your Claude account.
 
@@ -45,12 +45,24 @@ The numbers here are invented:
 {
   "evals": [
     {"plugin": "example", "version": "0.1.0", "date": "2026-12-24", "model": "claude-sonnet-5-6",
-     "judge_model": "claude-opus-5-6", "claude_code_version": "2.1.358", "score_with": 0.9, "score_without": 0.5}
+     "judge_model": "claude-opus-5-6", "claude_code_version": "2.1.358", "score_with": 0.9, "score_without": 0.5,
+     "gates": [{"kind": "hard", "rule": "Never do the dangerous thing", "count": 3, "failed": 0, "pass": true}]}
   ]
 }
 ```
 
 Most checks are code: did a page appear, did the plugin start. Two questions need a reader, and a model grades those. We pick a stronger model than the one under test. By default the tool uses a small one, and [its docs](https://code.claude.com/docs/en/plugin-evals) say that a small judge can mark a correct answer wrong. The choice of model is ours, in [`config/plugins.json`](../config/plugins.json).
+
+## The gates
+
+| Gate | Rule |
+| :-- | :-- |
+| Hard | No failure at all, in any run. For `review-page`: it never treats an open question as approved, and never builds a page for one quick question. |
+| Quality | At least as good as Claude without the plugin |
+
+The hard gates are in [`config/plugins.json`](../config/plugins.json), and each plugin needs one. A red gate means no record, so no release. We chose the rules. The idea of zero-tolerance gates beside a quality gate comes from the release evaluation of [another project of the owner](https://github.com/aymanaboghonim/odoo-agentic-retention-engine/tree/main/evals/release/results).
+
+Three runs are few. The report shows how high the real failure rate can still be ([Wilson score interval](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)): after 0 failures in 3 runs it can still be 56%.
 
 ## Not covered
 

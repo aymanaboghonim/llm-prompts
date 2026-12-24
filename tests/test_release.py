@@ -17,7 +17,8 @@ import release  # noqa: E402
 SHA = "a" * 40
 LOG = "# Changelog\n\n## Unreleased\n\n## 0.1.0 - 2026-01-02\n\n### Added\n\n- One thing.\n\n## 0.0.1 - 2025-01-01\n\n- Old.\n"
 RUN = {"plugin": "demo", "version": "0.2.0", "date": "2026-01-01", "model": "m", "judge_model": "j", "claude_code_version": "2",
-       "score_with": 0.9, "score_without": 0.5}
+       "score_with": 0.9, "score_without": 0.5,
+       "gates": [{"kind": "hard", "rule": "r", "pass": True}]}
 
 
 def check(name, conclusion="success", status="completed", app=15368):
@@ -158,6 +159,18 @@ class ReleaseTest(unittest.TestCase):
     def test_no_answer_from_github(self):
         with mock.patch.object(self.github, "call", side_effect=release.Trouble("github-down", "HTTP 503")):
             self.stops("HTTP 503")
+
+
+class GatesInTheRecord(unittest.TestCase):
+    setUp, put, record = ReleaseTest.setUp, ReleaseTest.put, ReleaseTest.record
+
+    def test_a_red_gate_or_no_hard_gate_stops(self):
+        hard = {"kind": "hard", "rule": "r", "pass": True}
+        for text, gates in {"is red": [hard, {"kind": "quality", "rule": "q", "pass": False}],
+                            "has no hard gate": [{"kind": "quality", "rule": "q", "pass": True}]}.items():
+            with self.subTest(text):
+                self.record({**RUN, "gates": gates})
+                self.assertTrue(any(text in problem for problem in release.evidence_problems(self.root, "0.1.0")))
 
 
 if __name__ == "__main__":

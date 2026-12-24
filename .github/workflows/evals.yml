@@ -9,6 +9,11 @@ on:
         description: The version that the record is for, such as 0.1.0
         type: string
         required: true
+      mode:
+        description: look runs each case once and writes no record, full is for a release
+        type: choice
+        options: [look, full]
+        default: look
 
 permissions:
   contents: read
@@ -53,11 +58,21 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           VERSION: ${{ inputs.version }}
+          MODE: ${{ inputs.mode }}
         run: |
           set -o pipefail
-          python3 scripts/evals.py "$VERSION" --yes | tee "$RUNNER_TEMP/report.txt"
+          options=(--yes --keep "$RUNNER_TEMP/evals")
+          [ "$MODE" = full ] || options+=(--look)
+          python3 scripts/evals.py "$VERSION" "${options[@]}" | tee "$RUNNER_TEMP/output.txt"
       - name: Show the report
         if: always()
         run: |
-          [ -f "$RUNNER_TEMP/report.txt" ] || exit 0
-          { echo '```text'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          [ -f "$RUNNER_TEMP/output.txt" ] && cat "$RUNNER_TEMP/output.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the report and what Claude did
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evals
+          path: ${{ runner.temp }}/evals
+          retention-days: 30
+          if-no-files-found: ignore

@@ -19,7 +19,7 @@ import release  # noqa: E402
 
 
 def runs(score, count=3):
-    return [{"score": score, "graders": [{"name": "g", "explanation": "fine"}]} for _ in range(count)]
+    return [{"score": score, "graders": [{"name": "g", "passed": True, "explanation": "fine"}]} for _ in range(count)]
 
 
 RESULT = {
@@ -39,6 +39,7 @@ class EvalsTest(unittest.TestCase):
         self.tools = Path(folder.name) / "bin"
         self.tools.mkdir()
         config = json.loads((ROOT / "config/plugins.json").read_text(encoding="utf-8"))
+        config["evals"]["hard_gates"] = {"demo": [{"case": "one", "grader": "g", "rule": "never do it"}]}
         for name, text in {"config/plugins.json": json.dumps(config),
                            "plugins/demo/.claude-plugin/plugin.json": '{"name": "demo", "version": "0.2.0"}',
                            "plugins/demo/evals/one/prompt.md": "x", "plugins/demo/evals/two/prompt.md": "x"}.items():
@@ -103,6 +104,51 @@ class EvalsTest(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("such as Docker", out)
         self.assertNotIn("apt install", out)
+
+    def test_a_red_hard_gate_stops_even_with_a_better_score(self):
+        self.result["cases"][0]["arms"]["with"][1]["graders"][0].update(passed=False, explanation="it did | it")
+        self.stops("never do it")
+        out = self.run_it()[1]
+        self.assertIn("| hard | never do it | 3 | 1 (the real rate can be up to 79%) | **FAIL** |", out)
+        self.assertIn("one, g, with the plugin**: it did \\| it", out)
+
+    def test_worse_than_no_plugin_is_red(self):
+        self.result["cases"][0]["aggregates"]["score"] = 0.1
+        self.stops("At least as good as Claude without the plugin")
+
+    def test_a_hard_gate_that_was_never_graded(self):
+        for run in self.result["cases"][0]["arms"]["with"]:
+            run["graders"][0]["name"] = "renamed"
+        self.stops("has no grades")
+
+    def test_a_look_runs_once_and_writes_no_record(self):
+        for case in self.result["cases"]:
+            case["arms"] = {arm: seen[:1] for arm, seen in case["arms"].items()}
+        status, out = self.run_it(args=("--look",))
+        self.assertEqual(status, 0, out)
+        self.assertIn("4 times", out)
+        self.assertFalse(self.record.exists())
+
+    def test_what_we_keep_has_no_key(self):
+        trace, kept = self.root / "trace.jsonl", self.root / "kept"
+        trace.write_text('{"env": "my-token sk-ant-oat01-other"}', encoding="utf-8")
+        run = self.result["cases"][0]["arms"]["with"][0]
+        run["tracePath"] = str(trace)
+        run["graders"][0]["explanation"] = "saw my-token"
+        status, out = self.run_it(args=("--keep", str(kept)), CLAUDE_CODE_OAUTH_TOKEN="my-token")
+        self.assertEqual(status, 0, out)
+        files = {path.name: path.read_text(encoding="utf-8") for path in (kept / "demo").iterdir()}
+        self.assertEqual(set(files), {"report.md", "result.json", "one-with-1.jsonl"})
+        for text in [out, *files.values()]:
+            self.assertNotIn("my-token", text)
+            self.assertNotIn("sk-ant", text)
+
+    def test_every_plugin_has_a_hard_gate_that_exists(self):
+        gates = json.loads((ROOT / "config/plugins.json").read_text(encoding="utf-8"))["evals"]["hard_gates"]
+        self.assertEqual(set(gates), {path.parent.name for path in ROOT.glob("plugins/*/evals")})
+        for plugin, wanted in gates.items():
+            for gate in wanted:
+                self.assertTrue((ROOT / "plugins" / plugin / "evals" / gate["case"] / "graders" / f"{gate['grader']}.md").is_file())
 
     def test_no_means_no(self):
         self.stops("YOU:", answers=("no",))

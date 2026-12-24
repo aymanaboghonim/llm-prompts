@@ -75,6 +75,11 @@ def evidence_problems(root, version):
             problems.append(f"{name}: {plugin['name']} needs 'score_with' and 'score_without', from 0 to 1.")
         elif scores[0] < scores[1]:
             problems.append(f"{name}: {plugin['name']} did worse with the plugin than without it.")
+        gates = run.get("gates")
+        if not isinstance(gates, list) or not any(gate.get("kind") == "hard" for gate in gates):
+            problems.append(f"{name}: {plugin['name']} has no hard gate. Each plugin needs one in config/plugins.json.")
+        elif not all(gate.get("pass") is True for gate in gates):
+            problems.append(f"{name}: a gate of {plugin['name']} is red.")
         if not real_date(run.get("date")) or not all(run.get(key) for key in ("model", "judge_model", "claude_code_version")):
             problems.append(f"{name}: {plugin['name']} needs a real 'date', a 'model', a 'judge_model' and a 'claude_code_version'.")
     return problems
