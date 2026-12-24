@@ -43,7 +43,7 @@ claude plugin marketplace remove agent-groundwork
 
 Then delete the page and its batch file.
 
-**It did not work?** [Tell us what happened](https://github.com/aymanaboghonim/agent-groundwork/issues/new?title=review-page%200.1.1%3A%20the%20example%20did%20not%20work).
+**It did not work?** [Tell us what happened](https://github.com/aymanaboghonim/agent-groundwork/issues/new?title=review-page%200.1.2%3A%20the%20example%20did%20not%20work).
 
 ## See it without an agent
 
