@@ -1,0 +1,12 @@
+{
+  "name": "agent-groundwork",
+  "description": "Skills and agents for working with AI agents carefully, each with sources, tests and an example.",
+  "owner": {"name": "aymanaboghonim", "url": "https://github.com/aymanaboghonim"},
+  "plugins": [
+    {
+      "name": "review-page",
+      "source": "./plugins/review-page",
+      "description": "One page to review decisions, results and texts, card by card. Your answers are saved and your agent reads them."
+    }
+  ]
+}

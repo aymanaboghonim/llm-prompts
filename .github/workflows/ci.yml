@@ -25,8 +25,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Tests, files and secrets
-        run: make check
+      - name: Install Claude Code, for its plugin validation
+        run: npm install --global "@anthropic-ai/claude-code@$(jq -r .claude_code_version config/plugins.json)"
+        timeout-minutes: 3
+      - name: Tests, files, plugins and secrets
+        run: make check PLUGIN_FLAGS=--require-validate
       - name: Pull request rules
         if: github.event_name == 'pull_request'
         run: python3 scripts/check.py pr

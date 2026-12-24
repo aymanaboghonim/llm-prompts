@@ -15,6 +15,10 @@ You should see `OK` from the tests, a list of checks that all say `ok`, and `no 
 | Tests | A gate that no longer blocks. Each one has a broken example on purpose. | `make check` |
 | Files | Broken JSON, broken relative links, a pitfall without a guard | `make check` |
 | Workflows | An action not pinned to a full commit, missing permissions, no time limit, `pull_request_target` | `make check` |
+| Plugins | A plugin that needs a file outside its folder, an extra library, or another plugin without saying so | `make check` |
+| Rules and sources | A rule without a label and a source, or a skill that does not say where we searched first | `make check` |
+| Examples | A plugin without a copy-paste example, a way to undo it, or evals | `make check` |
+| Pages | A review page that breaks on one of seven screen sizes, loses text, or hides an answer | `make check`, with Chrome or Chromium |
 | Secrets | A key or token anywhere in the git history (gitleaks, pinned by checksum) | `make check` |
 | Pull request | A wrong branch name or title, or a review card for another commit | CI |
 | Sensitive files | A change to workflows, config, scripts or the guard that does not say its risk in plain words | CI |
@@ -31,7 +35,9 @@ The gates above run on a pull request. [The guard](working-guard.md) stops a dan
 ## What is not covered yet
 
 - The check for private names, which needs a secret list.
-- Evals, licences and sources. They start with the first skill.
+- Evals call a model and cost money, so they run by hand before a release. CI only checks that they exist.
+- CI checks that a source has a link. It does not check that the source says what we wrote.
+- A plugin that changed but kept its version number.
 - A model can review a change, but that is help, not a gate.
 
 ## Why these

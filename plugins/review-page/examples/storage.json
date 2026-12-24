@@ -1,0 +1,46 @@
+{
+  "id": "storage-v1",
+  "lang": "en",
+  "title": "Where should the app keep its notes?",
+  "summary": ["Example with invented data. Three cards: one decision, one result and one text.", "Accept a card, or write a comment. Nothing runs from this page."],
+  "cards": [
+    {
+      "id": "database",
+      "kind": "decision",
+      "title": "Use SQLite for the first version",
+      "context": [
+        "The notes app has one user per computer and must work without a network. We need a place for the notes.",
+        "SQLite is a database in a single file. PostgreSQL is a database that runs as its own server.",
+        "If the app later needs to share notes between people, we would move to a server. The code reads and writes notes in one module, `notes/store.py`, so that change stays in one place."
+      ],
+      "warning": "Two programs that write at the same moment have to wait for each other.",
+      "options": [
+        {"id": "sqlite", "title": "SQLite", "text": "Nothing to install, and a backup is a copy of one file.", "recommended": true},
+        {"id": "postgres", "title": "PostgreSQL", "text": "Ready for many users, but every user has to run a server."},
+        {"id": "json", "title": "One JSON file", "text": "Easiest to read, but a crash while saving can damage every note."}
+      ],
+      "table": {"head": ["Need", "SQLite", "PostgreSQL"], "rows": [["Works offline", "Yes", "Only with a local server"], ["Setup for the user", "None", "Install and start a server"], ["Many writers", "One at a time", "Yes"]]},
+      "sources": [
+        {"label": "Official docs", "text": "SQLite describes when it fits, and when a client/server database fits better.", "name": "SQLite: Appropriate Uses", "url": "https://www.sqlite.org/whentouse.html"},
+        {"label": "Not sure", "text": "We have not measured how fast search is with more than 100,000 notes."}
+      ]
+    },
+    {
+      "id": "import-result",
+      "kind": "result",
+      "title": "The import of old notes works",
+      "context": ["We imported the 1,200 sample notes. Accept if this is enough to start with real notes."],
+      "claims": [
+        {"text": "1,200 of 1,200 notes were imported", "means": "No note was lost in the sample.", "evidence": [{"type": "log", "name": "Import log", "excerpt": "imported=1200 skipped=0 failed=0"}]},
+        {"text": "The import also works on Windows", "means": "We expect it, but nobody has tried."}
+      ]
+    },
+    {
+      "id": "empty-text",
+      "kind": "text",
+      "title": "Text for the empty screen",
+      "context": ["New users see this text before they write their first note."],
+      "text": {"text": "No notes yet.\nWrite your first one. It stays on this computer."}
+    }
+  ]
+}
