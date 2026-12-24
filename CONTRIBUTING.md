@@ -8,7 +8,7 @@ Thank you for your interest. A skill or a hook becomes part of what an agent doe
 | After 0.4 | Pull requests: fixes, docs, and better versions of what is here |
 | After 1.0 | New skills, after an issue where we agree on the idea |
 
-Please do not send a pull request before 0.4. Open an issue and say what you found.
+Until 0.4, GitHub lets only collaborators open a pull request here. Open an issue and say what you found.
 
 ## A useful issue
 
@@ -33,4 +33,4 @@ You may use an AI tool. Say so, and understand what you send.
 
 ## Be kind
 
-Talk about the work, not the person. Help people who are new.
+The [code of conduct](CODE_OF_CONDUCT.md) is short. Please read it.

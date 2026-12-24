@@ -1,0 +1,24 @@
+name: An idea for a skill or a check
+description: Tell us about a problem that you meet often when you work with an agent.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong today?
+      description: One real example is better than a general wish.
+    validations:
+      required: true
+  - type: textarea
+    id: want
+    attributes:
+      label: What should happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: exists
+    attributes:
+      label: Is there already a tool that does this?
+      description: We point to a good tool instead of building it again. "I did not find one" is a fine answer.
+    validations:
+      required: true

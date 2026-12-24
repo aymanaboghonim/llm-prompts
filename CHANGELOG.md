@@ -8,15 +8,18 @@ The project started again under a new name, so the versions start again from 0.1
 
 ### Added
 
+- The first plugin, `review-page`, with the read-only agent `ui-reviewer`.
 - A guard that stops dangerous commands while Claude Code works.
 - Quality gates in one command, `make check`, on your computer and in CI.
 - A check that blocks private names and never prints them.
 - Repo settings as code, with a weekly check.
 - A log of our own mistakes, and what stops each one.
+- Forms for issues, and a code of conduct.
 
 ### Changed
 
 - The name: `llm-prompts` is now `agent-groundwork`. Old links to the repo still work.
+- Only collaborators can open pull requests until 0.4. Issues and discussions are open to everyone.
 - The README, the contributing guide and this file are new.
 
 ### Removed

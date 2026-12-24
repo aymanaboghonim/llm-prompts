@@ -1,0 +1,25 @@
+name: An example did not work
+description: You copied an example from one of our pages and got something else.
+labels: [bug, documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page and which example?
+      placeholder: "README.md, Try one in a minute"
+    validations:
+      required: true
+  - type: textarea
+    id: saw
+    attributes:
+      label: What did you see?
+      description: Copy the output. Remove keys, tokens and private names first.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system and tools, with versions
+      placeholder: "macOS 15, Python 3.12, Claude Code 2.1.358"
+    validations:
+      required: true
