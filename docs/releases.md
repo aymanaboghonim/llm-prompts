@@ -21,13 +21,23 @@ You should see a new run named Release on the [Actions page](https://github.com/
 
 ## The eval record
 
-The evals start Claude many times on your own account, so a person decides when they run. You need Claude Code, signed in, and on Linux a sandbox: `sudo apt install bubblewrap socat`. Then, from the folder of the repo:
+The evals run on GitHub, on a clean computer, with the owner's Claude plan. They use the limit of that plan, so a person starts them, and they never run on a pull request. The owner prepares this once a year, from any folder:
 
 ```bash
-python3 scripts/evals.py 0.1.0
+gh api repos/aymanaboghonim/agent-groundwork/contents/scripts/setup-evals.sh -H "Accept: application/vnd.github.raw" > /tmp/setup-evals.sh && bash /tmp/setup-evals.sh
 ```
 
-It says how many runs it will start, and waits for `yes`. You should see `Done` and the record. It writes one file, `docs/releases/0.1.0.json`. To undo, delete that file. The record goes into the repo in the pull request that prepares the release. A run that broke gets a score of 0 from the tool, which looks like a real result. So one broken run means no record, and the script says if the problem is your account, your computer or your limit.
+It explains what it will do, waits for `yes`, opens the browser, tests the token and saves it. You should see `3. Done`. Then start the evals:
+
+```bash
+gh workflow run evals.yml --repo aymanaboghonim/agent-groundwork -f version=0.1.0
+```
+
+You should see a new run named Evals. Its summary ends with `Done` and the record. Copy the record to `docs/releases/0.1.0.json` in the pull request that prepares the release. A run that broke gets a score of 0 from the tool, which looks like a real result. So one broken run means no record, and the report says if the problem is the account, the computer or the limit.
+
+**The token is strong.** Whoever holds it can use the owner's Claude plan for one year. Only jobs on `main` can read it. To undo, delete the environment `evals` in the settings of the repo, and end the token in the settings of your Claude account.
+
+You can also run them on your own computer, signed in to Claude Code: `python3 scripts/evals.py 0.1.0`. On Linux that needs `sudo apt install bubblewrap socat`. It can refuse a computer where Docker keeps its sign-ins behind a link. Nothing is broken then: use GitHub.
 
 The numbers here are invented:
 
@@ -45,6 +55,6 @@ Most checks are code: did a page appear, did the plugin start. Two questions nee
 ## Not covered
 
 - The judge and the model under test are from the same maker, so they can share a blind spot.
-- Code checks that the record is there and complete. It cannot prove that the numbers are true. A person looks at the report of the run.
+- Code checks that the record is there and complete. It cannot prove that the numbers are true. The field `run` links to the run on GitHub, so anyone can compare.
 - A plugin with the same score as no plugin can ship. Read the numbers before you publish.
 - To take a release back, publish the next version. The old tag stays.

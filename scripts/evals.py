@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run the evals of every plugin once, and write the record that a release needs.
 
-  python3 scripts/evals.py 0.1.0
+  python3 scripts/evals.py 0.1.0         ask first
+  python3 scripts/evals.py 0.1.0 --yes   do not ask, for .github/workflows/evals.yml
 
 It starts Claude many times on your own account, so it says how many and asks first. Each case runs
 with the plugin and without it. A run that broke is not a score: then no record is written.
@@ -10,6 +11,7 @@ The settings are in config/plugins.json. Standard library only.
 
 import datetime
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -21,9 +23,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # What a broken run says, and what to do about it.
 CAUSES = [
-    (r"auth|signed in|log ?in", "YOUR ACCOUNT: Claude Code is not signed in", "Run: claude, then /login. Then start again."),
-    (r"sandbox|confine", "THIS COMPUTER: it has no working sandbox for shell commands",
-     "On Ubuntu, run: sudo apt install bubblewrap socat. Then start again."),
+    (r"auth|signed in|log ?in", "YOUR ACCOUNT: Claude Code is not signed in", "On your computer, run: claude, then /login. On GitHub, run scripts/setup-evals.sh once. Then start again."),
+    (r"credential store", "THIS COMPUTER: the sandbox cannot hide the saved sign-ins of another program, such as Docker",
+     "Nothing is broken. Run the evals on GitHub instead: docs/releases.md says how."),
+    (r"sandbox|confine", "THIS COMPUTER: the sandbox tools are installed, but the sandbox does not start",
+     "Run the evals on GitHub instead: docs/releases.md says how. "
+     "Or look up the error: https://code.claude.com/docs/en/sandbox-troubleshooting"),
     (r"limit|quota|429|overloaded", "YOUR LIMIT: Claude answered that there were too many requests",
      "Wait until the limit starts again, then start again."),
 ]
@@ -49,6 +54,12 @@ def broken_runs(result):
     return errors
 
 
+def run_url():
+    """The page of the GitHub run that made the record, so that anyone can check it."""
+    parts = [os.environ.get(name) for name in ("GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")]
+    return "{}/{}/actions/runs/{}".format(*parts) if all(parts) else None
+
+
 def summary_of(result, runs_each, judge):
     """The part of the result that goes into the repo: no paths and no text from the runs."""
     plugin = result["suite"]["plugins"][0]
@@ -63,7 +74,7 @@ def summary_of(result, runs_each, judge):
     mean = lambda key: round(sum(case[key] for case in cases) / len(cases), 3)
     return {"plugin": plugin["name"], "version": plugin["version"], "date": result["startedAt"][:10],
             "model": result["suite"]["modelOverride"], "judge_model": judge, "claude_code_version": result["claudeVersion"],
-            "runs_each": runs_each, "score_with": mean("score_with"), "score_without": mean("score_without"),
+            "run": run_url(), "runs_each": runs_each, "score_with": mean("score_with"), "score_without": mean("score_without"),
             "cases": cases}
 
 
@@ -75,6 +86,8 @@ def stop(where, what, detail=""):
 
 
 def main(arguments, root=ROOT, ask=input):
+    agreed = "--yes" in arguments
+    arguments = [argument for argument in arguments if argument != "--yes"]
     if len(arguments) != 1 or not re.fullmatch(r"\d+\.\d+\.\d+", arguments[0]):
         print(__doc__)
         return 2
@@ -93,10 +106,15 @@ def main(arguments, root=ROOT, ask=input):
           f"A stronger model ({config['judge_model']}) grades the answers that code cannot check.\n"
           f"It stops by itself at about {config['max_cost_usd']} US dollars of use for each plugin. "
           f"It writes one file: docs/releases/{version}.json")
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        if agreed:
+            return stop("YOUR ACCOUNT: ANTHROPIC_API_KEY is set, so the runs would cost real money", "Remove it, then start again.")
+        print("CAREFUL: ANTHROPIC_API_KEY is set, so these runs cost real money, not the limit of your plan.")
+    reply = "yes" if agreed else ""
     for _ in range(3):
-        reply = ask("Go on? Type yes: ").strip().lower()
         if reply:
             break
+        reply = ask("Go on? Type yes: ").strip().lower()
     if reply != "yes":
         return stop("YOU: the answer was not yes", "Nothing was started. Start again when you want.")
 

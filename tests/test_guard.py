@@ -130,7 +130,8 @@ class AnyFolder(unittest.TestCase):
     def test_scripts_work_from_another_folder(self):
         for command, code in ((["python3", "scripts/check.py", "files"], 0), (["python3", "scripts/settings.py"], 2),
                               (["bash", "scripts/setup-token.sh", "--dry-run"], 0),
-                              (["bash", "scripts/setup-private-names.sh", "--dry-run"], 0)):
+                              (["bash", "scripts/setup-private-names.sh", "--dry-run"], 0),
+                              (["bash", "scripts/setup-evals.sh", "--dry-run"], 0)):
             with self.subTest(command[1]), tempfile.TemporaryDirectory() as folder:
                 run = subprocess.run([command[0], str(ROOT / command[1]), *command[2:]],
                                      cwd=folder, capture_output=True, text=True, timeout=60)

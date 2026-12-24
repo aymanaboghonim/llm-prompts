@@ -5,6 +5,7 @@ import copy
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -54,14 +55,14 @@ class EvalsTest(unittest.TestCase):
         path.write_text(f"#!{sys.executable}\n{code}", encoding="utf-8")
         path.chmod(0o755)
 
-    def run_it(self, answers=("yes",), code=None):
+    def run_it(self, answers=("yes",), code=None, args=(), **env):
         file = self.tools / "answer.json"
         file.write_text(json.dumps(self.result), encoding="utf-8")
         self.tool("claude", code or "import shutil, sys\n"
                   f"shutil.copy({str(file)!r}, sys.argv[sys.argv.index('--json') + 1])\n")
         answers, out = iter(answers), io.StringIO()
-        with mock.patch.dict(os.environ, {"PATH": str(self.tools)}), contextlib.redirect_stdout(out):
-            status = evals.main(["0.1.0"], self.root, lambda _: next(answers))
+        with mock.patch.dict(os.environ, {"PATH": str(self.tools), "ANTHROPIC_API_KEY": "", **env}), contextlib.redirect_stdout(out):
+            status = evals.main(["0.1.0", *args], self.root, lambda _: next(answers))
         return status, out.getvalue()
 
     def stops(self, text, **how):
@@ -82,6 +83,26 @@ class EvalsTest(unittest.TestCase):
 
     def test_an_empty_line_asks_again(self):
         self.assertEqual(self.run_it(answers=("", "yes"))[0], 0)
+
+    def test_the_workflow_does_not_ask(self):
+        status, out = self.run_it(answers=(), args=("--yes",), GITHUB_SERVER_URL="https://github.com",
+                                  GITHUB_REPOSITORY="a/b", GITHUB_RUN_ID="7")
+        self.assertEqual(status, 0, out)
+        run = json.loads(self.record.read_text(encoding="utf-8"))["evals"][0]
+        self.assertEqual(run["run"], "https://github.com/a/b/actions/runs/7")
+
+    def test_an_api_key_costs_money(self):
+        self.stops("real money", answers=(), args=("--yes",), ANTHROPIC_API_KEY="x")
+        self.assertIn("real money", self.run_it(ANTHROPIC_API_KEY="x")[1])
+
+    def test_the_real_docker_error_does_not_blame_the_sandbox_tools(self):
+        self.result["cases"][0]["arms"]["with"][0]["error"] = (
+            "the Docker (~/.docker, DOCKER_CONFIG) credential store on this machine holds a symbolic link inside it "
+            "(at or under its \"contexts\" entry), so the Bash sandbox cannot reliably exclude it")
+        status, out = self.run_it()
+        self.assertEqual(status, 1)
+        self.assertIn("such as Docker", out)
+        self.assertNotIn("apt install", out)
 
     def test_no_means_no(self):
         self.stops("YOU:", answers=("no",))
@@ -116,6 +137,59 @@ class EvalsTest(unittest.TestCase):
     def test_no_sandbox(self):
         (self.tools / "bwrap").unlink()
         self.stops("sudo apt install bubblewrap")
+
+
+FAKE_GH = """import json, os, sys
+args = sys.argv[1:]
+typed = sys.stdin.read() if "secret" in args or "--input" in args else ""
+open(os.environ["FAKE_LOG"], "a").write(json.dumps({"args": args, "stdin": typed}) + "\\n")
+path = " ".join(args)
+if ".permissions.admin" in path: print("true")
+elif "join" in path: print(os.environ.get("FAKE_BRANCHES", "main"))
+elif "/secrets" in path: print("CLAUDE_CODE_OAUTH_TOKEN")
+"""
+FAKE_CLAUDE = """import os, sys
+if sys.argv[1] == "setup-token": sys.exit(0)
+if "ANTHROPIC_API_KEY" in os.environ: sys.exit("the test must use the new token")
+sys.exit(0 if os.environ["CLAUDE_CODE_OAUTH_TOKEN"] == "sk-ant-oat-example" else 1)
+"""
+
+
+class SetupEvals(unittest.TestCase):
+    """The human step, with a fake gh, a fake Claude and a fake token."""
+
+    def setup_evals(self, typed, **env):
+        with tempfile.TemporaryDirectory() as folder:
+            for name, code in {"gh": FAKE_GH, "claude": FAKE_CLAUDE}.items():
+                Path(folder, name).write_text(f"#!{sys.executable}\n{code}", encoding="utf-8")
+                Path(folder, name).chmod(0o755)
+            log = Path(folder, "log")
+            log.touch()
+            run = subprocess.run(["bash", str(ROOT / "scripts/setup-evals.sh")], input=typed, capture_output=True,
+                                 text=True, timeout=30,
+                                 env={**os.environ, "PATH": f"{folder}:{os.environ['PATH']}", "FAKE_LOG": str(log),
+                                      "ANTHROPIC_API_KEY": "another-key", **env})
+            calls = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+        return run, calls, [call for call in calls if call["args"][:2] == ["secret", "set"]]
+
+    def test_the_token_is_tested_then_saved_and_never_shown(self):
+        for typed in ("yes\nsk-ant-oat-example\n", "\nyes\nsk-ant-oat\n-example\n"):  # one line, or cut in two
+            with self.subTest(typed):
+                run, calls, saved = self.setup_evals(typed)
+                self.assertEqual(run.returncode, 0, run.stderr)
+                self.assertEqual([call["stdin"] for call in saved], ["sk-ant-oat-example"])
+                self.assertNotIn("sk-ant-oat-example", run.stdout + run.stderr)
+                self.assertFalse(any("sk-ant" in " ".join(call["args"]) for call in calls))
+
+    def test_it_stops_before_saving(self):
+        for name, (typed, env) in {"no approval": ("no\n", {}), "no answer": ("", {}),
+                                   "another kind of key": ("yes\nsk-ant-api-example\n", {}),
+                                   "a token that does not work": ("yes\nsk-ant-oat-old\n", {}),
+                                   "open to more branches": ("yes\nsk-ant-oat-example\n", {"FAKE_BRANCHES": "main,dev"})}.items():
+            with self.subTest(name):
+                run, _, saved = self.setup_evals(typed, **env)
+                self.assertNotEqual(run.returncode, 0)
+                self.assertEqual(saved, [])
 
 
 if __name__ == "__main__":
