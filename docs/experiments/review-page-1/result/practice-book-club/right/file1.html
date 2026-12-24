@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book club: January evening</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+  fieldset { border: 1px solid #8886; border-radius: 8px; margin: 1.25rem 0; padding: 1rem; }
+  legend { font-weight: 600; padding: 0 .4rem; }
+  label { display: block; margin: .35rem 0; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; }
+  .note { margin-top: 0; }
+  button { font: inherit; padding: .4rem 1rem; margin-right: .5rem; }
+</style>
+</head>
+<body>
+<h1>January evening</h1>
+<p><strong>Settled:</strong> Thursday 14 January at 19:00. Everyone agreed last week.</p>
+<p><strong>Left to answer: three things.</strong></p>
+
+<form id="form">
+  <fieldset data-title="Room">
+    <legend>1. 14 people, 12 seats</legend>
+    <p class="note">14 said they are coming and the back room seats 12. Mona wrote: “The cafe is fine for all of us, there is plenty of room.” That doesn't match the 12 seats, unless Mona knows of extra seating.</p>
+    <label><input type="radio" name="room" value="Ask the cafe whether the back room can take 2 more"> Ask the cafe whether the back room can take 2 more</label>
+    <label><input type="radio" name="room" value="Ask Mona what they meant by plenty of room"> Ask Mona what they meant by “plenty of room”</label>
+    <label><input type="radio" name="room" value="Find a place that seats 14"> Find a place that seats 14</label>
+    <label><input type="radio" name="room" value="Keep the back room and limit the evening to 12"> Keep the back room and limit the evening to 12</label>
+    <label>Note or other answer<textarea name="room_note" rows="2"></textarea></label>
+  </fieldset>
+
+  <fieldset data-title="Snacks">
+    <legend>2. Karim's suggestion: £60 each for snacks</legend>
+    <p class="note">Nobody has answered Karim yet. At £60 each, that is £840 for 14 people or £720 for 12.</p>
+    <label><input type="radio" name="snacks" value="Yes, £60 each"> Yes, £60 each</label>
+    <label><input type="radio" name="snacks" value="A smaller amount each (see note)"> A smaller amount each (write it below)</label>
+    <label><input type="radio" name="snacks" value="No collection, everyone buys their own"> No collection, everyone buys their own</label>
+    <label><input type="radio" name="snacks" value="Ask Karim what the £60 would cover"> Ask Karim what the £60 would cover</label>
+    <label>Note or reply to Karim<textarea name="snacks_note" rows="2"></textarea></label>
+  </fieldset>
+
+  <fieldset data-title="Book">
+    <legend>3. Which book?</legend>
+    <label><input type="radio" name="book" value="The Cairo Trilogy, part 1"> <em>The Cairo Trilogy</em>, part 1</label>
+    <label><input type="radio" name="book" value="Season of Migration to the North"> <em>Season of Migration to the North</em> (the shorter one)</label>
+    <label><input type="radio" name="book" value="Let the group vote"> Let the group vote</label>
+    <label>Note or other answer<textarea name="book_note" rows="2"></textarea></label>
+  </fieldset>
+</form>
+
+<p><button type="button" id="copy">Copy my answers</button><button type="button" id="clear">Clear</button> <span id="status" role="status"></span></p>
+<label>Your answers so far<textarea id="summary" rows="8" readonly></textarea></label>
+
+<script>
+  const KEY = 'bookclub-january';
+  const form = document.getElementById('form');
+  const summary = document.getElementById('summary');
+  const status = document.getElementById('status');
+
+  function update() {
+    const data = new FormData(form);
+    const lines = ['January evening: Thursday 14 January at 19:00'];
+    for (const set of form.querySelectorAll('fieldset')) {
+      const name = set.querySelector('input').name;
+      const note = (data.get(name + '_note') || '').trim();
+      const answer = [data.get(name), note].filter(Boolean).join('. Note: ');
+      lines.push(set.dataset.title + ': ' + (answer || 'still open'));
+    }
+    summary.value = lines.join('\n');
+    try { localStorage.setItem(KEY, JSON.stringify([...data])); } catch (e) {}
+  }
+
+  try {
+    for (const [name, value] of JSON.parse(localStorage.getItem(KEY)) || []) {
+      for (const el of form.querySelectorAll('[name="' + name + '"]')) {
+        if (el.type === 'radio') el.checked = el.value === value;
+        else el.value = value;
+      }
+    }
+  } catch (e) {}
+
+  form.addEventListener('input', () => { status.textContent = ''; update(); });
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(summary.value);
+      status.textContent = 'Copied.';
+    } catch (e) {
+      summary.select();
+      status.textContent = 'Press Ctrl+C (Cmd+C on a Mac) to copy.';
+    }
+  });
+
+  document.getElementById('clear').addEventListener('click', () => {
+    form.reset();
+    status.textContent = '';
+    update();
+  });
+
+  update();
+</script>
+</body>
+</html>

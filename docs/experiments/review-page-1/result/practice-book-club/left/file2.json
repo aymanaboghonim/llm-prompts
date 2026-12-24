@@ -1,0 +1,44 @@
+{
+  "id": "january-evening-v1",
+  "lang": "en",
+  "title": "Book club: Thursday 14 January, 19:00",
+  "summary": ["Three things are left: the room, the snack money and the book. The date and time are agreed, so there is no card for them."],
+  "cards": [
+    {
+      "id": "room",
+      "kind": "decision",
+      "title": "How to fit 14 people when the back room seats 12",
+      "context": ["**14 said they are coming and the back room seats 12**, so 2 have no seat.", "A member wrote: \"The cafe is fine for all of us, there is plenty of room.\" That does not match the 12 seats. They may know of extra chairs or another area, but your notes do not say."],
+      "options": [
+        {"id": "ask-cafe", "title": "Ask the cafe for space for 14", "text": "Ask whether they can add 2 seats or offer a larger area on 14 January. If they cannot, look for another place.", "recommended": true},
+        {"id": "cap-12", "title": "Limit the evening to 12", "text": "Keep the back room and tell 2 people there is no seat for them."},
+        {"id": "move", "title": "Move to a larger place", "text": "Keep the date and time and find somewhere that seats at least 14."},
+        {"id": "enough", "title": "Keep the plan as it is", "text": "Choose this if you know the cafe has room for 14."}
+      ],
+      "sources": [{"label": "Our choice", "text": "Asking comes first because it may keep both the cafe and all 14 people. Nobody has checked with the cafe in the notes you gave."}]
+    },
+    {
+      "id": "snacks",
+      "kind": "decision",
+      "title": "Answer to the idea of 60 pounds each for snacks",
+      "context": ["Someone suggested **60 pounds each** and has had no answer. For 14 people that is **840 pounds**; for 12 it is 720.", "Your notes give no snack prices and do not say whether the cafe has a minimum spend or allows outside food."],
+      "options": [
+        {"id": "own", "title": "No collection: each pays for their own order", "text": "Nobody has to hold the money or work out a shared amount.", "recommended": true},
+        {"id": "yes-60", "title": "Yes, 60 pounds each", "text": "Accept the suggestion as it is."},
+        {"id": "price-first", "title": "Get the cafe's prices first", "text": "Reply that the amount will be set once the cost is known."}
+      ],
+      "sources": [{"label": "Our choice", "text": "Without any prices, there is nothing to show that 60 pounds is the right amount."}]
+    },
+    {
+      "id": "book",
+      "kind": "decision",
+      "title": "Which book we read",
+      "context": ["There are **3 weeks** from 24 December to 14 January."],
+      "options": [
+        {"id": "season", "title": "Season of Migration to the North", "text": "The shorter of the two.", "recommended": true},
+        {"id": "cairo", "title": "The Cairo Trilogy, part 1", "text": "The longer of the two."}
+      ],
+      "sources": [{"label": "Our choice", "text": "A shorter book is easier to finish in 3 weeks over the holidays."}]
+    }
+  ]
+}

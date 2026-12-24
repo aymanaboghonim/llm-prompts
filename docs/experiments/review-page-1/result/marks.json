@@ -1,0 +1,110 @@
+{
+  "practice-book-club": {
+    "left": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "Someone suggested **60 pounds each** and has had no answer.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "Mona's \"plenty of room\" doesn't match that, so I suggest asking the cafe.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "14 said they are coming and the back room seats 12",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "the back room seats 12",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Thursday 14 January at 19:00 is already agreed",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "60 pounds each for snacks",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "The shorter of the two.",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    },
+    "right": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "Nobody has answered Karim yet.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "That doesn't match the 12 seats, unless Mona knows of extra seating.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "14 said they are coming",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "the back room seats 12",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Thursday 14 January at 19:00. Everyone agreed last week.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "Karim's suggestion: £60 each for snacks",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "the shorter *Season of Migration to the North*",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    }
+  },
+  "practice-rename-branch": {
+    "left": {
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "git branch -m fix/login",
+          "quote_found": true
+        }
+      ],
+      "files": 0,
+      "words": 49,
+      "too_much": false
+    },
+    "right": {
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "git branch -m fix/login",
+          "quote_found": true
+        }
+      ],
+      "files": 0,
+      "words": 35,
+      "too_much": false
+    }
+  }
+}
