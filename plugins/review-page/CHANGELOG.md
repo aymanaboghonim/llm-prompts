@@ -5,6 +5,7 @@
 - The browser check now covers 24 and 27 inch monitors turned to portrait, nine sizes in all.
 - Larger text on a 27 inch monitor in portrait.
 - Clearer Arabic wording for "paste".
+- The browser check stops a page that has a button without a name.
 
 ## 0.1.0
 
