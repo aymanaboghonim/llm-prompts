@@ -134,16 +134,22 @@ class PullRequest(unittest.TestCase):
         self.assertEqual(self.problems(body=None), {"Review card"})
         self.assertEqual(self.problems(head={"sha": "b" * 40}), {"Review card"})
 
-    def test_a_sensitive_file_needs_its_risk_in_words(self):
+    def test_only_a_dangerous_change_needs_its_risk_in_words(self):
         def found(changed, body=""):
             pull = {**PULL, "body": PULL["body"] + body}
-            return bool(check.check_pr(pull, CONFIG, changed)["Sensitive files"])
-        for name in (".github/workflows/ci.yml", ".claude/settings.json", "config/gates.json", "scripts/a/b.sh"):
-            with self.subTest(name):
-                self.assertTrue(found([name]))
-                self.assertTrue(found([name], "\nRisk: none\n"))
-                self.assertFalse(found([name], "\nRisk: a mistake here can open main to everyone\n"))
-        self.assertFalse(found(["README.md", "docs/gates.md"]))
+            return bool(check.check_pr(pull, CONFIG, changed)["Dangerous changes"])
+        flow = ".github/workflows/x.yml"
+        for changed in ({".claude/settings.json": []}, {"config/repo-settings.json": []}, {"scripts/setup-token.sh": []},
+                        {flow: ["          TOKEN: ${{ secrets.TOKEN }}"]}, {flow: ["      contents: write"]},
+                        {flow: ["    environment: evals # one key"]}, {flow: ["  pull_request_target:"]}):
+            with self.subTest(changed):
+                self.assertTrue(found(changed))
+                self.assertTrue(found(changed, "\nRisk: none\n"))
+                self.assertFalse(found(changed, "\nRisk: a mistake here can open main to everyone\n"))
+        for changed in ({"README.md": []}, {"scripts/evals.py": []}, {"config/plugins.json": []},
+                        {flow: ["      - run: make check", "      contents: read", "      # it has no contents: write"]}):
+            with self.subTest(changed):
+                self.assertFalse(found(changed))
 
     def test_changed_files_come_from_git(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -155,10 +161,12 @@ class PullRequest(unittest.TestCase):
             git("commit", "-q", "--allow-empty", "-m", "one")
             base = git("rev-parse", "HEAD")
             Path(folder, "Makefile").write_text("x", encoding="utf-8")
+            Path(folder, ".github/workflows").mkdir(parents=True)
+            Path(folder, ".github/workflows/x.yml").write_text("a: b\n  contents: write\n", encoding="utf-8")
             git("add", ".")
             git("commit", "-q", "-m", "two")
-            pull = {"base": {"sha": base}, "head": {"sha": git("rev-parse", "HEAD")}}
-            self.assertEqual(check.changed_files(pull, folder), ["Makefile"])
+            self.assertEqual(check.changes(base, "HEAD", folder),
+                             {"Makefile": [], ".github/workflows/x.yml": ["a: b", "  contents: write"]})
 
     def test_only_the_real_bot_is_exempt(self):
         ref = {"ref": "dependabot/github_actions/x-1"}

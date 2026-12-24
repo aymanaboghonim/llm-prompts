@@ -25,7 +25,7 @@ The check for private names needs a list. [How it works, and what to do if you h
 | Secrets | A key or token anywhere in the git history (gitleaks, pinned by checksum) | `make check` |
 | Private names | The name of a client, a private project or a person, in a file, a file name, a branch, a commit or a pull request | `make check` |
 | Pull request | A wrong branch name or title, or a review card for another commit | CI |
-| Sensitive files | A change to workflows, config, scripts or the guard that does not say its risk in plain words | CI |
+| Dangerous changes | A change that can open the repo, use a key, or switch off the guard, and does not say its risk in plain words. Only these get a warning on the review page too: a warning on every change is one that nobody reads. | CI |
 | CodeQL | Known security problems in Python and in the workflows | CI |
 | Main branch | A direct push, a force push, or a merge with a red check, for everyone | GitHub, from [repo settings](repo-settings.md) |
 | Settings | A GitHub setting that no longer matches the file | Weekly check |

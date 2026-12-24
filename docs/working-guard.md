@@ -12,7 +12,7 @@ Before it asks, it tells you the risk and the way back:
 
 > DANGER: Code on main runs with the settings token, and people who install from main get it at once. Way back: A new pull request can take the change back. It cannot take back a token that was stolen.
 
-Editing a workflow does not ask, because the change does nothing until it is merged. The pull request then needs a `Risk:` line. Editing the guard itself does ask, because that works at once.
+Editing a workflow does not ask, because the change does nothing until it is merged. If it uses a key or a write permission, the pull request then needs a `Risk:` line. Editing the guard itself does ask, because that works at once.
 
 ## Use it in your repo
 

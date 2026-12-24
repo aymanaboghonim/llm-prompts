@@ -3,6 +3,7 @@
 
   python3 scripts/check.py files   check the files in the repo
   python3 scripts/check.py pr      check a pull request (reads the GitHub event file)
+  python3 scripts/check.py danger BASE HEAD   which changes between two commits need a warning
 
 Each check returns a list of problems. Any problem makes the command fail.
 """
@@ -151,20 +152,33 @@ def check_files(root, config):
 
 # --- checks on a pull request ----------------------------------------------
 
-def changed_files(pull, root=ROOT):
-    """The files this pull request changes, from git."""
-    out = subprocess.run(
-        ["git", "diff", "--name-only", "-z", "--no-renames", f"{pull['base']['sha']}...{pull['head']['sha']}"],
-        cwd=root, capture_output=True, text=True, check=True, timeout=30).stdout
-    return [name for name in out.split("\0") if name]
+def changes(base, head, root=ROOT):
+    """The files between two commits. A workflow comes with its changed lines, because one line there can open a door."""
+    diff = lambda *more: subprocess.run(["git", "diff", "--no-renames", *more], cwd=root, capture_output=True, text=True,
+                                        check=True, timeout=30).stdout
+    names = [name for name in diff("--name-only", "-z", f"{base}...{head}").split("\0") if name]
+    return {name: re.findall(r"^[+-](?![+-]{2} )(.*)", diff("--unified=0", f"{base}...{head}", "--", name), flags=re.M)
+            if name.startswith(".github/workflows/") else [] for name in names}
 
 
-def check_pr(pull, config, changed=()):
+def danger(changed, config):
+    """What can open the repo, use a key, or switch off the guard. A warning on every pull request is a warning that
+    nobody reads, so everything else goes without one."""
+    rules, found = config["dangerous"], []
+    for name, lines in changed.items():
+        if any(fnmatch.fnmatch(name, glob) for glob in rules["files"]):
+            found.append(name)
+        elif any(re.search(rules["workflow_lines"], line) for line in lines if not line.strip().startswith("#")):
+            found.append(f"{name} (a key, a write permission or an environment)")
+    return found
+
+
+def check_pr(pull, config, changed=None):
     branch, title, body = pull["head"]["ref"], pull["title"], pull.get("body") or ""
     types = "|".join(config["branch_types"])
     is_bot = (pull["user"]["login"] == "dependabot[bot]"
               and branch.startswith(tuple(config["bot_branch_prefixes"])))
-    results = {"Branch name": [], "Title": [], "Review card": [], "Sensitive files": []}
+    results = {"Branch name": [], "Title": [], "Review card": [], "Dangerous changes": []}
     if is_bot:
         return results
     if not re.fullmatch(rf"({types})/[a-z0-9]+(-[a-z0-9]+)*", branch):
@@ -179,10 +193,10 @@ def check_pr(pull, config, changed=()):
             f"the description needs the line 'Review card: {card}'. "
             "The owner reviews this exact commit on the review page, so a new commit needs a new card")
     said = re.search(r"^Risk: (.+?)\s*$", body, flags=re.M)
-    sensitive = [name for name in changed if any(fnmatch.fnmatch(name, glob) for glob in config["sensitive_files"])]
-    if sensitive and not (said and len(said[1]) >= 20):
-        results["Sensitive files"].append(
-            f"{', '.join(sensitive)}: these can change what protects the repo. The description needs a line "
+    found = danger(changed or {}, config)
+    if found and not (said and len(said[1]) >= 20):
+        results["Dangerous changes"].append(
+            f"{', '.join(found)}: this can open the repo, use a key, or switch off a guard. The description needs a line "
             "'Risk: <what can go wrong, in plain words>'")
     return results
 
@@ -210,7 +224,10 @@ def main(argv):
     if argv == ["pr"]:
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
         pull = event["pull_request"]
-        return report(check_pr(pull, config, changed_files(pull)))
+        return report(check_pr(pull, config, changes(pull["base"]["sha"], pull["head"]["sha"])))
+    if argv[:1] == ["danger"] and len(argv) == 3:  # for the review page: only these pull requests get a warning
+        print("\n".join(danger(changes(*argv[1:]), config)))
+        return 0
     print(__doc__)
     return 2
 
