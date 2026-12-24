@@ -1,0 +1,66 @@
+name: Repo settings
+
+on:
+  pull_request:
+    paths: [config/repo-settings.json, scripts/settings.py, .github/workflows/repo-settings.yml]
+  push:
+    branches: [main]
+    paths: [config/repo-settings.json, scripts/settings.py, .github/workflows/repo-settings.yml]
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check only reads, apply changes GitHub
+        type: choice
+        options: [check, apply]
+        default: check
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repo-settings-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+
+jobs:
+  # On a pull request: show the plan with the normal token, which cannot change settings.
+  plan:
+    name: settings plan
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show what would change
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/settings.py plan
+
+  # On main only: the environment gives its secret to no other branch.
+  live:
+    name: settings on main
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'aymanaboghonim/agent-groundwork'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: repo-settings
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare or apply
+        env:
+          GITHUB_TOKEN: ${{ secrets.SETTINGS_TOKEN }}
+          MODE: ${{ (github.event_name == 'push' || inputs.mode == 'apply') && 'apply' || 'check' }}
+          SETTINGS_RECORD: ${{ runner.temp }}/settings-record.json
+        run: python3 scripts/settings.py "$MODE"
+      - name: Keep the full record
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: settings-record
+          path: ${{ runner.temp }}/settings-record.json
+          retention-days: 90
+          if-no-files-found: ignore
