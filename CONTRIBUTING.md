@@ -1,129 +1,36 @@
-# Contributing to LLM Prompts Library 🤝
+# Contributing
 
-Thank you for your interest in contributing to the LLM Prompts Library! This document provides guidelines for contributing to this project.
+Thank you for your interest. A skill or a hook becomes part of what an agent does on someone's computer, so we open the doors in steps:
 
-## 🎯 How to Contribute
+| When | What is open |
+| :-- | :-- |
+| Now | [Issues](https://github.com/aymanaboghonim/agent-groundwork/issues) and [discussions](https://github.com/aymanaboghonim/agent-groundwork/discussions) |
+| After 0.4 | Pull requests: fixes, docs, and better versions of what is here |
+| After 1.0 | New skills, after an issue where we agree on the idea |
 
-### 1. 🐛 **Report Issues**
-- Use the [GitHub Issues](https://github.com/aymanaboghonim/agent-groundwork/issues) page
-- Provide clear descriptions of problems or suggestions
-- Include examples where applicable
+Please do not send a pull request before 0.4. Open an issue and say what you found.
 
-### 2. 💡 **Suggest New Prompts**
-- Open an issue with the "prompt suggestion" tag
-- Describe the use case and target audience
-- Explain why this prompt would be valuable
+## A useful issue
 
-### 3. 🔧 **Submit Pull Requests**
-- Fork the repository
-- Create a feature branch: `git checkout -b feature/new-prompt-name`
-- Follow the prompt structure guidelines below
-- Submit a pull request with clear description
+- What you ran, copied as it is.
+- What you expected, and what you saw.
+- Your system, and the tool with its version, for example Claude Code 2.1 on Ubuntu 24.04.
 
-## 📋 Prompt Structure Guidelines
+Remove keys, tokens and private names first. For a security problem, use the [private report](SECURITY.md).
 
-### **File Naming Convention**
-```
-prompts/[category]-[specific-name].md
-```
-Examples:
-- `prompts/code-review-assistant.md`
-- `prompts/blog-post-creator.md`
-- `prompts/documentation-generator.md`
+## How a change is made here
 
-### **Required Prompt Structure**
-```markdown
-# 🎯 [Prompt Name]
+These are the rules we follow ourselves.
 
-## 📋 Prompt Overview
-**Purpose:** [Clear one-sentence description]
-**Best Used With:** [AI platforms/tools]
-**Difficulty:** [Beginner/Intermediate/Advanced]
-**Time Required:** [Estimated time]
+1. Make a branch named by its type, such as `fix/broken-link`. The types are `feat`, `fix`, `docs`, `ci`, `refactor`, `test` and `chore`.
+2. Run `make setup` once, and `make check` before you push. [What the checks do](docs/gates.md).
+3. Open a pull request and fill in the template. If it changes a workflow, a script or a setting, say the risk in plain words.
+4. The owner reviews it and merges it. Nobody pushes to `main`, and that includes the owner.
 
----
+A new part needs an example that people can copy, what they should see, how to undo it, and what was tested. Text or code from someone else needs its source and a licence that allows it.
 
-## 🎯 Master Prompt
+You may use an AI tool. Say so, and understand what you send.
 
-[The actual prompt content - copy-pasteable]
+## Be kind
 
----
-
-## 📚 Usage Instructions
-1. [Step by step instructions]
-2. [How to customize]
-3. [Expected outputs]
-
----
-
-## 🎨 Example Interaction
-[Show expected input/output examples]
-
----
-
-## 🔧 Customization Tips
-[How users can adapt the prompt]
-
----
-
-**Created by:** [Your name and GitHub link]
-**Part of:** [LLM Prompts Collection](https://github.com/aymanaboghonim/agent-groundwork)
-**License:** MIT
-```
-
-## ✅ Quality Standards
-
-### **Content Requirements**
-- ✅ **Clear purpose** and target audience
-- ✅ **Tested functionality** with multiple AI models
-- ✅ **Professional language** and tone
-- ✅ **Complete documentation** and examples
-- ✅ **Proper categorization** and tags
-
-### **Technical Requirements**
-- ✅ **Markdown formatting** for consistency
-- ✅ **No hardcoded personal information** (use placeholders)
-- ✅ **Cross-platform compatibility** (works with various AI tools)
-- ✅ **Error handling** considerations included
-
-## 🎨 Categories
-
-Current categories (add new ones as needed):
-- **👨‍💻 Developer Tools** - GitHub profiles, code review, documentation
-- **📝 Content Creation** - Blog posts, social media, marketing copy
-- **🔍 Analysis & Research** - Data analysis, report generation, summaries
-- **📈 Project Management** - Planning, tracking, reporting
-- **🎓 Education & Training** - Learning materials, tutorials, explanations
-
-## 🔄 Review Process
-
-1. **Initial Review** - Maintainer checks basic requirements
-2. **Testing Phase** - Community testing with different AI models
-3. **Feedback Integration** - Incorporate suggestions and improvements
-4. **Final Approval** - Merge into main branch
-
-## 📞 Getting Help
-
-- **Questions?** Open a [GitHub Discussion](https://github.com/aymanaboghonim/agent-groundwork/discussions)
-- **Need help?** Contact [@aymanaboghonim](https://github.com/aymanaboghonim)
-- **Want to chat?** Connect on [LinkedIn](https://linkedin.com/in/ayman-aboghonim)
-
-## 🎉 Recognition
-
-Contributors will be:
-- ✅ **Listed** in the repository contributors
-- ✅ **Credited** in their prompt files
-- ✅ **Featured** in release notes
-- ✅ **Thanked** publicly on social media (if desired)
-
-## 📄 Code of Conduct
-
-Please maintain a professional, respectful, and inclusive environment:
-- ✅ **Be respectful** of different perspectives and experience levels
-- ✅ **Provide constructive feedback** and suggestions
-- ✅ **Focus on the content** rather than personal preferences
-- ✅ **Help newcomers** learn and contribute effectively
-
----
-
-**Thank you for helping make AI more accessible and effective for everyone! 🚀**
+Talk about the work, not the person. Help people who are new.

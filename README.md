@@ -1,179 +1,75 @@
-# 🤖 LLM Prompts Library ✨
+# agent-groundwork
 
-> **A curated collection of battle-tested prompts for effective AI interactions**
-> 
-> **Transform your AI workflows with professional, reusable prompt templates that deliver consistent, high-quality results every time.**
+Working safety checks for people who build with AI coding agents. Each one comes with an example you can copy and run.
 
-[![GitHub Stars](https://img.shields.io/github/stars/aymanaboghonim/agent-groundwork?style=social)](https://github.com/aymanaboghonim/agent-groundwork/stargazers)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aymanaboghonim/agent-groundwork/pulls)
+[![CI](https://github.com/aymanaboghonim/agent-groundwork/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aymanaboghonim/agent-groundwork/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Professional prompt engineering made simple.** This repository contains carefully crafted, production-ready prompts designed for developers, AI engineers, and professionals who want to maximize their AI assistant effectiveness. Each prompt is battle-tested, well-documented, and ready to copy-paste into your favorite AI tool.
+> **Status: work in progress, before 0.1.0.** The checks below work today, and this repo runs them on itself. The skills and plugins are not here yet.
 
-🎯 **Perfect for**: ChatGPT, Claude, GitHub Copilot, Gemini, and any LLM interface  
-⚡ **Instant results**: No prompt engineering experience required  
-📚 **Growing library**: New prompts added regularly based on community needs
+## Try one in a minute
 
-## 🎯 Purpose
+An agent can run a command that has no way back. The guard reads each command first. This example only asks the guard a question. It deletes nothing. You need `git` and Python 3.
 
-This repository serves as a centralized library for **production-ready prompt templates**. The goal is to:
-
-*   ✅ Ensure **consistency** and reliability in AI interactions
-*   🚀 Improve **efficiency** with ready-made, tested prompt patterns  
-*   📚 Document effective **prompting strategies** for specific outcomes
-*   🤝 Share knowledge with the **developer community**
-
-## 🌟 Featured Prompts
-
-### 🏆 **[GitHub Profile README Creator](./prompts/github-profile-readme-creator.md)** ⭐ **MOST POPULAR**
-> **Interactive, menu-driven prompt for creating professional GitHub profiles**
-- 🎛️ **5 different creation approaches** (Quick, Step-by-Step, Template-based, Analysis-driven, Persona-focused)
-- 🎯 **Guided interview process** with smart questioning
-- 🎨 **Professional formatting** with visual enhancements
-- 📊 **Data-driven recommendations** based on actual projects
-- **Perfect for:** Developers, AI engineers, career changers
-
-### 🚀 **[Vite Website & Blog Creator](./prompts/vite-website-creator.md)** ✨ **NEW**
-> **Complete prompt for building modern personal websites and blogs**
-- ⚡ **Modern tech stack** (Vite, Bootstrap 5, GitHub Pages)
-- 🎨 **Professional portfolio sections** (Hero, About, Projects, Blog, Contact)
-- 📱 **Responsive design** with smooth animations
-- 🚀 **Deployment ready** for GitHub Pages
-- **Perfect for:** Developers, AI engineers, professionals building online presence
-
-### 📝 **[Notes Reorganizer & Polish](./prompts/reorganize_polish_notes.md)**
-> **Transform messy notes into professional documentation**
-- 🔄 **Smart reorganization** while preserving all facts
-- ✨ **Professional formatting** with Markdown support
-- 🔗 **Preserves links and attributions**
-- 📋 **Multiple platform support** (Teams, Word, Docs)
-- **Perfect for:** Meeting notes, course materials, documentation
-
-## 🚀 Quick Start
-
-### Option 1: Direct Use
-1. **Browse** the [`/prompts`](./prompts) directory
-2. **Copy** the entire prompt content
-3. **Paste** into your AI assistant (ChatGPT, Claude, Copilot, etc.)
-4. **Replace** placeholder sections with your specific information
-5. **Execute** and enjoy professional results!
-
-### Option 2: Fork & Customize
 ```bash
 git clone https://github.com/aymanaboghonim/agent-groundwork.git
 cd agent-groundwork
-# Edit prompts to fit your specific needs
+echo '{"tool_name":"Bash","tool_input":{"command":"gh repo delete me/x"}}' | python3 scripts/guard.py
 ```
 
-## 📊 Prompt Categories
+You should see `"permissionDecision": "deny"`, the risk in plain words, and the way back. To remove it, delete the folder.
 
-| Category | Count | Examples |
-|----------|-------|----------|
-| 👨‍💻 **Developer Tools** | 1 | GitHub Profile Creator |
-| 📝 **Documentation** | 1 | Notes Reorganizer |
-| 🎨 **Content Creation** | Coming Soon | Blog posts, social media |
-| 🔍 **Code Analysis** | Coming Soon | Code review, optimization |
-| 📈 **Project Management** | Coming Soon | Task planning, reporting |
+## What works today
 
-*More categories and prompts coming soon! [Suggest a prompt →](https://github.com/aymanaboghonim/agent-groundwork/issues/new)*
+| What | What it does for you | Start here |
+| :-- | :-- | :-- |
+| Guard | Stops a dangerous command before Claude Code runs it, or asks you first and explains the risk | [Working guard](docs/working-guard.md) |
+| Quality gates | One command checks tests, workflows, links and secrets, on your computer and in CI | [Gates](docs/gates.md) |
+| Private names | Blocks the name of a client or a private project before it becomes public, and never prints it | [Private names](docs/private-names.md) |
+| Repo settings as code | Keeps GitHub settings in a file, applies them after a merge, and tells you when someone changed them by hand | [Repo settings](docs/repo-settings.md) |
+| Pitfalls log | Our own mistakes, and what now stops each one | [Pitfalls](docs/pitfalls.md) |
 
-## 💡 Background & Inspiration
+The page of each check also says what it does not cover.
 
-These prompts grew out of everyday work: a prompt that helped more than once was cleaned up, documented and kept here so others can reuse it.
+## What comes next
 
-## 🛠️ How Each Prompt Works
+| Version | Planned |
+| :-- | :-- |
+| 0.1 | `review-page`: your agent asks for decisions on a page, with options and sources, and reads your answers |
+| 0.2 | Skills for the start of a project |
+| 0.3 | CI guards you can add to your own repo |
+| 0.4 | Safety tests for agents |
 
-### 🎯 **Design Principles**
-- ✅ **Clear Instructions**: Unambiguous, step-by-step guidance
-- 🎛️ **Interactive Design**: Menu-driven, conversational flow  
-- 🔒 **Constraint-Aware**: Explicit boundaries and guidelines
-- 📊 **Results-Focused**: Optimized for specific, measurable outcomes
-- 🔄 **Iterative**: Built for refinement and customization
+This is a plan, not a promise. The [changelog](CHANGELOG.md) says what is done.
 
-### 📋 **Quality Standards**
-Each prompt includes:
-- 📝 **Purpose statement** and use cases
-- 🎯 **Target audience** and difficulty level  
-- ⏱️ **Time requirements** and expected output
-- 🛡️ **Error prevention** and edge case handling
-- 📚 **Usage examples** and customization tips
+## Why this exists
 
-## 🤝 Community & Contributing
+- **Code blocks, people decide.** An instruction can be forgotten, by a person or by an agent. If code can check a rule, code checks it.
+- **Say where a rule comes from.** We link the source, or say that it is our own choice.
+- **We use it on ourselves.** Every pull request here passes the same checks.
 
-### 🌟 **Star this repository** if you find it useful!
+## Use these too
 
-### 💬 **Ways to Contribute:**
-- 🐛 **[Report Issues](https://github.com/aymanaboghonim/agent-groundwork/issues)** - Found a bug or improvement?
-- 💡 **[Suggest Prompts](https://github.com/aymanaboghonim/agent-groundwork/issues/new)** - What prompts would help you?
-- 🔧 **[Submit Pull Requests](https://github.com/aymanaboghonim/agent-groundwork/pulls)** - Improve existing prompts
-- 📝 **Share Your Results** - Show us what you've created!
+We build only what is missing. These already do their job well, so we point to them:
 
-### 📋 **Contribution Guidelines:**
-1. **Follow existing prompt structure** and quality standards
-2. **Include clear documentation** and usage examples
-3. **Test thoroughly** with multiple AI models
-4. **Maintain professional tone** and accessibility
-5. **Add appropriate categories** and tags
+| Project | By | Good for | Licence |
+| :-- | :-- | :-- | :-- |
+| [Official Claude plugins](https://github.com/anthropics/claude-plugins-official) | Anthropic | Code review, security guidance, writing skills | Apache 2.0 for most. Some plugins differ, so read the licence of each one. |
+| [awesome-copilot](https://github.com/github/awesome-copilot) | GitHub and its community | Agents, skills and instructions for Copilot | MIT |
+| [agents-cli](https://github.com/google/agents-cli) | Google | Building and deploying agents with ADK | Apache 2.0 |
+| [gitleaks](https://github.com/gitleaks/gitleaks) | Zachary Rice and contributors | Finding secrets in git history. Our secret check runs it. | MIT |
 
-## 📈 Usage Analytics & Impact
+Licences checked on 2026-12-24. This project is independent. None of these owners endorses it.
 
-*This section will be updated with community feedback and usage patterns*
+## The old prompts
 
-- **GitHub Profile Creator**: Used by 50+ developers (estimated)
-- **Notes Reorganizer**: Perfect for professionals handling documentation
-- **Community Growth**: Join our growing community of prompt engineers!
+This repo was a library of prompts named `llm-prompts`. Two of them stay in [`prompts/`](prompts/README.md) until they become skills. The rest is kept in the tag [`legacy-prompts`](https://github.com/aymanaboghonim/agent-groundwork/tree/legacy-prompts).
 
-## 📚 Additional Resources
+## Help and ideas
 
-### 🎓 **Learning Materials**
-- [Prompt Engineering Guide](https://www.promptingguide.ai/)
-- [OpenAI Best Practices](https://platform.openai.com/docs/guides/prompt-engineering)
-- [Claude Prompting Guide](https://docs.anthropic.com/claude/docs/prompt-engineering)
+- Something did not work: [open an issue](https://github.com/aymanaboghonim/agent-groundwork/issues/new).
+- A question or an idea: [start a discussion](https://github.com/aymanaboghonim/agent-groundwork/discussions).
+- A security problem: [report it in private](SECURITY.md).
+- You want to change something: [read this first](CONTRIBUTING.md).
 
-### 🛠️ **Tools & Platforms**
-- [ChatGPT](https://chat.openai.com/) - OpenAI's conversational AI
-- [Claude](https://claude.ai/) - Anthropic's AI assistant  
-- [GitHub Copilot](https://github.com/features/copilot) - AI pair programmer
-- [VS Code](https://code.visualstudio.com/) - With AI extensions
-
-### 🎨 **Inspiration & Examples**
-- [Awesome GitHub Profile README](https://github.com/abhisheknaiidu/awesome-github-profile-readme)
-- [Shields.io](https://shields.io/) - Badge generation
-- [GitHub Readme Stats](https://github.com/anuraghazra/github-readme-stats)
-
-## 📞 Connect & Support
-
-### 👨‍💻 **About the Creator**
-**[Ayman Aboghonim](https://github.com/aymanaboghonim)** - AWS Certified ML Specialist & AI Engineer
-- 🎯 **Expertise**: Deep Learning, Computer Vision, Geospatial Analytics
-- 🌍 **Community**: DevOps Vision Advisory Group Member
-- 📍 **Location**: Oman
-
-### 🔗 **Connect with Me**
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ayman-aboghonim)
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aymanaboghonim)
-
-### 💝 **Support This Project**
-- ⭐ **Star** this repository
-- 🔄 **Share** with your network  
-- 🐛 **Report issues** or suggest improvements
-- 💡 **Contribute** new prompts or enhancements
-
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
-**TL;DR**: Free to use, modify, and distribute. Attribution appreciated but not required.
-
----
-
-## 📈 Repository Stats
-
-![GitHub repo size](https://img.shields.io/github/repo-size/aymanaboghonim/agent-groundwork)
-![GitHub last commit](https://img.shields.io/github/last-commit/aymanaboghonim/agent-groundwork)
-![GitHub issues](https://img.shields.io/github/issues/aymanaboghonim/agent-groundwork)
-
-**Made with ❤️ for the developer community**
-
----
-**Last Updated**: December 2024 | **Version**: 2.0 | **Prompts**: 2 (Growing!)
+Made by [Ayman Aboghonim](https://github.com/aymanaboghonim). [MIT licence](LICENSE).
