@@ -8,9 +8,9 @@ Mistakes we made while building this repo, and what now stops each one.
 
 | ID | What happened | Why | Guard | Status | Count |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| P-01 | A plugin was recommended before its licence was read. The licence turned out to be closed. | The licence was not part of the search steps. | `sources.json` needs a licence for every source, and CI fails without it. | Planned: CI gates | 1 |
+| P-01 | A plugin was recommended before its licence was read. The licence turned out to be closed. | The licence was not part of the search steps. | `sources.json` needs a licence for every source, and CI fails without it. | Planned: with the first skill | 1 |
 | P-02 | The voice button was tested with a fake microphone only, and failed for the first real user. | A stand-in test was treated as proof. | The "Tested" label is written only after a real run, with the tool, version and date. | Rule | 1 |
-| P-03 | A decision was written before searching for an official skill that already did the job. | We looked at one vendor only. | Every new skill lists where we searched. CI fails if the list is empty. | Planned: CI gates | 1 |
-| P-04 | The owner was sent to GitHub to review a pull request, although we had agreed that every pull request gets a review page. | The agreement was written down, but nothing checked it at the moment of asking. | Every pull request description has a `Review card:` line, and CI fails without it. | Rule now, CI check planned | 1 |
+| P-03 | A decision was written before searching for an official skill that already did the job. | We looked at one vendor only. | Every new skill lists where we searched. CI fails if the list is empty. | Planned: with the first skill | 1 |
+| P-04 | The owner was sent to GitHub to review a pull request, although we had agreed that every pull request gets a review page. | The agreement was written down, but nothing checked it at the moment of asking. | Every pull request description has a `Review card:` line, and CI fails without it. | Code: `tests/test_check.py` | 1 |
 
-**Status**: *Code* means a check blocks it. *Rule* means a person or an agent has to remember it. *Planned* means the check is not built yet.
+**Status**: *Code* means a check blocks it, and names its test. *Rule* means a person or an agent has to remember it. *Planned* means the check is not built yet.
