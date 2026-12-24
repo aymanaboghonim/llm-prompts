@@ -1,0 +1,19 @@
+{
+  "searched": [
+    {"where": "anthropics/claude-plugins-official: playground", "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground", "licence": "Apache-2.0", "found": "Pages with approve, reject and comment. The result is copied by hand as a prompt.", "decision": "Build: we add saved answers, options with sources, evidence for claims, and Arabic.", "date": "2026-12-24"},
+    {"where": "anthropics/claude-plugins-official: project-artifact", "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/project-artifact", "licence": "Apache-2.0", "found": "A status page for a project. It is read-only.", "decision": "Different job. Nothing copied.", "date": "2026-12-24"},
+    {"where": "github/awesome-copilot: web-design-reviewer", "url": "https://github.com/github/awesome-copilot", "licence": "MIT", "found": "A skill that inspects a website and fixes its design.", "decision": "Read for ideas. ui-reviewer is our own text: it only reads, and checks the state after an answer and Arabic. Nothing copied.", "date": "2026-12-24"}
+  ],
+  "rules": [
+    {"id": "R1", "label": "Standard", "why": "A person approves high-impact actions before they are taken. Tying the answer to one version of the card is our choice.", "source": "OWASP LLM03:2026 Excessive Agency, item 6", "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/", "reviewed": "2026-12-24"},
+    {"id": "R2", "label": "Standard", "why": "Separate untrusted content and mark it, so that it has less influence.", "source": "OWASP LLM01:2025 Prompt Injection, item 6", "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/", "reviewed": "2026-12-24"},
+    {"id": "R3", "label": "Standard", "why": "Explicit confirmation and a plain-language risk summary for risky actions. Typing a word is our choice of confirmation.", "source": "OWASP ASI09:2026 Human-Agent Trust Exploitation", "url": "https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/", "reviewed": "2026-12-24"},
+    {"id": "R4", "label": "Our choice", "why": "A claim and its proof should come from different places. A picture can show a page that looks right while the work behind it failed.", "reviewed": "2026-12-24"},
+    {"id": "R5", "label": "Our choice", "why": "The reader can see how strong the reason is, and what we do not know, without asking.", "reviewed": "2026-12-24"},
+    {"id": "R6", "label": "Our choice", "why": "A new version can reload the page under the reader. Unsaved text is kept in the browser, but the reader is interrupted.", "reviewed": "2026-12-24"},
+    {"id": "R7", "label": "Our choice", "why": "We once had a page that looked ready but could not save.", "reviewed": "2026-12-24"},
+    {"id": "R8", "label": "Our choice", "why": "Everyone who can open a page can read all the data in it.", "reviewed": "2026-12-24"},
+    {"id": "R9", "label": "Best practice", "why": "Simple, clear words help people understand. Putting the request first is our choice.", "source": "Digital.gov Plain Language Guide: Short and simple", "url": "https://digital.gov/guides/plain-language/principles/short-simple", "reviewed": "2026-12-24"},
+    {"id": "R10", "label": "Standard", "why": "Content reflows at a width of 320 CSS pixels, and text contrast is at least 4.5 to 1. Our buttons are 44 pixels high; the standard asks for 24.", "source": "WCAG 2.2, criteria 1.4.3, 1.4.10 and 2.5.8", "url": "https://www.w3.org/TR/WCAG22/", "reviewed": "2026-12-24"}
+  ]
+}

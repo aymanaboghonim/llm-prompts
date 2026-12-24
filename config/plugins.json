@@ -1,0 +1,10 @@
+{
+  "claude_code_version": "2.1.358",
+  "test_timeout_seconds": 300,
+  "frontmatter_keys": ["name", "description", "license", "compatibility", "metadata", "allowed-tools"],
+  "skill_max_lines": 500,
+  "labels": ["Standard", "Research", "Official docs", "Best practice", "Measured", "Our choice", "Not sure"],
+  "labels_without_link": ["Measured", "Our choice", "Not sure"],
+  "readme_parts": ["### 1. ", "### 2. Ask", "### 3. What you should see", "### 4. Undo", "issues/new"],
+  "allowed_imports": {}
+}
