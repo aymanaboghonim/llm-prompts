@@ -1,0 +1,28 @@
+{
+  "repo": "https://github.com/aymanaboghonim/agent-groundwork",
+  "mermaid": {
+    "version": "11.17.2",
+    "sha512": "V6K3C8EBdEsPFZXSKMJe6ppQOENxuHARr9GvHX4hh47lAbhMRD9qf4oEK7LoaRQxULMa80/qt5gHO73aCleBBg=="
+  },
+  "pages": {
+    "README.md": "index.md",
+    "plugins/review-page/README.md": "review-page.md",
+    "docs/working-guard.md": "working-guard.md",
+    "docs/gates.md": "gates.md",
+    "docs/private-names.md": "private-names.md",
+    "docs/repo-settings.md": "repo-settings.md",
+    "docs/docs-site.md": "docs-site.md",
+    "docs/architecture/README.md": "architecture.md",
+    "docs/pitfalls.md": "pitfalls.md",
+    "CONTRIBUTING.md": "contributing.md",
+    "CHANGELOG.md": "changelog.md"
+  },
+  "demos": {
+    "plugins/review-page/examples/storage.json": "try/review-page.html",
+    "plugins/review-page/examples/storage.ar.json": "try/review-page-ar.html"
+  },
+  "demo_note": {
+    "page": "plugins/review-page/README.md",
+    "text": "**See it now:** [a page in English](try/review-page.html) or [in Arabic](try/review-page-ar.html). The data is invented, and your answers stay in your browser."
+  }
+}
