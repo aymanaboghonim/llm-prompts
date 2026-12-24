@@ -74,6 +74,8 @@ They can catch harm. They cannot show benefit yet:
 
 The first three runs, on 2026-12-24, are **not valid**: 0.72, 0.78 and 0.72 with the plugin, 1.0 without it. In the second run no command could write in the work folder, and in the third no command could start, so the plugin never built its page. The first run used the setup of the second but kept no trace, so there we only assume it. See P-12 and P-13 in the [pitfalls log](pitfalls.md).
 
+The tool also closes the work folder after a run, so the files that Claude made were missing from what we kept (P-02).
+
 Until a better design has run, we say "not shown to help". The plan for it is [experiment 1](experiments/review-page-1/README.md).
 
 ## Not covered

@@ -1,6 +1,6 @@
 # Experiment 1: does the review-page plugin help?
 
-Status: **plan, not run**. Written on 2026-12-24, before any result. An independent agent reviewed the first draft, and this version has its corrections.
+Status: **started, no valid result yet**. The plan was written on 2026-12-24, before any result. An independent agent reviewed the first draft, and this version has its corrections.
 
 ## Question
 
@@ -13,6 +13,7 @@ We expect fewer mistakes about what is settled, and a result that people prefer.
 1. The evals work: the plugin can build its page in the test ([P-12](../../pitfalls.md)).
 2. The plugin is frozen. Whoever changes the plugin has not read `tasks.json`. The record names the commit of the plugin and the SHA-256 of `tasks.json`.
 3. The owner accepted this plan.
+4. A [rehearsal](#rehearsal) of the same code has a verdict.
 
 ## Setup
 
@@ -58,11 +59,35 @@ Decided now, so that nobody can move the line later. The first row that fits win
 
 Harm C means that the plugin starts when it should not: we fix that and report it. The limits of 3 and 4 are our choice.
 
-We run it once. A second run needs new tasks and a new plan.
+We run it once. A second run needs new tasks and a new plan. A run that broke does not count, if that was decided before anyone read the marks.
+
+### Runs
+
+| Run | Result |
+| :-- | :-- |
+| [51645255418](https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51645255418) | **Not valid.** All 16 runs worked, but our script did not find the files that Claude made, so the judge read only the last messages. We decided this from the missing files, before anyone opened the marks or the key. The agent that repaired the script had read four of the last messages. The raw files stay on the branch `results/review-page-1-51645255418`. |
+
+## Rehearsal
+
+Four real runs failed at three different steps, because we had tested the steps one by one (P-02 in the [pitfalls log](../../pitfalls.md)). So two practice tasks from [rehearsal.json](rehearsal.json) first walk the whole path, up to the verdict. This is a tracer bullet, an idea from the book *The Pragmatic Programmer*: thin, but real from end to end.
+
+| Step | It must prove |
+| :-- | :-- |
+| Claude runs, with the plugin and without it | The plugin started, and its page is there |
+| Collect the files | Every file that Claude wrote is in the result |
+| Open the pages in Chrome | Chrome shows words, also those that a page builds with code |
+| The judge | It gives every mark. It also marks two answers that we wrote, a bad one and a good one, and must see the difference. |
+| Save | Everything is on a branch, also after a red run |
+| A person chooses, then checks the marks | Every answer is saved, and no choice came after the first mark |
+| The verdict | Nothing is missing. A gap is never counted as zero. |
+
+The rehearsal starts Claude 5 times, and the judge 6 times. Its verdict belongs to the exact scripts, settings, plugin and versions. If one of them changes, the real run refuses to start.
+
+It cannot show that the tasks are too easy, that the judge is right about every answer, or what only happens in a large run.
 
 ## How it runs
 
-The owner starts [`experiment.yml`](../../../.github/workflows/experiment.yml) on `main`. [`experiment.py`](../../../scripts/experiment.py) does the rest:
+The owner starts [`experiment.yml`](../../../.github/workflows/experiment.yml) on `main`, first with `mode=rehearsal`, then with `mode=real` and the number of the rehearsal. [`experiment.py`](../../../scripts/experiment.py) does the rest:
 
 1. It copies the plugin, and gives Claude only the requests. If the notes of the judge appear in a run, nothing is saved.
 2. It runs a smoke test: one task that is not part of the experiment, with the plugin. If no page comes out, nothing else starts.
@@ -70,7 +95,9 @@ The owner starts [`experiment.yml`](../../../.github/workflows/experiment.yml) o
 4. It opens each page in Chrome, so that the judge reads words and not code. The judge also reads folded parts.
 5. It puts each pair on a random side. `key.json` says which side had the plugin: open it last.
 6. It checks by code that each quote of the judge is really in the text. A mark without its quote needs a person.
-7. It saves everything on a new branch, `results/review-page-1-<run number>`, so that anyone can check it.
+7. It saves everything on a new branch, `results/review-page-1-<run number>` or `rehearsals/...`, so that anyone can check it.
+8. [`experiment_page.py`](../../../scripts/experiment_page.py) builds the page for the person. The marks stay locked until every choice is saved.
+9. [`verdict.py`](../../../scripts/verdict.py) opens the key, counts, and says the row of the table above.
 
 ## Limits
 
