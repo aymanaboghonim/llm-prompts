@@ -2,11 +2,13 @@
 
 import copy
 import datetime
+import http.server
 import json
 import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -26,6 +28,7 @@ class FakeGitHub:
         self.switches = dict(WANT["switches"])
         self.workflow = dict(WANT["actions_workflow"])
         self.rulesets = {}
+        self.refuse_with = 403
         self.writes, self.refuse, self.token_ends = [], None, "2027-06-22 10:00:00 UTC"
         for rule in WANT["rulesets"]:
             self.save(rule)
@@ -39,7 +42,7 @@ class FakeGitHub:
         if method != "GET":
             self.writes.append((method, path))
             if self.refuse == path:
-                return 403, "no permission"
+                return self.refuse_with, "no permission"
         name = path.strip("/").split("?")[0]
         if name == "":
             if method == "PATCH":
@@ -95,12 +98,12 @@ class Settings(unittest.TestCase):
     def test_check_finds_each_change(self):
         self.break_everything()
         code, record = self.run_mode("check")
-        self.assertEqual(code, 1)
+        self.assertEqual((code, record["cause"]), (1, "settings-differ"))
         for name in ("repo.has_wiki", "topics", "repo.security_and_analysis", "switches.vulnerability-alerts",
                      "switches.automated-security-fixes", "actions_workflow.default_workflow_permissions",
                      "ruleset.main is protected.enforcement", "ruleset.tags do not move"):
             with self.subTest(name):
-                self.assertIn(name, record["result"])
+                self.assertIn(name, record["detail"])
         self.assertEqual(self.github.writes, [])
 
     def test_plan_changes_nothing(self):
@@ -111,7 +114,7 @@ class Settings(unittest.TestCase):
     def test_apply_fixes_everything_and_the_second_run_does_nothing(self):
         self.break_everything()
         code, record = self.run_mode("apply")
-        self.assertEqual(code, 0, record["result"])
+        self.assertEqual(code, 0, record["detail"])
         self.assertTrue(record["before"]["repo"]["has_wiki"])
         self.assertFalse(record["after"]["repo"]["has_wiki"])
         self.github.writes = []
@@ -136,32 +139,85 @@ class Settings(unittest.TestCase):
         self.github.save({**WANT["rulesets"][0], "name": "extra"}, 9)
         code, record = self.run_mode("apply")
         self.assertEqual(code, 1)
-        self.assertIn("ruleset.extra", record["result"])
+        self.assertIn("ruleset.extra", record["detail"])
         self.assertIn(9, self.github.rulesets)
 
     def test_a_refused_change_fails_and_is_recorded(self):
         self.break_everything()
         self.github.refuse = "/topics"
-        code, record = self.run_mode("apply")
-        self.assertEqual(code, 1)
-        self.assertEqual(record["requests"][-1]["error"], "no permission")
+        for status, cause in ((403, "token-permission"), (422, "file-refused")):
+            with self.subTest(status):
+                self.github.refuse_with = status
+                code, record = self.run_mode("apply")
+                self.assertEqual((code, record["cause"]), (1, cause))
+                self.assertEqual(record["requests"][-1]["error"], "no permission")
+                self.assertTrue(record["before"])
 
     def test_a_setting_we_cannot_read_is_not_a_pass(self):
         del self.github.repo["delete_branch_on_merge"]
-        self.assertEqual(self.run_mode("check")[0], 1)
+        code, record = self.run_mode("check")
+        self.assertEqual((code, record["cause"]), (1, "token-permission"))
+
+    def test_a_bug_in_our_script_is_called_a_bug_in_our_script(self):
+        self.github.rulesets[1].pop("name")
+        code, record = self.run_mode("check")
+        self.assertEqual((code, record["cause"]), (1, "script"))
 
     def test_a_token_that_ends_soon_fails(self):
         self.github.token_ends = "2027-01-02 10:00:00 UTC"
         code, record = self.run_mode("check")
-        self.assertEqual(code, 1)
-        self.assertIn("ends in 9 days", record["result"])
+        self.assertEqual((code, record["cause"]), (1, "token-ends-soon"))
+        self.assertIn("ends in 9 days", record["text"])
 
-    def test_no_token_fails(self):
-        env = {key: value for key, value in os.environ.items() if key != "GITHUB_TOKEN"}
+
+class Causes(unittest.TestCase):
+    """The real client and command, against a local server that fails in each way."""
+
+    def run_against(self, status, headers=(), token="x"):
+        class Answer(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(status)
+                for name, value in headers:
+                    self.send_header(name, value)
+                self.end_headers()
+                self.wfile.write(b"{}")
+
+            def log_message(self, *args):
+                pass
+
+        server = http.server.HTTPServer(("127.0.0.1", 0), Answer)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        return self.command(f"http://127.0.0.1:{server.server_port}", token)
+
+    def command(self, url, token="x"):
+        env = {key: value for key, value in os.environ.items() if not key.upper().endswith("_PROXY")}
+        env.pop("GITHUB_STEP_SUMMARY", None)
+        env.update(GITHUB_REPOSITORY="a/b", GITHUB_TOKEN=token, GITHUB_API_URL=url)
         run = subprocess.run([sys.executable, str(ROOT / "scripts/settings.py"), "check"],
                              capture_output=True, text=True, timeout=30, env=env)
-        self.assertEqual(run.returncode, 1)
-        self.assertIn("setup-token.sh", run.stdout)
+        self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
+        return run.stdout
+
+    def test_each_failure_names_its_cause(self):
+        cases = {
+            "token-refused": (401, ()),
+            "token-permission": (403, ()),
+            "github-limit": (403, (("x-ratelimit-remaining", "0"),)),
+            "github-down": (503, ()),
+        }
+        for cause, (status, headers) in cases.items():
+            with self.subTest(cause):
+                shown = self.run_against(status, headers)
+                self.assertIn(settings.CAUSES[cause][0], shown)
+                self.assertIn(settings.CAUSES[cause][1], shown)
+
+    def test_no_connection(self):
+        self.assertIn(settings.CAUSES["github-down"][0], self.command("http://127.0.0.1:9"))
+
+    def test_no_token(self):
+        self.assertIn(settings.CAUSES["token-missing"][0], self.command("http://127.0.0.1:9", token=""))
 
 
 FAKE_GH = r"""#!/usr/bin/env python3

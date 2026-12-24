@@ -29,7 +29,21 @@ GitHub creates these tokens in the browser only. The script does the rest: it cr
 
 - The token is for this repo only, and only jobs on `main` can read it.
 - It has two write permissions. **Administration** changes the settings. **Contents** is there because GitHub shows the merge settings only to a token that has it.
-- It is a strong token: whoever holds it can change this repo. That is why it ends after 180 days (our choice). The daily check fails 14 days before that, and you run the script again.
+- It is a strong token: whoever holds it can change this repo. That is why it ends after 180 days (our choice). From 14 days before that, the daily check fails and says so, and you run the script again.
+
+## When it fails
+
+The first lines of the run say where the problem is and what to do, so a token problem never looks like a settings problem:
+
+| It says | It means | What to do |
+| :-- | :-- | :-- |
+| THE TOKEN | It is missing, it ended, it ends soon, or it lacks a permission. Four different messages. | Run `scripts/setup-token.sh` |
+| THE SETTINGS | Someone changed GitHub by hand. The token is fine. | Update the file, or start the workflow with `apply` |
+| OUR FILE | GitHub does not accept a value in the file. | Fix the file in a pull request |
+| GITHUB | GitHub is down, or it got too many requests. | Wait, then run it again |
+| OUR SCRIPT | An error we did not expect. | Open an issue with the text |
+
+GitHub does not tell an ended token from a deleted one, so that message names both.
 
 ## The record
 

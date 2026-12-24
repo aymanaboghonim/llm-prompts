@@ -22,12 +22,54 @@ FILE = ROOT / "config" / "repo-settings.json"
 UNREADABLE = "(this token cannot read it)"
 MISSING = "(not there)"
 
+# Every failure names one place to look and one thing to do. Nobody has to guess.
+CAUSES = {
+    "token-missing": ("THE TOKEN: it is not there",
+                      "Run scripts/setup-token.sh."),
+    "token-refused": ("THE TOKEN: GitHub refuses it. It ended, or somebody deleted it",
+                      "Run scripts/setup-token.sh to make a new one. The settings themselves are not the problem."),
+    "token-permission": ("THE TOKEN: it works, but a permission or this repo is missing from it",
+                         "Run scripts/setup-token.sh, and keep Administration and Contents as read and write."),
+    "token-ends-soon": ("THE TOKEN: it still works, but it ends soon",
+                        "Run scripts/setup-token.sh before that day. Nothing is broken yet."),
+    "github-down": ("GITHUB OR THE NETWORK: no good answer",
+                    "Not our problem. Look at https://www.githubstatus.com and run the workflow again later."),
+    "github-limit": ("GITHUB: too many requests in a short time",
+                     "Wait an hour and run the workflow again."),
+    "file-refused": ("OUR FILE: GitHub does not accept a value in config/repo-settings.json",
+                     "Read the answer of GitHub below, and fix the file in a pull request."),
+    "settings-differ": ("THE SETTINGS: GitHub is not equal to the file, and the token is fine",
+                        "If the change on GitHub is wanted, put it in the file. If not, start the workflow with 'apply'. "
+                        "The script never deletes an extra ruleset, so remove that one by hand."),
+    "script": ("OUR SCRIPT: an error that we did not expect",
+               "Open an issue with the text below."),
+}
+
+
+class Trouble(Exception):
+    def __init__(self, cause, detail=""):
+        super().__init__(detail)
+        self.cause, self.detail = cause, detail
+
+
+def cause_of(status, limited=False):
+    """Which kind of problem an HTTP answer means, or None when it is not a problem."""
+    if status < 400:
+        return None
+    if status == 401:
+        return "token-refused"
+    if status == 429 or (status == 403 and limited):
+        return "github-limit"
+    if status in (403, 404):
+        return "token-permission"
+    return "github-down" if status >= 500 else "file-refused"
+
 
 class GitHub:
     """A very small client. Every request has a time limit."""
 
     def __init__(self, repo, token):
-        self.base = f"https://api.github.com/repos/{repo}"
+        self.base = f"{os.environ.get('GITHUB_API_URL', 'https://api.github.com')}/repos/{repo}"
         self.token = token
         self.token_ends = None
 
@@ -46,14 +88,21 @@ class GitHub:
                 text = answer.read()
                 return answer.status, json.loads(text) if text else None
         except urllib.error.HTTPError as error:
-            return error.code, error.read().decode(errors="replace")[:300]
+            answer = error.read().decode(errors="replace")[:300]
+            limited = error.headers.get("x-ratelimit-remaining") == "0" or "retry-after" in error.headers
+            cause = cause_of(error.code, limited)
+            if cause in ("token-refused", "github-limit", "github-down"):
+                raise Trouble(cause, f"{method} {path or '/'}: HTTP {error.code} {answer}") from None
+            return error.code, answer
+        except OSError as error:  # no connection, or no answer in time
+            raise Trouble("github-down", f"{method} {path or '/'}: {error}") from None
 
 
 def read(github, want):
     """The settings on GitHub now, in the same shape as the file."""
     status, repo = github.call("GET")
     if status != 200:
-        raise SystemExit(f"Cannot read the repo: HTTP {status} {repo}")
+        raise Trouble(cause_of(status), f"Reading the repo: HTTP {status} {repo}")
     now = {"repo": {key: repo.get(key, UNREADABLE) for key in want["repo"]},
            "topics": sorted(repo.get("topics", [])), "switches": {}, "rulesets": {}}
     for name in want["switches"]:
@@ -70,11 +119,11 @@ def read(github, want):
         for key in want["actions_workflow"]}
     status, listed = github.call("GET", "/rulesets?includes_parents=false&per_page=100")
     if status != 200:
-        raise SystemExit(f"Cannot read the rulesets: HTTP {status} {listed}")
+        raise Trouble(cause_of(status), f"Reading the rulesets: HTTP {status} {listed}")
     for item in listed:
         status, full = github.call("GET", f"/rulesets/{item['id']}")
         if status != 200:
-            raise SystemExit(f"Cannot read the ruleset {item['name']}: HTTP {status} {full}")
+            raise Trouble(cause_of(status), f"Reading the ruleset {item['name']}: HTTP {status} {full}")
         full.setdefault("bypass_actors", UNREADABLE)
         now["rulesets"][full["name"]] = full
     return now
@@ -118,37 +167,32 @@ def compare(want, now):
     return rows
 
 
-def apply(github, want, now, rows):
-    """Send only what differs. Return the list of requests and their answers."""
-    changed, sent = {name for name, _, _ in rows}, []
+def apply(github, want, now, rows, sent):
+    """Send only what differs. Each request and its answer goes into the list `sent`."""
+    changed = {name for name, _, _ in rows}
 
     def send(method, path, body=None):
         status, answer = github.call(method, path, body)
         sent.append({"request": f"{method} {path or '/'}", "status": status})
         if status not in (200, 201, 202, 204):
             sent[-1]["error"] = answer
-            return False
-        return True
+            raise Trouble(cause_of(status), f"{method} {path or '/'}: HTTP {status} {answer}")
 
     repo = {key: value for key, value in want["repo"].items() if f"repo.{key}" in changed}
-    if repo and not send("PATCH", "", repo):
-        return sent
-    if "topics" in changed and not send("PUT", "/topics", {"names": want["topics"]}):
-        return sent
+    if repo:
+        send("PATCH", "", repo)
+    if "topics" in changed:
+        send("PUT", "/topics", {"names": want["topics"]})
     for name, on in want["switches"].items():
-        if f"switches.{name}" in changed and not send("PUT" if on else "DELETE", f"/{name}"):
-            return sent
+        if f"switches.{name}" in changed:
+            send("PUT" if on else "DELETE", f"/{name}")
     if any(name.startswith("actions_workflow.") for name in changed):
-        if not send("PUT", "/actions/permissions/workflow", want["actions_workflow"]):
-            return sent
+        send("PUT", "/actions/permissions/workflow", want["actions_workflow"])
     for rule in want["rulesets"]:
         name = f"ruleset.{rule['name']}"
         if any(row == name or row.startswith(name + ".") for row in changed):
             have = now["rulesets"].get(rule["name"])
-            path = f"/rulesets/{have['id']}" if have else "/rulesets"
-            if not send("PUT" if have else "POST", path, rule):
-                return sent
-    return sent
+            send("PUT" if have else "POST", f"/rulesets/{have['id']}" if have else "/rulesets", rule)
 
 
 def days_left(ends, today):
@@ -156,20 +200,25 @@ def days_left(ends, today):
     return (datetime.date.fromisoformat(ends[:10]) - today).days if ends else None
 
 
-def cell(value):
+def cell(value, limit=160):
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
     text = text.replace("|", "\\|").replace("\n", " ")
-    return text if len(text) <= 160 else text[:157] + "..."
+    return text if len(text) <= limit else text[:limit - 3] + "..."
 
 
-def summary(mode, rows, sent, left, result):
-    lines = [f"## Repo settings: {mode}", "",
-             f"- Result: **{result}**",
-             f"- Who: {os.environ.get('GITHUB_ACTOR', 'local run')}, "
-             f"event: {os.environ.get('GITHUB_EVENT_NAME', 'none')}",
-             f"- Commit: {os.environ.get('GITHUB_SHA', 'local')}"]
+def summary(mode, rows, sent, left, cause, detail):
+    lines = [f"## Repo settings: {mode}", ""]
+    if cause:
+        lines += [f"- Where is the problem: **{CAUSES[cause][0]}**", f"- What to do: {CAUSES[cause][1]}"]
+    else:
+        lines.append("- No problem found")
+    if detail:
+        lines.append(f"- Details: {cell(detail, 600)}")
+    lines += [f"- Who: {os.environ.get('GITHUB_ACTOR', 'local run')}, "
+              f"event: {os.environ.get('GITHUB_EVENT_NAME', 'none')}",
+              f"- Commit: {os.environ.get('GITHUB_SHA', 'local')}"]
     if left is not None:
-        lines.append(f"- The token stops working in {left} days")
+        lines.append(f"- The token ends in {left} days")
     if rows:
         lines += ["", "| Setting | On GitHub before | In the file |", "| :-- | :-- | :-- |"]
         lines += [f"| {cell(name)} | {cell(have)} | {cell(want)} |" for name, have, want in rows]
@@ -181,23 +230,30 @@ def summary(mode, rows, sent, left, result):
 
 def run(mode, github, want, today):
     """Return (exit code, record). The record holds the full state before and after."""
-    now = read(github, want)
-    rows, sent, after = compare(want, now), [], now
-    if mode == "apply" and rows:
-        sent = apply(github, want, now, rows)
-        after = read(github, want)
-    left_over = compare(want, after) if mode == "apply" else rows
+    now, after, rows, sent, cause, detail = None, None, [], [], None, ""
+    try:
+        now = after = read(github, want)
+        rows = compare(want, now)
+        if mode == "apply" and rows:
+            apply(github, want, now, rows, sent)
+            after = read(github, want)
+        left_over = compare(want, after)
+        if mode == "plan":
+            detail = f"{len(rows)} settings differ or cannot be read. Nothing was changed."
+        elif left_over:
+            unreadable = [name for name, have, _ in left_over if UNREADABLE in json.dumps(have)]
+            cause = "token-permission" if unreadable else "settings-differ"
+            detail = ", ".join(unreadable or [name for name, _, _ in left_over])
+    except Trouble as trouble:
+        cause, detail = trouble.cause, trouble.detail
+    except Exception as error:  # still write the record, then fail
+        cause, detail = "script", f"{type(error).__name__}: {error}"
     left = days_left(github.token_ends, today)
-    if mode == "plan":
-        code, result = 0, f"{len(rows)} settings differ or cannot be read. Nothing was changed"
-    elif left_over:
-        code, result = 1, "GitHub is NOT equal to the file: " + ", ".join(row[0] for row in left_over)
-    elif left is not None and left < want["token"]["warn_days"]:
-        code, result = 1, f"settings are fine, but the token ends in {left} days: run scripts/setup-token.sh"
-    else:
-        code, result = 0, "GitHub is equal to the file"
-    return code, {"mode": mode, "result": result, "before": now, "after": after, "requests": sent,
-                  "text": summary(mode, rows, sent, left, result)}
+    if not cause and mode != "plan" and left is not None and left < want["token"]["warn_days"]:
+        cause = "token-ends-soon"
+    return (1 if cause else 0), {
+        "mode": mode, "cause": cause, "detail": detail, "before": now, "after": after, "requests": sent,
+        "text": summary(mode, rows, sent, left, cause, detail)}
 
 
 def main(argv):
@@ -205,14 +261,19 @@ def main(argv):
         print(__doc__)
         return 2
     repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
-    if not repo or not token:
-        print("GITHUB_REPOSITORY or the token is missing. The owner runs scripts/setup-token.sh once.")
-        return 1
+    if not repo:
+        print("GITHUB_REPOSITORY is not set, for example: owner/name")
+        return 2
     want = json.loads(FILE.read_text(encoding="utf-8"))
     today = datetime.datetime.now(datetime.timezone.utc).date()
-    code, record = run(argv[0], GitHub(repo, token), want, today)
+    if token:
+        code, record = run(argv[0], GitHub(repo, token), want, today)
+    else:
+        code, record = 1, {"cause": "token-missing", "text": summary(argv[0], [], [], None, "token-missing", "")}
     text = record.pop("text")
     print(text)
+    if code and os.environ.get("GITHUB_ACTIONS"):  # shows the cause at the top of the run
+        print(f"::error title={CAUSES[record['cause']][0]}::{CAUSES[record['cause']][1]}")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
             out.write(text)
