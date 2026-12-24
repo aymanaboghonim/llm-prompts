@@ -67,7 +67,7 @@ async function probe() {
   if (locked) {
     const button = locked.closest("article").querySelector("[data-main]");
     out.locked = button.disabled;
-    locked.value = locked.previousElementSibling.querySelector("code").textContent;
+    locked.value = locked.closest(".risk").querySelector("label code").textContent;
     locked.dispatchEvent(new Event("input", {bubbles: true}));
     out.unlocked = !button.disabled;
   }

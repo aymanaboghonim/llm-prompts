@@ -33,6 +33,7 @@
   "unverified": "Unverified", "verified": "Has evidence", "evidence": "Evidence", "means": "What it means",
   "warning": "Please note",
   "risk": "Read this before you accept", "type_word": "To unlock the button, type:", "locked": "Type the word first",
+  "copy_word": "Copy the word", "word_copied": "✓ Copied. Paste it here", "word_selected": "Selected. Copy and paste it",
   "sources_n": "Sources ({n})", "options_n": "Other options ({n})", "table_n": "Table ({n} rows)", "more": "More details",
   "connecting": "Loading your answers…",
   "slow": "Loading is slow. Your text is kept in this browser",

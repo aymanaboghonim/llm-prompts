@@ -71,7 +71,8 @@ p{margin:0 0 10px;overflow-wrap:break-word;max-width:75ch}
 .note{border:1px solid var(--accline);background:var(--accbg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .risk{border:2px solid var(--warn);background:var(--warnbg);border-radius:10px;padding:14px 16px;margin:16px 0}
 .risk ul{margin:8px 0;padding-inline-start:20px}
-.risk label code{display:inline-block}
+.risk label code{display:inline-block;user-select:all}
+.risk button{margin-inline-start:6px}
 .risk input{display:block;margin-top:6px;font:16px ui-monospace,Menlo,Consolas,monospace;width:100%;max-width:20rem;min-height:44px;padding:0 12px;border:1px solid var(--accline);border-radius:8px;background:var(--card);color:var(--ink)}
 .opt,.claim{border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:10px 0}
 .opt.rec{border-color:var(--ok);background:var(--okbg)}
@@ -178,7 +179,7 @@ ${c.table ? fold("table", say("table_n", {n: c.table.rows.length}), `<div class=
 ${others.length ? fold("options", say("options_n", {n: others.length}), others.map(o => option(c, o)).join("")) : ""}
 ${c.code ? fold("code", md(c.code.title), `<pre tabindex="0">${code(c)}</pre>`) : ""}
 ${c.sources.length ? fold("sources", say("sources_n", {n: c.sources.length}) + (unsure ? ` <bdi class="lb warn">Not sure: ${unsure}</bdi>` : ""), `<ul>${c.sources.map(source).join("")}</ul>`) : ""}
-${c.confirm ? `<div class="risk"><b>${L.risk}</b><ul>${c.confirm.risks.map(r => `<li>${md(r)}</li>`).join("")}</ul><label for="w-${c.id}">${L.type_word} <code>${esc(c.confirm.word)}</code></label><input id="w-${c.id}" data-word="${c.id}" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></div>` : ""}
+${c.confirm ? `<div class="risk"><b>${L.risk}</b><ul>${c.confirm.risks.map(r => `<li>${md(r)}</li>`).join("")}</ul><label for="w-${c.id}">${L.type_word} <code>${esc(c.confirm.word)}</code></label> <button type="button" data-copy="${c.id}" aria-describedby="h-${c.id}">${L.copy_word}</button><input id="w-${c.id}" data-word="${c.id}" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></div>` : ""}
 <label for="t-${c.id}" class="k">${L.comment}</label>
 <textarea id="t-${c.id}" data-id="${c.id}" dir="auto"></textarea>
 <div class="live" id="l-${c.id}" aria-live="polite"></div>
@@ -291,6 +292,18 @@ $("list").addEventListener("input", e => {
   paint(id);
 });
 $("list").addEventListener("click", e => { const b = e.target.closest("button[data-a]"); if (b) save(b); });
+$("list").addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  try {
+    await navigator.clipboard.writeText(card(b.dataset.copy).confirm.word);
+    b.textContent = L.word_copied;
+    $("w-" + b.dataset.copy).focus({preventScroll: true});
+  } catch {   // no clipboard here: select the word instead
+    getSelection().selectAllChildren(b.closest(".risk").querySelector("label code"));
+    b.textContent = L.word_selected;
+  }
+});
 
 const KINDS = ["more", "table", "options", "code", "sources"].filter(k => document.querySelector(`details[data-k=${k}]`));
 let open = (store.get("open") || "").split(",").filter(k => KINDS.includes(k));

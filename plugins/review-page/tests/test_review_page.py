@@ -118,7 +118,7 @@ class Page(Case):
         for key, value in LABELS["ar"].items():
             if key not in ("dir", "locale", "speech"):
                 self.assertTrue(build.starts_arabic(re.sub(r"\{\w+\}", "", value)), key)
-        for key in ("accept", "accepted", "reject", "save_comment", "commented", "choose", "chosen", "next", "copy", "mic", "mic_stop"):
+        for key in ("accept", "accepted", "reject", "save_comment", "commented", "choose", "chosen", "next", "copy", "copy_word", "mic", "mic_stop"):
             self.assertNotRegex(LABELS["ar"][key], r"[A-Za-z]", key)
         self.assertEqual((LABELS["ar"]["dir"], LABELS["en"]["dir"]), ("rtl", "ltr"))
 
@@ -263,7 +263,8 @@ document.body.innerHTML = "<pre id='out'></pre>"; $$("#out").textContent = JSON.
     def test_a_risky_card_needs_its_word(self):
         out = self.run_page("""await wait(); tell(docs());
             const b = $$("#c-database [data-main]"), other = $$("#c-database [data-option=postgres]"), before = b.disabled && other.disabled;
-            type("#w-database", "wrong"); const wrong = b.disabled; type("#w-database", "notes-db");
+            let copied = ""; Object.defineProperty(navigator, "clipboard", {value: {writeText: async t => { copied = t; }}});
+            $$("[data-copy=database]").click(); await wait(); type("#w-database", "wrong"); const wrong = b.disabled; type("#w-database", copied);
             b.click(); await wait(); return {before, wrong, writes: writes.length};""",
                             change=lambda r: r["cards"][0].update(confirm={"word": "notes-db", "risks": ["All notes move."]}))
         self.assertEqual(out, {"before": True, "wrong": True, "writes": 1})
