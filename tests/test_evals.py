@@ -130,7 +130,10 @@ class EvalsTest(unittest.TestCase):
         self.assertFalse(self.record.exists())
 
     def test_what_we_keep_has_no_key(self):
-        trace, kept = self.root / "trace.jsonl", self.root / "kept"
+        trace, kept = self.root / "run/out/trace.jsonl", self.root / "kept"
+        for folder in (trace.parent, self.root / "run/work"):
+            folder.mkdir(parents=True)
+        (self.root / "run/work/page.html").write_text("<p>my-token</p>", encoding="utf-8")
         trace.write_text('{"env": "my-token sk-ant-oat01-other"}', encoding="utf-8")
         run = self.result["cases"][0]["arms"]["with"][0]
         run["tracePath"] = str(trace)
@@ -138,7 +141,7 @@ class EvalsTest(unittest.TestCase):
         status, out = self.run_it(args=("--keep", str(kept)), CLAUDE_CODE_OAUTH_TOKEN="my-token")
         self.assertEqual(status, 0, out)
         files = {path.name: path.read_text(encoding="utf-8") for path in (kept / "demo").iterdir()}
-        self.assertEqual(set(files), {"report.md", "result.json", "one-with-1.jsonl"})
+        self.assertEqual(set(files), {"report.md", "result.json", "one-with-1.jsonl", "one-with-1-page1.html"})
         for text in [out, *files.values()]:
             self.assertNotIn("my-token", text)
             self.assertNotIn("sk-ant", text)

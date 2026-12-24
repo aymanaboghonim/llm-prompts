@@ -64,6 +64,16 @@ The hard gates are in [`config/plugins.json`](../config/plugins.json), and each 
 
 Three runs are few. The report shows how high the real failure rate can still be ([Wilson score interval](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)): after 0 failures in 3 runs it can still be 56%.
 
+## What these evals can show today
+
+They can catch harm. They cannot show benefit yet. An independent reviewer agent, which did not know our plans, found this before our second run:
+
+- Claude without the plugin already gets the full score, so a better page cannot score higher. An eval like that [has no room left to show a gain](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
+- Nobody opens the page. A page with broken buttons passes.
+- The prompts describe what the plugin does, which also helps Claude without it.
+
+So until a better design has run, we say "not shown to help". The next design compares pages from both sides in random order, judged by a person who does not know which is which.
+
 ## Not covered
 
 - The judge and the model under test are from the same maker, so they can share a blind spot.

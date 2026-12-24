@@ -125,7 +125,7 @@ def report_of(result, summary, gates):
 
 
 def keep(folder, plugin, result, report):
-    """Keep what a person needs to find a cause: the report, the result, and each step that Claude took."""
+    """Keep what a person needs to find a cause: the report, the result, each step that Claude took, and the pages."""
     folder = Path(folder) / plugin
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "report.md").write_text(report, encoding="utf-8")
@@ -136,7 +136,14 @@ def keep(folder, plugin, result, report):
                 trace = Path(run.get("tracePath") or "")
                 if trace.is_file():
                     text = without_keys(trace.read_text(encoding="utf-8", errors="replace"))
-                    (folder / f"{case['name']}-{arm}-{number}.jsonl").write_text(text, encoding="utf-8")
+                    name = f"{case['name']}-{arm}-{number}"
+                    (folder / f"{name}.jsonl").write_text(text, encoding="utf-8")
+                    # The trace is in <run>/out. The pages that Claude made are elsewhere in <run>.
+                    pages = [page for page in sorted(trace.parent.parent.rglob("*.html"))
+                             if page.is_file() and not page.is_symlink() and page.stat().st_size < 2_000_000]
+                    for count, page in enumerate(pages[:5], 1):
+                        text = without_keys(page.read_text(encoding="utf-8", errors="replace"))
+                        (folder / f"{name}-page{count}.html").write_text(text, encoding="utf-8")
 
 
 def run_url():
