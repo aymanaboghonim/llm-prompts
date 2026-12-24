@@ -62,7 +62,7 @@ class EvalsTest(unittest.TestCase):
         self.tool("claude", code or "import shutil, sys\n"
                   f"shutil.copy({str(file)!r}, sys.argv[sys.argv.index('--json') + 1])\n")
         answers, out = iter(answers), io.StringIO()
-        with mock.patch.dict(os.environ, {"PATH": str(self.tools), "ANTHROPIC_API_KEY": "", **env}), contextlib.redirect_stdout(out):
+        with mock.patch.dict(os.environ, {"PATH": str(self.tools), "ANTHROPIC_API_KEY": "", "HOME": str(self.root.parent), **env}), contextlib.redirect_stdout(out):
             status = evals.main(["0.1.0", *args], self.root, lambda _: next(answers))
         return status, out.getvalue()
 
@@ -166,6 +166,33 @@ class EvalsTest(unittest.TestCase):
     def test_a_broken_judge_is_not_a_score(self):
         self.result["cases"][0]["arms"]["with"][0]["graders"][0]["explanation"] = "grader threw: Authentication error"
         self.stops("YOUR ACCOUNT")
+
+    def trace(self, *steps):
+        """A trace as Claude Code writes it, given to the first run with the plugin."""
+        file = self.root / "trace.jsonl"
+        file.write_text("\n".join(json.dumps(step) for step in steps), encoding="utf-8")
+        self.result["cases"][0]["arms"]["with"][0]["tracePath"] = str(file)
+
+    def failed_command(self, text):
+        return {"type": "user", "message": {"content": [{"type": "tool_result", "is_error": True, "content": text}]}}
+
+    def test_a_read_only_work_folder_is_not_a_score(self):
+        # The real line, from the look on 2026-12-24.
+        self.trace(self.failed_command(
+            "/bin/bash: line 1: /tmp/claude-eval-LUTj8f/tmp/claude-1001/cwd-ff0d: Read-only file system"))
+        self.stops("the sandbox did not let Claude's commands write")
+
+    def test_the_work_folder_is_not_in_tmp(self):
+        file = self.tools / "seen.txt"
+        self.run_it(code=f"import os\nopen({str(file)!r}, 'w').write(os.environ['TMPDIR'])\n")
+        self.assertIn("/.cache/agent-groundwork-evals/", file.read_text(encoding="utf-8"))
+
+    def test_the_report_tells_what_claude_did(self):
+        self.result["cases"][0]["arms"]["with"][0]["graders"][0].update(passed=False, explanation="no page")
+        self.trace(self.failed_command("the build broke"), {"type": "result", "result": "I made a text file instead."})
+        out = self.run_it()[1]
+        self.assertIn("A command failed: `the build broke`", out)
+        self.assertIn("The last message: I made a text file instead.", out)
 
     def test_a_result_that_is_not_complete(self):
         self.result["cases"][0]["arms"]["without"].pop()

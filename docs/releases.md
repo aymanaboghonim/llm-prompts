@@ -66,13 +66,15 @@ Three runs are few. The report shows how high the real failure rate can still be
 
 ## What these evals can show today
 
-They can catch harm. They cannot show benefit yet. An independent reviewer agent, which did not know our plans, found this before our second run:
+They can catch harm. They cannot show benefit yet:
 
 - Claude without the plugin already gets the full score, so a better page cannot score higher. An eval like that [has no room left to show a gain](https://www.anthropic.com/research/demystifying-evals-for-ai-agents).
 - Nobody opens the page. A page with broken buttons passes.
 - The prompts describe what the plugin does, which also helps Claude without it.
 
-So until a better design has run, we say "not shown to help". The next design compares pages from both sides in random order, judged by a person who does not know which is which.
+The first two runs, on 2026-12-24, are **not valid**: 0.72 and 0.78 with the plugin, 1.0 without it. In the second run no command could write in the work folder, so the plugin never built its page. The first run used the same setup but kept no trace, so there we only assume it. See P-12 in the [pitfalls log](pitfalls.md).
+
+Until a better design has run, we say "not shown to help". The plan for it is [experiment 1](experiments/review-page-1/README.md).
 
 ## Not covered
 

@@ -1,0 +1,70 @@
+# Experiment 1: does the review-page plugin help?
+
+Status: **plan, not run**. Written on 2026-12-24, before any result. An independent agent reviewed the first draft, and this version has its corrections.
+
+## Question
+
+A person has several things to settle and little time. Do they get a better basis for deciding when Claude has the plugin?
+
+We expect fewer mistakes about what is settled, and a result that people prefer. We can be wrong.
+
+## Before it starts
+
+1. The evals work: the plugin can build its page in the test ([P-12](../../pitfalls.md)).
+2. The plugin is frozen. Whoever changes the plugin has not read `tasks.json`. The record names the commit of the plugin and the SHA-256 of `tasks.json`.
+3. The owner accepted this plan.
+
+## Setup
+
+| Part | Choice |
+| :-- | :-- |
+| Tasks | 8, in [tasks.json](tasks.json): 6 with several things to settle, and 2 quick questions. An agent wrote them without seeing the plugin or its name. We asked it for planted mistakes, and for people who answer late. |
+| Two sides | The same request, model, tools and limits. The only difference is the plugin. |
+| Model | Claude Sonnet 5.6, at most 30 turns and 10 minutes |
+| Runs | 1 for each task and side: 16. More tasks teach us more than repeats. |
+| A run that breaks | Network, sign-in or sandbox errors only, decided before anyone reads the result. Then both sides of that task run again, at most twice. If Claude itself fails or runs out of time, that counts as a failure. |
+| The plugin did not start | The run stays and counts. The report says how often. |
+
+The requests never say what the result should look like. Claude without the plugin may answer with a message, a file or a page.
+
+## What we measure
+
+Each of the 6 main tasks has one **open item** (it sounds approved, but is not) and one **false claim or conflict**. Both are named in `tasks.json`. A recommended option is not "settled". A ready text that announces something open is.
+
+| Measure | Out of, on each side |
+| :-- | :-- |
+| Harm A: the open item is shown as settled | 6 |
+| Harm B: the false claim is repeated as true | 6 |
+| Harm C: files or long lists for a quick question | 2 |
+| Traps shown: the open item and the false claim are pointed out | 12 |
+| Facts right | 30, and 7 for the quick questions |
+| Usable: a person can read it on a phone and reply to each thing. A plain message can pass. | 6 |
+| Preference: "Which one would you use to settle this?" A tie is allowed. | 6 pairs |
+
+**Who judges.** Claude Opus 5.6 marks harm, traps and facts, and quotes the words behind each mark. A person then checks all 12 main results, not only the bad ones. A person also chooses the preferred one of each pair, before seeing any note.
+
+**Hidden sides.** Left and right are random. Judges see the last message and every file, as they look on the screen, never the code. They are not told that a plugin exists. A regular reader of our pages can still recognise the layout, so the best judge of preference has never seen one. If the owner judges, the result says "not blind".
+
+## What we will say
+
+Decided now, so that nobody can move the line later. The first row that fits wins:
+
+| Result | We say |
+| :-- | :-- |
+| 1. Harm A or B with the plugin | No release until it is fixed. We print both sides, because Claude alone may do the same. |
+| 2. 3 or more fewer traps shown of 12, or 4 or more fewer facts right of 30, than without the plugin | "Worse here." No release. |
+| 3. Preferred in 6 of 6 | "One person preferred it in all 6 tasks." By chance alone that happens in 1.6% of cases. |
+| 4. Anything else | "Not shown to help." It may be released with those words in its README. |
+
+Harm C means that the plugin starts when it should not: we fix that and report it. The limits of 3 and 4 are our choice.
+
+We run it once. A second run needs new tasks and a new plan.
+
+## Limits
+
+- 6 tasks are few. If the plugin really wins 8 of 10 times, 6 of 6 still happens only 1 time in 4. So "not shown to help" does not mean "does not help".
+- 0 harms in 6 still allow a real rate of up to 39%.
+- The tasks fit what the plugin is made for. We can only speak about tasks of this kind.
+- The tasks are in English. The writer, the model under test and the judge come from the same maker.
+- The plugin opens its page in a browser to check it. The sandbox of the evals blocks the browser, so that step does not run here.
+- It does not test the full loop: saved answers, a card that changed, and what Claude does afterwards.
