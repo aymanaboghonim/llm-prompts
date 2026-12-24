@@ -33,7 +33,7 @@ You should see `"permissionDecision": "deny"` and the reason.
 - Claude Code ignores the hooks of a folder until you trust that folder. It asks you the first time you open it.
 - So it is one layer. The rules on GitHub are the wall: nobody can push to `main`, and the settings token is never on your computer.
 
-Tested: the script and the hook command, with 28 dangerous and 18 normal commands (Python 3, Linux, 2026-12-24). **Not tested yet** inside a live Claude Code session.
+Tested: the script and the hook command, with 28 dangerous and 18 normal commands (Python 3, Linux, 2026-12-24). Also tested by a person inside a live session of Claude Code 2.1.347, on Ubuntu in WSL, in auto mode, on the same day: printing a token was refused, and `git reset --hard` stopped and asked, with the risk on the screen.
 
 ## Sources
 

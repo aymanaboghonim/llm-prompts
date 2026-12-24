@@ -125,6 +125,19 @@ def check_pitfalls(root, config):
     return problems or ([] if seen else [f"{path.name}: no rows found"])
 
 
+def check_architecture(root, config):
+    """Every plugin and every workflow is in a picture. The arrows are for a person to check."""
+    path = root / config["architecture_file"]
+    if not path.exists():
+        return [f"{config['architecture_file']}: missing"]
+    pictures = "\n".join(re.findall(r"```mermaid\n(.*?)```", path.read_text(encoding="utf-8"), flags=re.S))
+    shown = set(re.findall(r"<b>([^<]+)</b>", pictures))
+    folder = root / ".github" / "workflows"
+    real = [p.parent.parent.name for p in (root / "plugins").glob("*/.claude-plugin/plugin.json")]
+    real += [p.name for p in [*folder.glob("*.yml"), *folder.glob("*.yaml")]]
+    return [f"{config['architecture_file']}: {name} is in no picture" for name in sorted(real) if name not in shown]
+
+
 def check_files(root, config):
     files = tracked_files(root)
     return {
@@ -132,6 +145,7 @@ def check_files(root, config):
         "Relative links work": check_links(root, files),
         "Workflows are safe": check_workflows(root, config),
         "Every pitfall has a guard": check_pitfalls(root, config),
+        "The architecture page shows every part": check_architecture(root, config),
     }
 
 
