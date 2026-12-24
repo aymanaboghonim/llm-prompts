@@ -166,5 +166,5 @@ Based on user's choice, execute the corresponding detailed workflow:
 ---
 
 **Created by:** [Ayman Aboghonim](https://github.com/aymanaboghonim)  
-**Part of:** [LLM Prompts Collection](https://github.com/aymanaboghonim/llm-prompts)  
+**Part of:** [LLM Prompts Collection](https://github.com/aymanaboghonim/agent-groundwork)  
 **License:** Open source - feel free to adapt and share!

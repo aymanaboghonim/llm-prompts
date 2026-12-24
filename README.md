@@ -4,9 +4,9 @@
 > 
 > **Transform your AI workflows with professional, reusable prompt templates that deliver consistent, high-quality results every time.**
 
-[![GitHub Stars](https://img.shields.io/github/stars/aymanaboghonim/llm-prompts?style=social)](https://github.com/aymanaboghonim/llm-prompts/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/aymanaboghonim/agent-groundwork?style=social)](https://github.com/aymanaboghonim/agent-groundwork/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aymanaboghonim/llm-prompts/pulls)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/aymanaboghonim/agent-groundwork/pulls)
 
 **Professional prompt engineering made simple.** This repository contains carefully crafted, production-ready prompts designed for developers, AI engineers, and professionals who want to maximize their AI assistant effectiveness. Each prompt is battle-tested, well-documented, and ready to copy-paste into your favorite AI tool.
 
@@ -60,8 +60,8 @@ This repository serves as a centralized library for **production-ready prompt te
 
 ### Option 2: Fork & Customize
 ```bash
-git clone https://github.com/aymanaboghonim/llm-prompts.git
-cd llm-prompts
+git clone https://github.com/aymanaboghonim/agent-groundwork.git
+cd agent-groundwork
 # Edit prompts to fit your specific needs
 ```
 
@@ -75,7 +75,7 @@ cd llm-prompts
 | 🔍 **Code Analysis** | Coming Soon | Code review, optimization |
 | 📈 **Project Management** | Coming Soon | Task planning, reporting |
 
-*More categories and prompts coming soon! [Suggest a prompt →](https://github.com/aymanaboghonim/llm-prompts/issues/new)*
+*More categories and prompts coming soon! [Suggest a prompt →](https://github.com/aymanaboghonim/agent-groundwork/issues/new)*
 
 ## 💡 Background & Inspiration
 
@@ -103,9 +103,9 @@ Each prompt includes:
 ### 🌟 **Star this repository** if you find it useful!
 
 ### 💬 **Ways to Contribute:**
-- 🐛 **[Report Issues](https://github.com/aymanaboghonim/llm-prompts/issues)** - Found a bug or improvement?
-- 💡 **[Suggest Prompts](https://github.com/aymanaboghonim/llm-prompts/issues/new)** - What prompts would help you?
-- 🔧 **[Submit Pull Requests](https://github.com/aymanaboghonim/llm-prompts/pulls)** - Improve existing prompts
+- 🐛 **[Report Issues](https://github.com/aymanaboghonim/agent-groundwork/issues)** - Found a bug or improvement?
+- 💡 **[Suggest Prompts](https://github.com/aymanaboghonim/agent-groundwork/issues/new)** - What prompts would help you?
+- 🔧 **[Submit Pull Requests](https://github.com/aymanaboghonim/agent-groundwork/pulls)** - Improve existing prompts
 - 📝 **Share Your Results** - Show us what you've created!
 
 ### 📋 **Contribution Guidelines:**
@@ -169,9 +169,9 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 📈 Repository Stats
 
-![GitHub repo size](https://img.shields.io/github/repo-size/aymanaboghonim/llm-prompts)
-![GitHub last commit](https://img.shields.io/github/last-commit/aymanaboghonim/llm-prompts)
-![GitHub issues](https://img.shields.io/github/issues/aymanaboghonim/llm-prompts)
+![GitHub repo size](https://img.shields.io/github/repo-size/aymanaboghonim/agent-groundwork)
+![GitHub last commit](https://img.shields.io/github/last-commit/aymanaboghonim/agent-groundwork)
+![GitHub issues](https://img.shields.io/github/issues/aymanaboghonim/agent-groundwork)
 
 **Made with ❤️ for the developer community**
 

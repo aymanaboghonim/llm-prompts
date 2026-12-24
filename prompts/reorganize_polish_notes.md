@@ -183,5 +183,5 @@ Add these specific instructions to the prompt for enhanced results:
 ---
 
 **Created by:** [Ayman Aboghonim](https://github.com/aymanaboghonim)  
-**Part of:** [LLM Prompts Collection](https://github.com/aymanaboghonim/llm-prompts)  
+**Part of:** [LLM Prompts Collection](https://github.com/aymanaboghonim/agent-groundwork)  
 **License:** MIT - Feel free to adapt and share!
