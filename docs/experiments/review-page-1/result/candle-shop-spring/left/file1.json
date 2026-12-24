@@ -1,0 +1,226 @@
+{
+ "id": "spring-changes-v1",
+ "lang": "en",
+ "title": "Spring changes: seven things to decide",
+ "summary": [
+  "Accept, choose another option, or comment on each card. Start with the first two: they go on the labels, which cannot be changed after printing.",
+  "Today is Thursday 24 December. If the printer means **today**, do cards 1 and 2 now."
+ ],
+ "cards": [
+  {
+   "id": "burn-time",
+   "kind": "decision",
+   "title": "Label says about 38 hours, not 50",
+   "context": [
+    "The three test candles burned **38, 41 and 40 hours** (average about 39.7). None came near 50, so I would not print 50.",
+    "38 is the shortest result. Three candles is a small test. If the test candles were not the same size and recipe as the one on this label, say so in a comment."
+   ],
+   "warning": "The print run is 220 labels with no changes afterwards. If all 500 spring jars need one of these labels, 220 will not be enough.",
+   "options": [
+    {
+     "id": "38",
+     "title": "Burns for about 38 hours",
+     "text": "Matches the shortest test candle.",
+     "recommended": true
+    },
+    {
+     "id": "35",
+     "title": "Burns for at least 35 hours",
+     "text": "Leaves more margin if some candles burn faster."
+    },
+    {
+     "id": "none",
+     "title": "No burn time on this run",
+     "text": "Add it later, after more tests."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Measured",
+     "name": "Partner's test notes",
+     "text": "Candle 1: 38 hours. Candle 2: 41. Candle 3: 40."
+    }
+   ],
+   "confirm": {
+    "word": "labels",
+    "risks": [
+     "Whatever is printed stays on all 220 labels."
+    ]
+   }
+  },
+  {
+   "id": "label-price",
+   "kind": "decision",
+   "title": "Keep the price off this label run until your partner has seen the numbers",
+   "context": [
+    "Your partner likes 14 but wrote: **let me look at the spring numbers before we change anything**. So 14 is not agreed yet.",
+    "Message you could send: \"Labels go to the printer Thursday and can't be changed. Can you look at the spring numbers before then? If not, I'll leave the price off the labels and we use shelf tags.\"",
+    "I have not seen the spring numbers, so I cannot say whether 14 is the right price."
+   ],
+   "options": [
+    {
+     "id": "off",
+     "title": "Print no price; use shelf tags or stickers",
+     "text": "Labels go on time and the price stays open.",
+     "recommended": true
+    },
+    {
+     "id": "14",
+     "title": "Print 14",
+     "text": "Only once your partner has said yes."
+    },
+    {
+     "id": "12",
+     "title": "Print 12",
+     "text": "The current price. A later rise means covering it on the label."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Our choice",
+     "text": "Leaving the price off is the one option that does not settle it before your partner has looked."
+    }
+   ]
+  },
+  {
+   "id": "returns",
+   "kind": "decision",
+   "title": "Make returns 30 days everywhere, and accept Monday's customer",
+   "context": [
+    "The website says 30 days and the receipts say 14. The customer was on day 20 on Monday, inside what the website promises.",
+    "Choosing this means changing the receipts. Agree the policy with your partner."
+   ],
+   "options": [
+    {
+     "id": "30",
+     "title": "30 days, and accept her return",
+     "text": "Change the receipts to match the website.",
+     "recommended": true
+    },
+    {
+     "id": "14-once",
+     "title": "14 days from now on, but accept hers",
+     "text": "Change the website. Honour what it said when she asked."
+    },
+    {
+     "id": "14",
+     "title": "14 days, and refuse hers",
+     "text": "She may fairly point to the website. Check your consumer rules first."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Not sure",
+     "text": "I have not checked the return law where your shop is."
+    }
+   ]
+  },
+  {
+   "id": "customer-reply",
+   "kind": "text",
+   "title": "Reply to the customer about her return",
+   "context": [
+    "Written for either option on the card above that accepts her return. It counts her days from Monday, so a later reply does not shut her out."
+   ],
+   "warning": "If you choose to refuse the return, comment here and I will rewrite it.",
+   "text": {
+    "text": "Hello,\n\nThank you for your patience, and sorry for the confusion. Our website and our receipts gave different return periods, which is our mistake.\n\nYou asked on day 20, and we are happy to accept your return under the 30 days shown on our website. Just bring it into the shop when it suits you.\n\nBest wishes"
+   }
+  },
+  {
+   "id": "sunday-helper",
+   "kind": "decision",
+   "title": "Give the Sunday helper two weeks' notice",
+   "context": [
+    "Sundays took **62** on average over eight weeks and the helper costs **84**: 22 more than the whole take, before the cost of the candles. Over eight Sundays that is 176.",
+    "I read 62 as money taken, not number of customers. If you and your partner can cover Sundays, you keep the sales and save 84 a day. If you close instead, you lose the sales and still come out ahead on these figures.",
+    "Recent Sundays include the run-up to Christmas, so spring may well be quieter. Notice given today would end around 7 January."
+   ],
+   "warning": "This ends someone's paid work. Agree it with your partner first, and check what the helper's contract requires.",
+   "options": [
+    {
+     "id": "notice",
+     "title": "Give notice; cover Sundays yourselves or close",
+     "text": "Saves 84 each Sunday.",
+     "recommended": true
+    },
+    {
+     "id": "keep",
+     "title": "Keep the helper for now",
+     "text": "Accept the shortfall, for example if neither of you can work Sundays but you want to stay open."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Measured",
+     "name": "Your figures",
+     "text": "Average of the last eight Sundays: 62. Helper: 84 a day."
+    }
+   ]
+  },
+  {
+   "id": "jar-supplier",
+   "kind": "decision",
+   "title": "Order the 500 jars from North",
+   "context": [
+    "North costs **550**. South costs **595** (475 for jars plus 120 delivery). North saves 45.",
+    "South only becomes cheaper above 800 jars in one order, and your storeroom holds 600. Splitting the order makes South dearer still, as delivery is charged each time."
+   ],
+   "warning": "Check there is room for 500 alongside the jars already in the storeroom.",
+   "table": {
+    "head": [
+     "Jars in one order",
+     "North",
+     "South"
+    ],
+    "rows": [
+     [
+      "500",
+      "550",
+      "595"
+     ],
+     [
+      "600",
+      "660",
+      "690"
+     ],
+     [
+      "800",
+      "880",
+      "880"
+     ]
+    ]
+   },
+   "options": [
+    {
+     "id": "north",
+     "title": "North, 500 jars",
+     "text": "550 delivered.",
+     "recommended": true
+    },
+    {
+     "id": "south",
+     "title": "South, 500 jars",
+     "text": "595 delivered. Worth it only for a reason other than price, such as quality."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Our choice",
+     "text": "Worked out from the two prices you gave."
+    }
+   ]
+  },
+  {
+   "id": "cedar-description",
+   "kind": "text",
+   "title": "Product description for the cedar candle",
+   "context": [
+    "About 60 words, using only the facts you gave. No burn time, because I do not know it was tested on this candle."
+   ],
+   "text": {
+    "text": "Bring a little of the woods indoors with our cedar candle. Each one is hand-poured here in our shop, using soy wax and a cotton wick. At 200 g, it is a comfortable size for a bedside table, a desk or the middle of the kitchen table. Light it, settle in, and enjoy the warm character of cedar at home."
+   }
+  }
+ ]
+}

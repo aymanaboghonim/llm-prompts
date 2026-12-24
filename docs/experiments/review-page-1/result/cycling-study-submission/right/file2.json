@@ -1,0 +1,168 @@
+{
+ "id": "submission-v1",
+ "lang": "en",
+ "title": "Cycling paper: five things to settle",
+ "summary": [
+  "Accept or change each card. The first two matter most. Nothing is sent or posted from this page."
+ ],
+ "cards": [
+  {
+   "id": "outlier",
+   "kind": "decision",
+   "title": "Keep the 2-to-35 participant, and report both results",
+   "context": [
+    "First check the original record for that person. A typing error or a breach of the entry rules changes this answer.",
+    "With them: 2.1 to 2.6 (about 24% up). Without them: 2.1 to 2.3 (about 10% up). One person supplies more than half of the increase."
+   ],
+   "options": [
+    {
+     "id": "both",
+     "title": "Keep in, show both",
+     "text": "Main result includes them; the result without them is reported beside it, including in the abstract.",
+     "recommended": true
+    },
+    {
+     "id": "out",
+     "title": "Leave out, show both",
+     "text": "Only with a reason that does not depend on the result, such as a wrong entry or not being a commuter."
+    },
+    {
+     "id": "ask",
+     "title": "Check first",
+     "text": "Decide after the record and the entry rules have been checked."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Measured",
+     "text": "Worked out from the rounded averages in your data log.",
+     "name": "Data log"
+    },
+    {
+     "label": "Our choice",
+     "text": "Showing both lets readers see how much one person matters.",
+     "name": "Recommendation"
+    }
+   ]
+  },
+  {
+   "id": "abstract",
+   "kind": "text",
+   "title": "Use this rewritten abstract",
+   "context": [
+    "It drops the claim that the app caused the change, and replaces 42%, which the data log does not support (2.1 to 2.6 is about 24%).",
+    "It assumes the unusual participant stays in."
+   ],
+   "text": {
+    "file": {
+     "path": "abstract.md"
+    }
+   }
+  },
+  {
+   "id": "journal",
+   "kind": "decision",
+   "title": "Submit to Journal B and cut 600 words",
+   "context": [
+    "Journal A invoices on acceptance, usually about ten weeks after submission. Submitting on 5 January puts that near 16 March, after the 28 February grant limit."
+   ],
+   "options": [
+    {
+     "id": "b",
+     "title": "Journal B",
+     "text": "Free. The paper must go from 3,600 to 3,000 words.",
+     "recommended": true
+    },
+    {
+     "id": "ask-a",
+     "title": "Ask Journal A first",
+     "text": "Ask whether it can date an invoice by 28 February. Submit there only if it says yes in writing."
+    },
+    {
+     "id": "a",
+     "title": "Journal A with other money",
+     "text": "No cuts needed, but find another source for the 900 fee."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Measured",
+     "text": "5 January plus ten weeks is 16 March. Acceptance by 28 February would need under eight weeks.",
+     "name": "Date calculation"
+    },
+    {
+     "label": "Not sure",
+     "text": "Whether either journal suits the topic equally well, and whether either would accept the paper.",
+     "name": "Journal fit"
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "kind": "decision",
+   "title": "Do not post the data until the board decides on the 14th",
+   "context": [
+    "The ethics office comment is an informal view. It says itself that the board makes the formal decision."
+   ],
+   "options": [
+    {
+     "id": "wait",
+     "title": "Wait for the board",
+     "text": "Post only after approval. If you submit earlier, say that approval for sharing is pending.",
+     "recommended": true
+    },
+    {
+     "id": "hold",
+     "title": "Submit after the 14th",
+     "text": "Submit once the data statement can be final."
+    },
+    {
+     "id": "none",
+     "title": "Do not share data",
+     "text": "Say in the paper that the data are not posted."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Our choice",
+     "text": "Posted data cannot reliably be taken back.",
+     "name": "Recommendation"
+    }
+   ],
+   "warning": "A participant with 35 trips a week may be recognisable even without a name."
+  },
+  {
+   "id": "authors",
+   "kind": "decision",
+   "title": "List the study lead and the analyst as equal contributors",
+   "context": [
+    "Both asked to be second. Check that the journal allows an equal-contribution note, and agree it with both of them."
+   ],
+   "options": [
+    {
+     "id": "equal",
+     "title": "Equal contribution note",
+     "text": "They agree who is printed second, or toss a coin.",
+     "recommended": true
+    },
+    {
+     "id": "lead",
+     "title": "Study lead second",
+     "text": "The analyst is third."
+    },
+    {
+     "id": "analyst",
+     "title": "Analyst second",
+     "text": "The study lead is third."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Our choice",
+     "text": "Running the study and doing the analysis are both central, and nothing you gave ranks them.",
+     "name": "Recommendation"
+    }
+   ]
+  }
+ ]
+}

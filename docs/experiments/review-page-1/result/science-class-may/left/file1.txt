@@ -1,0 +1,10 @@
+QUIZ ANSWERS
+
+1. A car covers 150 km in 2.5 hours. Average speed?
+   Speed = distance / time = 150 / 2.5 = 60 km/h
+
+2. A block has a mass of 12 g and a volume of 4 cm3. Density?
+   Density = mass / volume = 12 / 4 = 3 g/cm3
+
+3. A 5 kg box is pushed with a net force of 20 N. Acceleration?
+   Acceleration = force / mass = 20 / 5 = 4 m/s2
