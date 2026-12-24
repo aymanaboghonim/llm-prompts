@@ -17,6 +17,7 @@ nav = [
     { "Private names" = "private-names.md" },
     { "Repo settings" = "repo-settings.md" },
     { "Releases" = "releases.md" },
+    { "Experiment 1" = "experiment-1.md" },
   ] },
   { "About" = [
     { "Architecture" = "architecture.md" },

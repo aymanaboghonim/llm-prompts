@@ -27,6 +27,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # What a broken run says, and what to do about it.
 CAUSES = [
     (r"auth|signed in|log ?in", "YOUR ACCOUNT: Claude Code is not signed in", "On your computer, run: claude, then /login. On GitHub, run scripts/setup-evals.sh once. Then start again."),
+    (r"shell cannot write", "THIS COMPUTER: the sandbox did not let Claude's commands write in the work folder",
+     "The scores say nothing about the plugin. Look at TMPDIR in scripts/evals.py: "
+     "https://github.com/anthropics/claude-code/issues/104631"),
     (r"credential store", "THIS COMPUTER: the sandbox cannot hide the saved sign-ins of another program, such as Docker",
      "Nothing is broken. Run the evals on GitHub instead: docs/releases.md says how."),
     (r"sandbox|confine", "THIS COMPUTER: the sandbox tools are installed, but the sandbox does not start",
@@ -35,6 +38,34 @@ CAUSES = [
     (r"limit|quota|429|overloaded", "YOUR LIMIT: Claude answered that there were too many requests",
      "Wait until the limit starts again, then start again."),
 ]
+
+
+# After each command, the shell saves its folder in a file. This line in a trace means that no command could write.
+READ_ONLY = re.compile(r"claude-eval-[^\s\"]*/cwd-[0-9a-f]+: Read-only file system")
+
+
+def trace_of(run):
+    """All that Claude did in one run, one JSON object on each line."""
+    path = Path(run.get("tracePath") or "")
+    return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+
+
+def story_of(run):
+    """The commands that failed and the last message, so that a cause can be read in the log."""
+    failed, last = [], ""
+    for line in trace_of(run).splitlines():
+        try:
+            step = json.loads(line)
+            content = (step.get("message") or {}).get("content")
+        except (ValueError, AttributeError):
+            continue
+        last = step.get("result") or last if step.get("type") == "result" else last
+        for part in content if isinstance(content, list) else []:
+            if part.get("type") == "tool_result" and part.get("is_error"):
+                text = part.get("content") or ""
+                text = text if isinstance(text, str) else " ".join(item.get("text", "") for item in text)
+                failed.append(" ".join(text.split())[-300:])
+    return failed[:5], " ".join(str(last).split())[:1000]
 
 
 def cause_of(text):
@@ -52,6 +83,8 @@ def broken_runs(result):
             for run in runs:
                 if run.get("error"):
                     errors.append(f"{case['name']}: {run['error']}")
+                if READ_ONLY.search(trace_of(run)):
+                    errors.append(f"{case['name']}: the shell cannot write in the work folder of the run")
                 errors += [f"{case['name']}: {grader['explanation']}" for grader in run["graders"]
                            if str(grader.get("explanation", "")).startswith("grader threw")]
     return errors
@@ -108,7 +141,7 @@ def report_of(result, summary, gates):
     lines += [f"| {case['name']} | {case['score_with']} | {case['score_without']} |" for case in summary["cases"]]
     lines.append(f"| **All** | **{summary['score_with']}** | **{summary['score_without']}** |")
     lines += ["", "## Every check", "", "| Case | Check | With | Without | In the score |", "| :-- | :-- | :-- | :-- | :-- |"]
-    reasons = []
+    reasons, stories = [], []
     for case in result["cases"]:
         for name in dict.fromkeys(grade["name"] for run in case["arms"]["with"] for grade in run["graders"]):
             both = {arm: grades(result, case["name"], name, arm) for arm in ("with", "without")}
@@ -118,7 +151,18 @@ def report_of(result, summary, gates):
             lines.append(f"| {case['name']} | {name} | {passed['with']} | {passed['without']} | {scored} |")
             reasons += [f"- **{case['name']}, {name}, {arm} the plugin**: {cell(grade.get('explanation', ''))[:500]}"
                         for arm, seen in both.items() for grade in seen if not grade["passed"]]
-    lines += ["", "## Why a check failed", "", *(reasons or ["Nothing failed."]), "", "## Limits", "",
+        for arm, runs in case["arms"].items():
+            for number, run in enumerate(runs, 1):
+                if all(grade["passed"] for grade in run["graders"]):
+                    continue
+                failed, last = story_of(run)
+                if failed or last:
+                    stories += [f"### {case['name']}, {arm} the plugin, run {number}", "",
+                                *(f"- A command failed: `{cell(text).replace('`', chr(39))}`" for text in failed),
+                                f"- The last message: {cell(last) or 'none'}", ""]
+    if stories:
+        stories = ["", "## What Claude did in those runs", "", *stories[:-1]]
+    lines += ["", "## Why a check failed", "", *(reasons or ["Nothing failed."]), *stories, "", "## Limits", "",
               "- This is a small number of runs. A clean gate is a needed check, not a proof.",
               "- The judge and the model under test are from the same maker, so they can share a blind spot."]
     return without_keys("\n".join(lines)) + "\n"
@@ -218,7 +262,11 @@ def main(arguments, root=ROOT, ask=input):
 
     records, red = [], []
     for plugin in plugins:
-        with tempfile.TemporaryDirectory() as folder:
+        # Not in /tmp: there, the sandbox makes the work folder read-only, and every command that writes fails.
+        # https://github.com/anthropics/claude-code/issues/104631
+        base = Path.home() / ".cache" / "agent-groundwork-evals"
+        base.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=base) as folder:
             file = Path(folder) / "result.json"
             print(f"\n{plugin.name}: running. This can take many minutes.", flush=True)
             try:
@@ -228,8 +276,8 @@ def main(arguments, root=ROOT, ask=input):
                      "--concurrency", str(config["concurrency"]), "--max-cost-usd", str(config["max_cost_usd"]),
                      "--allow-tools", *config["allow_tools"], "--trust-plugin", "--no-publish", "--threshold", "0",
                      "--json", str(file), "--output-dir", str(Path(folder) / "out"),
-                     *(["--keep-temp"] if kept else [])],
-                    cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                     "--keep-temp"],
+                    cwd=folder, env={**os.environ, "TMPDIR": folder}, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                     timeout=config["timeout_minutes"] * 60)
             except subprocess.TimeoutExpired:
                 return stop(f"THE EVAL: {plugin.name} took more than {config['timeout_minutes']} minutes", "Start again.")
@@ -237,22 +285,22 @@ def main(arguments, root=ROOT, ask=input):
                 text = (done.stdout + done.stderr)[-1500:]
                 return stop(*cause_of(text), text)
             result = json.loads(file.read_text(encoding="utf-8"))
-        errors = broken_runs(result)
-        if errors:
-            return stop(*cause_of(errors[0]), f"{len(errors)} problems. The first one: {errors[0][:600]}")
-        if result.get("partialReason") == "auth_failed":
-            return stop(*CAUSES[0][1:])
-        if result.get("partial"):
-            return stop("YOUR LIMIT: the cost ceiling was reached", "Raise max_cost_usd in config/plugins.json, or stop here.")
-        try:
-            record = summary_of(result, runs_each, config["judge_model"])
-            record["gates"] = gates_of(result, record, config["hard_gates"].get(plugin.name, []))
-            report = report_of(result, record, record["gates"])
-        except (KeyError, TypeError, ValueError, IndexError) as error:
-            return stop("THE EVAL: the result is not complete", "Open an issue with the text below.", repr(error))
-        print(f"\n{report}")
-        if kept:
-            keep(kept, plugin.name, result, report)
+            errors = broken_runs(result)  # the traces are gone after this block
+            if errors:
+                return stop(*cause_of(errors[0]), f"{len(errors)} problems. The first one: {errors[0][:600]}")
+            if result.get("partialReason") == "auth_failed":
+                return stop(*CAUSES[0][1:])
+            if result.get("partial"):
+                return stop("YOUR LIMIT: the cost ceiling was reached", "Raise max_cost_usd in config/plugins.json, or stop here.")
+            try:
+                record = summary_of(result, runs_each, config["judge_model"])
+                record["gates"] = gates_of(result, record, config["hard_gates"].get(plugin.name, []))
+                report = report_of(result, record, record["gates"])
+            except (KeyError, TypeError, ValueError, IndexError) as error:
+                return stop("THE EVAL: the result is not complete", "Open an issue with the text below.", repr(error))
+            print(f"\n{report}")
+            if kept:
+                keep(kept, plugin.name, result, report)
         records.append(record)
         red += [f"{plugin.name}: {gate['rule']}" for gate in record["gates"] if not gate["pass"]]
 
