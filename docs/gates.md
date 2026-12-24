@@ -16,6 +16,7 @@ The check for private names needs a list. [How it works, and what to do if you h
 | :-- | :-- | :-- |
 | Tests | A gate that no longer blocks. Each one has a broken example on purpose. | `make check` |
 | Files | Broken JSON, broken relative links, a pitfall without a guard | `make check` |
+| Architecture | A plugin or a workflow that is in no picture of the [architecture page](architecture/README.md) | `make check` |
 | Workflows | An action not pinned to a full commit, missing permissions, no time limit, `pull_request_target` | `make check` |
 | Plugins | A plugin that needs a file outside its folder, an extra library, or another plugin without saying so | `make check` |
 | Rules and sources | A rule without a label and a source, or a skill that does not say where we searched first | `make check` |
