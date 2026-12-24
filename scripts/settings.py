@@ -5,7 +5,8 @@
   python3 scripts/settings.py check   fail if GitHub differs from the file
   python3 scripts/settings.py apply   change GitHub, then read it again to prove it
 
-It needs GITHUB_REPOSITORY and GITHUB_TOKEN. It never deletes a ruleset: one that is
+A dangerous value in the file, such as a new name or no protection for main, stops every
+mode before anything is sent. It needs GITHUB_REPOSITORY and GITHUB_TOKEN. It never deletes a ruleset: one that is
 not in the file is reported, and a person decides. Standard library only.
 """
 
@@ -19,6 +20,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILE = ROOT / "config" / "repo-settings.json"
+# Only these can change from the file. A new name, private, or archived is never done by a script.
+ALLOWED = {
+    "description", "homepage", "default_branch", "is_template", "has_issues", "has_wiki", "has_projects",
+    "has_discussions", "allow_squash_merge", "allow_merge_commit", "allow_rebase_merge", "allow_auto_merge",
+    "allow_update_branch", "delete_branch_on_merge", "squash_merge_commit_title", "squash_merge_commit_message",
+    "security_and_analysis"}
+NEEDED_RULES = {"deletion", "non_fast_forward", "pull_request", "required_status_checks"}
 UNREADABLE = "(this token cannot read it)"
 MISSING = "(not there)"
 
@@ -38,9 +46,11 @@ CAUSES = {
                      "Wait an hour and run the workflow again."),
     "file-refused": ("OUR FILE: GitHub does not accept a value in config/repo-settings.json",
                      "Read the answer of GitHub below, and fix the file in a pull request."),
+    "file-dangerous": ("OUR FILE: it asks for something dangerous, so nothing was sent",
+                       "Fix config/repo-settings.json in a pull request. If the change is really wanted, do it by hand."),
     "settings-differ": ("THE SETTINGS: GitHub is not equal to the file, and the token is fine",
                         "If the change on GitHub is wanted, put it in the file. If not, start the workflow with 'apply'. "
-                        "The script never deletes an extra ruleset, so remove that one by hand."),
+                        "Two things are for a person: remove an extra ruleset, and change the rules of the environment."),
     "script": ("OUR SCRIPT: an error that we did not expect",
                "Open an issue with the text below."),
 }
@@ -98,6 +108,39 @@ class GitHub:
             raise Trouble("github-down", f"{method} {path or '/'}: {error}") from None
 
 
+def dangers(want):
+    """What the file must never ask for, even when a pull request with it was merged by mistake."""
+    found = [f"repo.{key} is not a setting that the script may change" for key in want["repo"] if key not in ALLOWED]
+    for status in want["repo"].get("security_and_analysis", {}).items():
+        if status[1].get("status") != "enabled":
+            found.append(f"{status[0]} must stay enabled")
+    found += [f"{name} must stay on" for name, on in want["switches"].items() if not on]
+    if want["actions_workflow"] != {"default_workflow_permissions": "read", "can_approve_pull_request_reviews": False}:
+        found.append("the normal token of a workflow must stay read only")
+    for rule in want["rulesets"]:
+        if rule.get("bypass_actors") != []:
+            found.append(f"the ruleset '{rule['name']}' must have no bypass")
+    protects = [rule for rule in want["rulesets"]
+                if rule["target"] == "branch" and rule["enforcement"] == "active"
+                and "~DEFAULT_BRANCH" in rule["conditions"]["ref_name"]["include"]
+                and not rule["conditions"]["ref_name"]["exclude"]
+                and NEEDED_RULES <= {item["type"] for item in rule["rules"]}]
+    if not protects:
+        found.append("no active ruleset protects main")
+    return found
+
+
+def read_environment(github, want):
+    """Who can use the settings token. GitHub does not document the bypass field, so it may be absent."""
+    path = f"/environments/{want['name']}"
+    status, body = github.call("GET", path)
+    listed_status, listed = github.call("GET", f"{path}/deployment-branch-policies?per_page=100")
+    if status != 200 or listed_status != 200:
+        return {"branches": UNREADABLE, "admins_can_bypass": UNREADABLE}
+    return {"branches": sorted(item["name"] for item in listed["branch_policies"]),
+            "admins_can_bypass": body.get("can_admins_bypass", want["admins_can_bypass"])}
+
+
 def read(github, want):
     """The settings on GitHub now, in the same shape as the file."""
     status, repo = github.call("GET")
@@ -113,6 +156,7 @@ def read(github, want):
             now["switches"][name] = status == 204
         else:
             now["switches"][name] = UNREADABLE
+    now["environment"] = read_environment(github, want["environment"])
     status, body = github.call("GET", "/actions/permissions/workflow")
     now["actions_workflow"] = {
         key: body.get(key, UNREADABLE) if status == 200 else UNREADABLE
@@ -152,6 +196,8 @@ def compare(want, now):
     for part in ("repo", "switches", "actions_workflow"):
         rows += [(f"{part}.{key}", now[part][key], value)
                  for key, value in want[part].items() if differs(value, now[part][key])]
+    rows += [(f"environment.{key}", now["environment"][key], want["environment"][key])
+             for key in ("branches", "admins_can_bypass") if differs(want["environment"][key], now["environment"][key])]
     if sorted(want["topics"]) != now["topics"]:
         rows.append(("topics", now["topics"], sorted(want["topics"])))
     names = {rule["name"] for rule in want["rulesets"]}
@@ -232,6 +278,8 @@ def run(mode, github, want, today):
     """Return (exit code, record). The record holds the full state before and after."""
     now, after, rows, sent, cause, detail = None, None, [], [], None, ""
     try:
+        if dangers(want):
+            raise Trouble("file-dangerous", "; ".join(dangers(want)))
         now = after = read(github, want)
         rows = compare(want, now)
         if mode == "apply" and rows:

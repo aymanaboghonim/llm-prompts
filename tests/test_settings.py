@@ -26,6 +26,8 @@ class FakeGitHub:
     def __init__(self):
         self.repo = {"id": 1, **copy.deepcopy(WANT["repo"]), "topics": list(WANT["topics"])}
         self.switches = dict(WANT["switches"])
+        self.environment = {"can_admins_bypass": False}
+        self.branches = list(WANT["environment"]["branches"])
         self.workflow = dict(WANT["actions_workflow"])
         self.rulesets = {}
         self.refuse_with = 403
@@ -63,6 +65,10 @@ class FakeGitHub:
                 self.workflow = body
                 return 204, None
             return 200, dict(self.workflow)
+        if name.startswith("environments/"):
+            if name.endswith("deployment-branch-policies"):
+                return 200, {"branch_policies": [{"name": branch} for branch in self.branches]}
+            return 200, dict(self.environment)
         if name == "rulesets":
             if method == "POST":
                 self.save(body)
@@ -141,6 +147,42 @@ class Settings(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("ruleset.extra", record["detail"])
         self.assertIn(9, self.github.rulesets)
+
+    def test_an_environment_that_is_too_open_is_found(self):
+        for change in ({"environment": {"can_admins_bypass": True}}, {"branches": ["main", "dev"]}):
+            with self.subTest(change):
+                self.github = FakeGitHub()
+                vars(self.github).update(change)
+                code, record = self.run_mode("check")
+                self.assertEqual((code, record["cause"]), (1, "settings-differ"))
+                self.assertIn("environment.", record["detail"])
+
+    def test_a_dangerous_file_is_refused_in_every_mode(self):
+        def change(path, value):
+            want = copy.deepcopy(WANT)
+            spot = want
+            for key in path[:-1]:
+                spot = spot[key]
+            spot[path[-1]] = value
+            return want
+        cases = {
+            "private": change(["repo", "private"], True),
+            "new name": change(["repo", "name"], "x"),
+            "archived": change(["repo", "archived"], True),
+            "no secret scanning": change(["repo", "security_and_analysis", "secret_scanning", "status"], "disabled"),
+            "no alerts": change(["switches", "vulnerability-alerts"], False),
+            "strong normal token": change(["actions_workflow", "default_workflow_permissions"], "write"),
+            "a bypass": change(["rulesets", 0, "bypass_actors"], [{"actor_id": 5}]),
+            "main not protected": change(["rulesets", 0, "enforcement"], "disabled"),
+            "main left out": change(["rulesets", 0, "conditions", "ref_name", "exclude"], ["refs/heads/main"]),
+            "no rulesets": change(["rulesets"], []),
+        }
+        for name, want in cases.items():
+            for mode in ("plan", "check", "apply"):
+                with self.subTest(name, mode=mode):
+                    code, record = settings.run(mode, self.github, want, TODAY)
+                    self.assertEqual((code, record["cause"]), (1, "file-dangerous"))
+        self.assertEqual(self.github.writes, [])
 
     def test_a_refused_change_fails_and_is_recorded(self):
         self.break_everything()
@@ -299,7 +341,7 @@ class SetupToken(unittest.TestCase):
     def test_it_matches_the_settings_file(self):
         text = (ROOT / "scripts/setup-token.sh").read_text(encoding="utf-8")
         for part in (f'ENVIRONMENT="{WANT["environment"]["name"]}"', f'SECRET="{WANT["environment"]["secret"]}"',
-                     f'BRANCH="{WANT["environment"]["branch"]}"', f'DAYS={WANT["token"]["days"]}\n'):
+                     f'BRANCH="{WANT["environment"]["branches"][0]}"', f'DAYS={WANT["token"]["days"]}\n'):
             self.assertIn(part, text)
 
 

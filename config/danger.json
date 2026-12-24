@@ -1,0 +1,58 @@
+{
+  "about": "Commands that do harm the moment they run. deny stops them. ask stops them until a person agrees. Keep this list short: a guard that asks all the time is a guard that nobody reads.",
+  "commands": [
+    {
+      "id": "delete-repo", "do": "deny",
+      "match": ["\\bgh\\s+repo\\s+delete\\b", "\\bgh\\s+api\\b(?=.*(-X|--method)[= ]?DELETE)(?=.*\\brepos/[\\w.-]+/[\\w.-]+[\"']?(\\s|$))"],
+      "risk": "This deletes the whole repo, with its issues and its stars.",
+      "undo": "GitHub can restore some deleted repos for a short time. Do not count on it."
+    },
+    {
+      "id": "show-token", "do": "deny",
+      "match": ["(^|[;&|]\\s*)gh\\s+auth\\s+token\\b", "\\bgh\\s+auth\\s+status\\b.*(--show-token|\\s-t\\b)", "(^|[;&|]\\s*)(echo|printf)\\b.*\\$\\{?\\w*(TOKEN|SECRET|PASSWORD|API_KEY)\\b", "\\bprintenv\\s+\\w*(TOKEN|SECRET|PASSWORD|API_KEY)\\b"],
+      "risk": "This prints a secret into the conversation, where it can be saved or shared.",
+      "undo": "None. A secret that was shown must be deleted and replaced."
+    },
+    {
+      "id": "delete-home", "do": "deny",
+      "match": ["\\brm\\s+(-\\w+\\s+)*-\\w*[rR]\\w*\\s+(-\\w+\\s+)*[\"']?(/|~|\\$HOME|\\$\\{HOME\\})/?\\*?[\"']?(\\s|$)"],
+      "risk": "This deletes your home folder or the whole disk.",
+      "undo": "None, without a backup."
+    },
+    {
+      "id": "force-push", "do": "ask",
+      "match": ["\\bgit\\b.*\\spush\\b.*(\\s--force(-with-lease)?\\b|\\s-\\w*f\\w*\\b|\\s\\+\\S+)"],
+      "risk": "This replaces the history on GitHub. Commits of other people can disappear.",
+      "undo": "Only if someone still has the old commits."
+    },
+    {
+      "id": "merge", "do": "ask",
+      "match": ["\\bgh\\s+pr\\s+merge\\b", "\\bgh\\s+api\\b.*\\bpulls/\\d+/merge\\b"],
+      "risk": "Code on main runs with the settings token, and people who install from main get it at once.",
+      "undo": "A new pull request can take the change back. It cannot take back a token that was stolen."
+    },
+    {
+      "id": "repo-settings", "do": "ask",
+      "match": ["\\bgh\\s+secret\\s+(set|delete|remove)\\b", "\\bgh\\s+repo\\s+(edit|rename|archive)\\b", "\\bgh\\s+api\\b(?=.*((-X|--method)[= ]?(PUT|PATCH|POST|DELETE)|\\s-[fF]\\s|--input|--field))(?=.*(rulesets|environments|/secrets|actions/permissions|/keys|collaborators))"],
+      "risk": "This changes who can do what in the repo, for example the rules that protect main.",
+      "undo": "The settings workflow can bring back what is in config/repo-settings.json. It cannot bring back a deleted secret."
+    },
+    {
+      "id": "lose-work", "do": "ask",
+      "match": ["\\bgit\\b.*\\sreset\\b.*--hard\\b", "\\bgit\\b.*\\sclean\\b.*\\s-\\w*f"],
+      "risk": "This deletes changes that were never committed.",
+      "undo": "None for files that were never committed."
+    },
+    {
+      "id": "run-from-internet", "do": "ask",
+      "match": ["\\b(curl|wget)\\b[^;&]*\\|\\s*(sudo\\s+)?((ba|z|da)?sh|python3?)\\b"],
+      "risk": "This runs a script from the internet that nobody has read.",
+      "undo": "None. It can do anything that you can do."
+    }
+  ],
+  "files": {
+    "match": [".claude/settings.json", ".claude/settings.local.json", "config/danger.json", "scripts/guard.py"],
+    "risk": "This file is the guard itself. A change here can turn the guard off right now, before any review.",
+    "undo": "git restore <file>"
+  }
+}

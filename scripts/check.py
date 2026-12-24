@@ -7,6 +7,7 @@
 Each check returns a list of problems. Any problem makes the command fail.
 """
 
+import fnmatch
 import json
 import os
 import re
@@ -136,12 +137,20 @@ def check_files(root, config):
 
 # --- checks on a pull request ----------------------------------------------
 
-def check_pr(pull, config):
+def changed_files(pull, root=ROOT):
+    """The files this pull request changes, from git."""
+    out = subprocess.run(
+        ["git", "diff", "--name-only", "-z", "--no-renames", f"{pull['base']['sha']}...{pull['head']['sha']}"],
+        cwd=root, capture_output=True, text=True, check=True, timeout=30).stdout
+    return [name for name in out.split("\0") if name]
+
+
+def check_pr(pull, config, changed=()):
     branch, title, body = pull["head"]["ref"], pull["title"], pull.get("body") or ""
     types = "|".join(config["branch_types"])
     is_bot = (pull["user"]["login"] == "dependabot[bot]"
               and branch.startswith(tuple(config["bot_branch_prefixes"])))
-    results = {"Branch name": [], "Title": [], "Review card": []}
+    results = {"Branch name": [], "Title": [], "Review card": [], "Sensitive files": []}
     if is_bot:
         return results
     if not re.fullmatch(rf"({types})/[a-z0-9]+(-[a-z0-9]+)*", branch):
@@ -155,6 +164,12 @@ def check_pr(pull, config):
         results["Review card"].append(
             f"the description needs the line 'Review card: {card}'. "
             "The owner reviews this exact commit on the review page, so a new commit needs a new card")
+    said = re.search(r"^Risk: (.+?)\s*$", body, flags=re.M)
+    sensitive = [name for name in changed if any(fnmatch.fnmatch(name, glob) for glob in config["sensitive_files"])]
+    if sensitive and not (said and len(said[1]) >= 20):
+        results["Sensitive files"].append(
+            f"{', '.join(sensitive)}: these can change what protects the repo. The description needs a line "
+            "'Risk: <what can go wrong, in plain words>'")
     return results
 
 
@@ -180,7 +195,8 @@ def main(argv):
         return report(check_files(ROOT, config))
     if argv == ["pr"]:
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
-        return report(check_pr(event["pull_request"], config))
+        pull = event["pull_request"]
+        return report(check_pr(pull, config, changed_files(pull)))
     print(__doc__)
     return 2
 
