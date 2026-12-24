@@ -16,6 +16,7 @@ nav = [
     { "Quality gates" = "gates.md" },
     { "Private names" = "private-names.md" },
     { "Repo settings" = "repo-settings.md" },
+    { "Releases" = "releases.md" },
   ] },
   { "About" = [
     { "Architecture" = "architecture.md" },

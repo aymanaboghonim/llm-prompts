@@ -6,5 +6,6 @@
   "labels": ["Standard", "Research", "Official docs", "Best practice", "Measured", "Our choice", "Not sure"],
   "labels_without_link": ["Measured", "Our choice", "Not sure"],
   "readme_parts": ["### 1. ", "### 2. Ask", "### 3. What you should see", "### 4. Undo", "issues/new"],
-  "allowed_imports": {}
+  "allowed_imports": {},
+  "evals": {"model": "claude-sonnet-5-6", "runs": 3, "concurrency": 3, "max_cost_usd": 20, "timeout_minutes": 60, "allow_tools": ["Write", "Bash"]}
 }
