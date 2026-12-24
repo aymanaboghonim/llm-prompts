@@ -52,6 +52,7 @@ async function probe() {
   }).slice(0, 5).map(e => e.tagName + "." + e.className);
   out.small = [...document.querySelectorAll("button,summary,label.tog")].filter(e => { const h = e.getBoundingClientRect().height; return h && h < MIN_BUTTON - .5; })
     .slice(0, 5).map(e => e.textContent.trim());
+  out.unnamed = [...document.querySelectorAll("button")].filter(e => /^$|\\bundefined\\b/.test(e.textContent.trim())).length;
   const card = [...document.querySelectorAll("article")].find(a => !a.querySelector("[data-word]"));
   if (card) {
     const box = card.querySelector("textarea"), save = card.querySelector("[data-a=comment]");
@@ -135,6 +136,8 @@ def problems_of(result, cards):
         problems.append(f"runs off the side by {result['overflow']}px: {', '.join(result['outside'])}")
     if result["small"]:
         problems.append(f"controls lower than {MIN_BUTTON}px: {', '.join(result['small'])}")
+    if result["unnamed"]:
+        problems.append(f"has {result['unnamed']} buttons without a name")
     for key, message in (("kept", "lost text that was being typed"), ("saved", "did not save a comment"),
                          ("accepted", "did not save an accept"), ("locked", "a risky card can be accepted without the word"),
                          ("unlocked", "the word does not unlock the button")):

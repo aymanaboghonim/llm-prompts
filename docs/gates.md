@@ -21,7 +21,7 @@ The check for private names needs a list. [How it works, and what to do if you h
 | Plugins | A plugin that needs a file outside its folder, an extra library, or another plugin without saying so | `make check` |
 | Rules and sources | A rule without a label and a source, or a skill that does not say where we searched first | `make check` |
 | Examples | A plugin without a copy-paste example, a way to undo it, or evals | `make check` |
-| Pages | A review page that breaks on one of seven screen sizes, loses text, or hides an answer | `make check`, with Chrome or Chromium |
+| Pages | A review page that breaks on one of nine screen sizes, loses text, or hides an answer | `make check`, with Chrome or Chromium |
 | Secrets | A key or token anywhere in the git history (gitleaks, pinned by checksum) | `make check` |
 | Private names | The name of a client, a private project or a person, in a file, a file name, a branch, a commit or a pull request | `make check` |
 | Pull request | A wrong branch name or title, or a review card for another commit | CI |

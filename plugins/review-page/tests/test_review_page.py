@@ -279,6 +279,7 @@ document.body.innerHTML = "<pre id='out'></pre>"; $$("#out").textContent = JSON.
             ("runs off the side", page.replace("</style>", "article{width:700px}</style>")),
             ("script error", page.replace("</body>", "<script>nothing()</script></body>")),
             ("controls lower than", page.replace("</style>", "button{min-height:20px!important;padding:0!important;line-height:1!important}</style>")),
+            ("without a name", re.sub(r'"accept": "[^"]*",', "", page)),
             ("did not save", page.replace("answers[id] = row;", "")),
             ("lost text", page.replace("if (dirty[id]) note", "if (dirty[id]) $('t-' + id).value = ''; if (dirty[id]) note")),
         ]:

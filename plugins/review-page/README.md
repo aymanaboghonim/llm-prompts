@@ -43,7 +43,7 @@ claude plugin marketplace remove agent-groundwork
 
 Then delete the page and its batch file.
 
-**It did not work?** [Tell us what happened](https://github.com/aymanaboghonim/agent-groundwork/issues/new?title=review-page%200.1.0%3A%20the%20example%20did%20not%20work).
+**It did not work?** [Tell us what happened](https://github.com/aymanaboghonim/agent-groundwork/issues/new?title=review-page%200.1.1%3A%20the%20example%20did%20not%20work).
 
 ## See it without an agent
 
@@ -62,7 +62,7 @@ Open `page.html` in a browser. [The same page in Arabic](examples/storage.ar.jso
 - **You see what is not proven.** A claim without evidence says "Unverified".
 - **Risky steps slow you down.** The accept button stays locked until you type the name of what changes.
 - **Your text is safe.** What you type is kept in your browser until you save it.
-- **One page for every screen**, from a small phone to a 27 inch monitor, in English or Arabic, with five color themes.
+- **One page for every screen**, from a small phone to a 27 inch monitor, also turned to portrait, in English or Arabic, with five color themes.
 - **Decisions stay with the code**, as one Markdown file each, if you want that.
 
 ## Where it works
@@ -70,7 +70,8 @@ Open `page.html` in a browser. [The same page in Arabic](examples/storage.ar.jso
 | Part | Status |
 | :-- | :-- |
 | Page as a local file | Tested in Chromium on Linux, by our automatic check. Other browsers should work |
-| Saved answers and dictation | Claude only. Not tested yet in this version |
+| Saved answers | Claude only. Tested by a person on claude.ai, 2026-12-24 |
+| Dictation | Claude only. Not tested yet in this version |
 | The skill in Claude Code | Should work. No full run by a person yet |
 | The skill in other agents that read `SKILL.md` | Should work, with the local file |
 
