@@ -5,6 +5,7 @@ import copy
 import io
 import json
 import os
+import socket
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,16 @@ import release  # noqa: E402
 
 def runs(score, count=3):
     return [{"score": score, "graders": [{"name": "g", "passed": True, "explanation": "fine"}]} for _ in range(count)]
+
+
+# The first call only tests the shell. This is a stand-in where it works.
+PROBE = '''import json, sys
+if sys.argv[3].endswith("/probe"):
+    run = {"graders": [{"name": "wrote", "passed": True, "explanation": ""}]}
+    open(sys.argv[sys.argv.index("--json") + 1], "w").write(
+        json.dumps({"cases": [{"name": "shell", "arms": {"with": [run], "without": [run]}}]}))
+    sys.exit()
+'''
 
 
 RESULT = {
@@ -59,7 +70,7 @@ class EvalsTest(unittest.TestCase):
     def run_it(self, answers=("yes",), code=None, args=(), **env):
         file = self.tools / "answer.json"
         file.write_text(json.dumps(self.result), encoding="utf-8")
-        self.tool("claude", code or "import shutil, sys\n"
+        self.tool("claude", code or PROBE + "import shutil\n"
                   f"shutil.copy({str(file)!r}, sys.argv[sys.argv.index('--json') + 1])\n")
         answers, out = iter(answers), io.StringIO()
         with mock.patch.dict(os.environ, {"PATH": str(self.tools), "ANTHROPIC_API_KEY": "", "HOME": str(self.root.parent), **env}), contextlib.redirect_stdout(out):
@@ -182,10 +193,32 @@ class EvalsTest(unittest.TestCase):
             "/bin/bash: line 1: /tmp/claude-eval-LUTj8f/tmp/claude-1001/cwd-ff0d: Read-only file system"))
         self.stops("the sandbox did not let Claude's commands write")
 
+    def test_a_sandbox_that_did_not_start_is_not_a_score(self):
+        # The real line, from the second look on 2026-12-24.
+        self.trace(self.failed_command("Sandbox is required but failed to initialize: Failed to create bridge sockets after "
+                                       "5 attempts. Restart to retry."))
+        self.stops("the sandbox did not start, so Claude could not run any command")
+
+    def test_the_real_runs_do_not_start_when_the_shell_does_not_work(self):
+        self.stops("could not write a file with a command", code=PROBE.replace("True", "False") + "raise SystemExit('a real run')")
+
+    def test_the_path_of_the_socket_fits(self):
+        with mock.patch.dict(os.environ, {"HOME": str(self.root.parent)}), evals.work_folder() as folder:
+            end = "/claude-eval-XXXXXX/tmp/claude-1001/claude-socks-0123456789abcdef.sock"
+            self.assertLessEqual(evals.LONGEST_FOLDER + len("/1") + len(end), 107)
+            with socket.socket(socket.AF_UNIX) as place:  # Linux itself says if it fits
+                Path(folder + end).parent.mkdir(parents=True)
+                place.bind(folder + end)
+
+    def test_a_home_that_is_too_long(self):
+        home = self.root / ("long" * 10)
+        home.mkdir()
+        self.stops("too long", HOME=str(home))
+
     def test_the_work_folder_is_not_in_tmp(self):
         file = self.tools / "seen.txt"
         self.run_it(code=f"import os\nopen({str(file)!r}, 'w').write(os.environ['TMPDIR'])\n")
-        self.assertIn("/.cache/agent-groundwork-evals/", file.read_text(encoding="utf-8"))
+        self.assertIn("/.evals/", file.read_text(encoding="utf-8"))
 
     def test_the_report_tells_what_claude_did(self):
         self.result["cases"][0]["arms"]["with"][0]["graders"][0].update(passed=False, explanation="no page")

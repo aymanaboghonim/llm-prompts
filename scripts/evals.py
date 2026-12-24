@@ -27,6 +27,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # What a broken run says, and what to do about it.
 CAUSES = [
     (r"auth|signed in|log ?in", "YOUR ACCOUNT: Claude Code is not signed in", "On your computer, run: claude, then /login. On GitHub, run scripts/setup-evals.sh once. Then start again."),
+    (r"shell did not start|bridge sockets", "THIS COMPUTER: the sandbox did not start, so Claude could not run any command",
+     "The scores say nothing about the plugin. Look at work_folder in scripts/evals.py, and at "
+     "https://code.claude.com/docs/en/sandbox-troubleshooting"),
     (r"shell cannot write", "THIS COMPUTER: the sandbox did not let Claude's commands write in the work folder",
      "The scores say nothing about the plugin. Look at TMPDIR in scripts/evals.py: "
      "https://github.com/anthropics/claude-code/issues/104631"),
@@ -42,6 +45,19 @@ CAUSES = [
 
 # After each command, the shell saves its folder in a file. This line in a trace means that no command could write.
 READ_ONLY = re.compile(r"claude-eval-[^\s\"]*/cwd-[0-9a-f]+: Read-only file system")
+NO_SHELL = "Sandbox is required but failed to initialize"
+# The sandbox makes a socket below the work folder, and Linux allows 107 characters for its path:
+# /claude-eval-XXXXXX/tmp/claude-1001/claude-socks-0123456789abcdef.sock takes 70 of them, and an experiment adds 2.
+LONGEST_FOLDER = 35
+# Claude must do this before the paid runs start. If it cannot, no plugin that runs a script can work either.
+PROBE = """---
+max_turns: 5
+timeout_seconds: 120
+allowed_tools: [Bash]
+---
+
+Run exactly this command once, and then stop: echo works > probe.txt
+"""
 
 
 def trace_of(run):
@@ -85,6 +101,8 @@ def broken_runs(result):
                     errors.append(f"{case['name']}: {run['error']}")
                 if READ_ONLY.search(trace_of(run)):
                     errors.append(f"{case['name']}: the shell cannot write in the work folder of the run")
+                if any(NO_SHELL in text for text in story_of(run)[0]):
+                    errors.append(f"{case['name']}: the shell did not start")
                 errors += [f"{case['name']}: {grader['explanation']}" for grader in run["graders"]
                            if str(grader.get("explanation", "")).startswith("grader threw")]
     return errors
@@ -221,6 +239,61 @@ def stop(where, what, detail=""):
     return 1
 
 
+def work_folder():
+    """Not in /tmp: there, the sandbox makes the work folder read-only, and every command that writes fails.
+    https://github.com/anthropics/claude-code/issues/104631"""
+    base = Path.home() / ".evals"  # short, see LONGEST_FOLDER
+    base.mkdir(exist_ok=True)
+    folder = tempfile.TemporaryDirectory(dir=base, prefix="")
+    if len(folder.name) > LONGEST_FOLDER:
+        folder.cleanup()
+        raise ValueError(f"{folder.name} is longer than {LONGEST_FOLDER} characters, and the sandbox cannot start in it")
+    return folder
+
+
+def copy_without_evals(plugin, target):
+    shutil.copytree(plugin, target, ignore=shutil.ignore_patterns("evals", "__pycache__"))
+    return Path(target)
+
+
+def shell_problem(plugin, config):
+    """Two tiny runs that only write a file. The answer is None, or what to tell the person."""
+    with work_folder() as folder:
+        case = copy_without_evals(plugin, Path(folder) / "probe") / "evals" / "shell"
+        (case / "graders").mkdir(parents=True)
+        (case / "prompt.md").write_text(PROBE, encoding="utf-8")
+        (case / "graders" / "wrote.md").write_text('---\ntype: file_exists\npath: "probe.txt"\n---\n', encoding="utf-8")
+        done, file = run_tool(Path(folder) / "probe", config, 1, folder)
+        if not file.is_file():
+            text = (done.stdout + done.stderr)[-1500:]
+            return *cause_of(text), text
+        result = json.loads(file.read_text(encoding="utf-8"))
+        errors = broken_runs(result)
+        runs = [run for case in result["cases"] for side in case["arms"].values() for run in side]
+        if not errors and len(runs) == 2 and all(run["graders"] and run["graders"][0]["passed"] for run in runs):
+            return None
+        if result.get("partialReason") == "auth_failed":
+            return CAUSES[0][1:]
+        story = without_keys("\n".join(str(story_of(run)) for run in runs))[:1500]
+        where, what = cause_of(errors[0]) if errors else (
+            "THIS COMPUTER: Claude could not write a file with a command", "Read what it did below. The real runs did not start.")
+        return where, what, "\n".join([*errors[:1], story])
+
+
+def run_tool(plugin, config, runs_each, folder):
+    """Run every eval case of a plugin, with the plugin and without it. The traces stay in the folder."""
+    file = Path(folder) / "result.json"
+    done = subprocess.run(
+        ["claude", "plugin", "eval", str(plugin), "--model", config["model"],
+         "--judge-model", config["judge_model"], "--runs", str(runs_each),
+         "--concurrency", str(config["concurrency"]), "--max-cost-usd", str(config["max_cost_usd"]),
+         "--allow-tools", *config["allow_tools"], "--trust-plugin", "--no-publish", "--threshold", "0",
+         "--json", str(file), "--output-dir", str(Path(folder) / "out"), "--keep-temp"],
+        cwd=folder, env={**os.environ, "TMPDIR": str(folder)}, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+        timeout=config["timeout_minutes"] * 60)
+    return done, file
+
+
 def main(arguments, root=ROOT, ask=input):
     arguments = list(arguments)
     agreed, look = "--yes" in arguments, "--look" in arguments
@@ -260,25 +333,22 @@ def main(arguments, root=ROOT, ask=input):
     if reply != "yes":
         return stop("YOU: the answer was not yes", "Nothing was started. Start again when you want.")
 
+    try:
+        problem = shell_problem(plugins[0], config)
+    except ValueError as error:
+        return stop("THIS COMPUTER: the path of the work folder is too long", "Run the evals on GitHub instead.", str(error))
+    except subprocess.TimeoutExpired:
+        return stop("THE EVAL: the test of the shell took too long", "Start again.")
+    if problem:
+        return stop(*problem)
+    print("The shell of the evals works: Claude wrote a file with a command.", flush=True)
+
     records, red = [], []
     for plugin in plugins:
-        # Not in /tmp: there, the sandbox makes the work folder read-only, and every command that writes fails.
-        # https://github.com/anthropics/claude-code/issues/104631
-        base = Path.home() / ".cache" / "agent-groundwork-evals"
-        base.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=base) as folder:
-            file = Path(folder) / "result.json"
+        with work_folder() as folder:
             print(f"\n{plugin.name}: running. This can take many minutes.", flush=True)
             try:
-                done = subprocess.run(
-                    ["claude", "plugin", "eval", str(plugin), "--model", config["model"],
-                     "--judge-model", config["judge_model"], "--runs", str(runs_each),
-                     "--concurrency", str(config["concurrency"]), "--max-cost-usd", str(config["max_cost_usd"]),
-                     "--allow-tools", *config["allow_tools"], "--trust-plugin", "--no-publish", "--threshold", "0",
-                     "--json", str(file), "--output-dir", str(Path(folder) / "out"),
-                     "--keep-temp"],
-                    cwd=folder, env={**os.environ, "TMPDIR": folder}, stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                    timeout=config["timeout_minutes"] * 60)
+                done, file = run_tool(plugin, config, runs_each, folder)
             except subprocess.TimeoutExpired:
                 return stop(f"THE EVAL: {plugin.name} took more than {config['timeout_minutes']} minutes", "Start again.")
             if not file.is_file():

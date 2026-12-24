@@ -3,7 +3,7 @@
   "bot_branch_prefixes": ["dependabot/"],
   "title_max_length": 72,
   "job_timeout_max_minutes": 20,
-  "job_timeout_exceptions": {"evals.yml": 60},
+  "job_timeout_exceptions": {"evals.yml": 60, "experiment.yml": 90},
   "sensitive_files": [
     ".github/workflows/*", ".github/dependabot.yml", ".claude/*", "config/*", "scripts/*", "site/*", ".githooks/*", "Makefile"
   ],
