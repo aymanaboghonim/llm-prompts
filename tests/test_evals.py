@@ -76,6 +76,7 @@ class EvalsTest(unittest.TestCase):
         self.assertIn("12 times", out)
         run = json.loads(self.record.read_text(encoding="utf-8"))["evals"][0]
         self.assertEqual((run["score_with"], run["score_without"]), (0.75, 0.5))
+        self.assertEqual(run["judge_model"], "claude-opus-5-6")
         self.assertNotIn("somebody", self.record.read_text(encoding="utf-8"))
         self.assertEqual(release.evidence_problems(self.root, "0.1.0"), [])
 
@@ -103,6 +104,10 @@ class EvalsTest(unittest.TestCase):
     def test_the_cost_ceiling(self):
         self.result["partial"] = True
         self.stops("cost ceiling")
+
+    def test_the_sign_in_was_refused(self):
+        self.result.update(partial=True, partialReason="auth_failed")
+        self.stops("YOUR ACCOUNT")
 
     def test_no_result_file(self):
         self.stops("YOUR ACCOUNT", code="print('Please log in')")

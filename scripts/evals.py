@@ -49,7 +49,7 @@ def broken_runs(result):
     return errors
 
 
-def summary_of(result, runs_each):
+def summary_of(result, runs_each, judge):
     """The part of the result that goes into the repo: no paths and no text from the runs."""
     plugin = result["suite"]["plugins"][0]
     cases = []
@@ -62,7 +62,7 @@ def summary_of(result, runs_each):
         raise ValueError("there were no cases")
     mean = lambda key: round(sum(case[key] for case in cases) / len(cases), 3)
     return {"plugin": plugin["name"], "version": plugin["version"], "date": result["startedAt"][:10],
-            "model": result["suite"]["modelOverride"], "claude_code_version": result["claudeVersion"],
+            "model": result["suite"]["modelOverride"], "judge_model": judge, "claude_code_version": result["claudeVersion"],
             "runs_each": runs_each, "score_with": mean("score_with"), "score_without": mean("score_without"),
             "cases": cases}
 
@@ -90,6 +90,7 @@ def main(arguments, root=ROOT, ask=input):
                         f"Run: sudo apt install {' '.join(missing)}. Then start again.")
     count = sum(len(list(plugin.glob("evals/*/prompt.md"))) for plugin in plugins) * config["runs"] * 2
     print(f"This starts Claude ({config['model']}) {count} times on your account, half with the plugin and half without.\n"
+          f"A stronger model ({config['judge_model']}) grades the answers that code cannot check.\n"
           f"It stops by itself at about {config['max_cost_usd']} US dollars of use for each plugin. "
           f"It writes one file: docs/releases/{version}.json")
     for _ in range(3):
@@ -106,7 +107,8 @@ def main(arguments, root=ROOT, ask=input):
             print(f"\n{plugin.name}: running. This can take many minutes.", flush=True)
             try:
                 done = subprocess.run(
-                    ["claude", "plugin", "eval", str(plugin), "--model", config["model"], "--runs", str(config["runs"]),
+                    ["claude", "plugin", "eval", str(plugin), "--model", config["model"],
+                     "--judge-model", config["judge_model"], "--runs", str(config["runs"]),
                      "--concurrency", str(config["concurrency"]), "--max-cost-usd", str(config["max_cost_usd"]),
                      "--allow-tools", *config["allow_tools"], "--trust-plugin", "--no-publish", "--threshold", "0",
                      "--json", str(file), "--output-dir", str(Path(folder) / "out")],
@@ -121,10 +123,12 @@ def main(arguments, root=ROOT, ask=input):
         errors = broken_runs(result)
         if errors:
             return stop(*cause_of(errors[0]), f"{len(errors)} problems. The first one: {errors[0][:600]}")
+        if result.get("partialReason") == "auth_failed":
+            return stop(*CAUSES[0][1:])
         if result.get("partial"):
             return stop("YOUR LIMIT: the cost ceiling was reached", "Raise max_cost_usd in config/plugins.json, or stop here.")
         try:
-            records.append(summary_of(result, config["runs"]))
+            records.append(summary_of(result, config["runs"], config["judge_model"]))
         except (KeyError, TypeError, ValueError, IndexError) as error:
             return stop("THE EVAL: the result is not complete", "Open an issue with the text below.", repr(error))
 

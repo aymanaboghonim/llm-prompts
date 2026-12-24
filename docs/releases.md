@@ -34,14 +34,17 @@ The numbers here are invented:
 ```json
 {
   "evals": [
-    {"plugin": "example", "version": "0.1.0", "date": "2026-12-24", "model": "claude-opus-5-6",
-     "claude_code_version": "2.1.358", "score_with": 0.9, "score_without": 0.5}
+    {"plugin": "example", "version": "0.1.0", "date": "2026-12-24", "model": "claude-sonnet-5-6",
+     "judge_model": "claude-opus-5-6", "claude_code_version": "2.1.358", "score_with": 0.9, "score_without": 0.5}
   ]
 }
 ```
 
+Most checks are code: did a page appear, did the plugin start. Two questions need a reader, and a model grades those. We pick a stronger model than the one under test. By default the tool uses a small one, and [its docs](https://code.claude.com/docs/en/plugin-evals) say that a small judge can mark a correct answer wrong. The choice of model is ours, in [`config/plugins.json`](../config/plugins.json).
+
 ## Not covered
 
+- The judge and the model under test are from the same maker, so they can share a blind spot.
 - Code checks that the record is there and complete. It cannot prove that the numbers are true. A person looks at the report of the run.
 - A plugin with the same score as no plugin can ship. Read the numbers before you publish.
 - To take a release back, publish the next version. The old tag stays.

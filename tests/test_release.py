@@ -16,7 +16,7 @@ import release  # noqa: E402
 
 SHA = "a" * 40
 LOG = "# Changelog\n\n## Unreleased\n\n## 0.1.0 - 2026-01-02\n\n### Added\n\n- One thing.\n\n## 0.0.1 - 2025-01-01\n\n- Old.\n"
-RUN = {"plugin": "demo", "version": "0.2.0", "date": "2026-01-01", "model": "m", "claude_code_version": "2",
+RUN = {"plugin": "demo", "version": "0.2.0", "date": "2026-01-01", "model": "m", "judge_model": "j", "claude_code_version": "2",
        "score_with": 0.9, "score_without": 0.5}
 
 
