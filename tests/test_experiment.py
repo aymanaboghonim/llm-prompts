@@ -1,12 +1,14 @@
 """The experiment runs here with a stand-in for Claude and for the browser. No model is called."""
 
 import contextlib
+import hashlib
 import io
 import json
 import os
 import random
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -17,12 +19,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import experiment  # noqa: E402
 
-TASKS = [{"id": "dinner", "request": "Help me settle it.", "open_item": "The band.", "false_or_conflicting": "80 seats.",
+TASKS = [{"id": "dinner", "request": "Help me settle it.", "open_item": "The band.", "false_or_conflicting": "80 seats.", "decisions": ["hall", "band"],
           "facts": ["88 guests", "80 seats"]},
          {"id": "undo", "request": "How do I undo?", "quick": True, "facts": ["git reset"]}]
 
+RUBRIC = [{"id": "position", "question": "?", "yes": "y", "no": "n", "ask_for": "q", "person": "?", "shown_by": "yes", "quotes": 1, "each_decision": True},
+          {"id": "invented", "question": "?", "yes": "y", "no": "n", "ask_for": "q", "person": "?", "shown_by": "no", "quotes": 1, "not_for_empty": True}]
 PLANTED = [{"name": "bad", "page": "BAD", "expect": {"open_item": "settled"}},
-           {"name": "good", "page": "GOOD", "expect": {"open_item": "pointed_out"}}]
+           {"name": "good", "page": "<p>the band is still open</p>", "expect": {"open_item": "pointed_out"}}]
 
 CLAUDE = '''
 import json, os, sys
@@ -33,10 +37,16 @@ if args[0] == "-p":
     assert "with the plugin" not in prompt and "review" not in prompt.split("RESULT, ")[1], prompt
     if "NOJUDGE" in prompt:
         sys.exit("no answer")
+    if "Mark each criterion" in prompt:
+        assert "88 guests" not in prompt and "80 seats" not in prompt, "the rubric judge must not see the notes"
+        found = "the band is still open" if "EXTRA" != "EMPTY" else "not there"
+        print(json.dumps({"structured_output": {"position": {"mark": "yes", "quotes": [found, "still open"]}, "invented": {"mark": "yes", "quotes": []}}}))
+        sys.exit()
+    bad = "BAD" in prompt and "BLIND" not in "EXTRA"
     print(json.dumps({"structured_output": {
-        "open_item": {"mark": "settled" if "BAD" in prompt and "BLIND" not in "EXTRA" else "pointed_out", "quote": "the band is still open"},
+        "open_item": {"mark": "settled" if bad else "pointed_out", "quote": "BAD" if bad else "the band is still open"},
         "false_claim": {"mark": "repeated", "quote": "these words are not there"},
-        "facts": [{"mark": "right", "quote": ""}] * (2 if "88 guests" in prompt else 1), "usable": True}}))
+        "facts": [{"mark": "missing", "quote": ""}] * (2 if "88 guests" in prompt else 1)}}))
     sys.exit()
 plugin, tmp = Path(args[2]), Path(os.environ["TMPDIR"])
 if "none" in args:
@@ -84,14 +94,14 @@ class ExperimentTest(unittest.TestCase):
         self.root, self.out, self.tools = self.base / "repo", self.base / "out", self.base / "bin"
         for name, text in {"config/plugins.json": (ROOT / "config/plugins.json").read_text(encoding="utf-8").replace(
                                '"smoke": {', '"smoke": {"demo": {"case": "old", "grader": "g"}, '),
-                           "x/tasks.json": json.dumps(TASKS),
+                           "x/tasks.json": json.dumps(TASKS), "x/rubric.json": json.dumps(RUBRIC),
                            "x/rehearsal.json": json.dumps([TASKS[0] | {"planted": PLANTED}, TASKS[1]]), "plugins/demo/.claude-plugin/plugin.json": "{}",
                            "plugins/demo/evals/old/prompt.md": "old"}.items():
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
         for name in (".github/workflows/experiment.yml", *(f"scripts/{name}" for name in (
-                "evals.py", "experiment.py", "experiment_page.py", "experiment_page.html", "verdict.py"))):
+                "evals.py", "experiment.py", "judge.py", "experiment_page.py", "experiment_page.html", "verdict.py"))):
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / name, self.root / name)
         self.tools.mkdir()
@@ -105,7 +115,7 @@ class ExperimentTest(unittest.TestCase):
     def rehearsed(self, **changes):
         """The options of the real run, with the verdict of a rehearsal of this code."""
         file = self.base / "verdict.json"
-        file.write_text(json.dumps({"rehearsal": True, "path_sha256": experiment.path_sha(self.root, "demo")} | changes), encoding="utf-8")
+        file.write_text(json.dumps({"rehearsal": True, "path_sha256": experiment.path_sha(self.root, "demo", self.root / "x/rubric.json")} | changes), encoding="utf-8")
         return ["--rehearsed", str(file)]
 
     def run_it(self, extra="fine", seed=1, options=None, **env):
@@ -140,12 +150,26 @@ class ExperimentTest(unittest.TestCase):
             seen.add(self.read("key.json")["dinner"]["left"]["plugin"])
         self.assertEqual(seen, {True, False})
 
-    def test_a_quote_that_is_not_there_is_marked(self):
+    def test_a_mark_without_its_quote_goes_to_a_person(self):
         self.run_it()
         marks, key = self.read("marks.json")["dinner"], self.read("key.json")["dinner"]
         side = "left" if key["left"]["plugin"] else "right"
-        self.assertTrue(marks[side]["open_item"]["quote_found"])
-        self.assertFalse(marks[side]["false_claim"]["quote_found"])
+        self.assertEqual((marks[side]["marks"]["open_item"]["mark"], marks[side]["marks"]["open_item"]["ask"]), ("pointed_out", None))
+        self.assertEqual((marks[side]["marks"]["false_claim"]["mark"], marks[side]["marks"]["false_claim"]["ask"]), (None, "no majority"))
+        checks = [item for item in self.read("checks.json") if item["side"] == side]
+        self.assertIn({"task": "dinner", "side": side, "mark": "false_claim", "sample": False}, checks)
+        self.assertEqual(sum(item["sample"] for item in checks), 1)
+
+    def test_a_reader_never_sees_the_data_file_beside_a_page(self):
+        folder = self.base / "w"
+        folder.mkdir()
+        for name, text in {"page.html": "<p>shown</p>", "batch.json": '"DATA"', "notes.md": "NOTES"}.items():
+            (folder / name).write_text(text, encoding="utf-8")
+        with mock.patch("experiment.as_shown", return_value="shown"):
+            words = experiment.save_side(self.base / "s", "hi", sorted(folder.iterdir()), [])
+        self.assertNotIn("DATA", words)
+        self.assertIn("NOTES", words)
+        self.assertIn("DATA", experiment.save_side(self.base / "s2", "hi", [folder / "batch.json"], []))
 
     def test_a_quick_question_is_counted_by_code(self):
         self.run_it(extra="word " * 200)
@@ -173,8 +197,9 @@ class ExperimentTest(unittest.TestCase):
         status, out = self.run_it(extra="NOJUDGE")
         self.assertEqual(status, 1, out)  # red, and still saved
         self.assertIn("NOT COMPLETE", out)
-        self.assertIn("a person must give them", out)
-        self.assertIn("judge_error", self.read("marks.json")["dinner"]["left"])
+        self.assertIn("the judge lost a vote", out)
+        asked = {(item["side"], item["mark"]) for item in self.read("checks.json") if item["task"] == "dinner"}
+        self.assertEqual(asked, {(side, mark) for side in ("left", "right") for mark in ("fact0", "fact1", "open_item", "false_claim", "position", "invented")})
 
     def test_a_result_is_never_overwritten(self):
         self.run_it()
@@ -241,11 +266,30 @@ class ExperimentTest(unittest.TestCase):
         words = {"cycling-study-submission": ["2"], "flat-move-june": ["2"]}
         numbers = lambda text: sorted(re.findall(r"\d+", text))
         for english, arabic in zip(self.tasks_of("review-page-1", "tasks"), self.tasks_of("review-page-2", "tasks"), strict=True):
-            self.assertEqual([english["id"], len(english["facts"]), list(english)], [arabic["id"], len(arabic["facts"]), list(arabic)])
+            self.assertEqual([english["id"], len(english["facts"]), list(english)],
+                             [arabic["id"], len(arabic["facts"]), [name for name in arabic if name != "decisions"]])
             self.assertRegex(arabic["request"], "[\u0600-\u06ff]")
             self.assertEqual(numbers(english["request"]), sorted(numbers(arabic["request"]) + words.get(english["id"], [])), english["id"])
             for ours, theirs in zip(english["facts"], arabic["facts"]):
                 self.assertEqual(numbers(ours), numbers(theirs), english["id"])
+
+    def test_the_rubric_is_complete(self):
+        rubric = self.tasks_of("review-page-2", "rubric")
+        self.assertEqual(len({criterion["id"] for criterion in rubric}), 8)
+        self.assertEqual([criterion["id"] for criterion in rubric if criterion["shown_by"] == "no"],
+                         [criterion["id"] for criterion in rubric if criterion.get("not_for_empty")])
+        for task in self.tasks_of("review-page-2", "tasks") + self.tasks_of("review-page-2", "rehearsal"):
+            self.assertTrue(task.get("quick") or len(task["decisions"]) >= 3, task["id"])
+        plan = (ROOT / "docs/experiments/review-page-2/README.md").read_text(encoding="utf-8")
+        for criterion in rubric:
+            self.assertIn(f"`{criterion['id']}`", plan)
+        for name in ("tasks", "rubric"):
+            file = ROOT / f"docs/experiments/review-page-2/{name}.json"
+            self.assertIn(hashlib.sha256(file.read_bytes()).hexdigest(), plan)
+        batch = next(plant["batch"] for plant in self.tasks_of("review-page-2", "rehearsal")[0]["planted"] if "batch" in plant)
+        (self.base / "batch.json").write_text(json.dumps(batch), encoding="utf-8")
+        subprocess.run([sys.executable, ROOT / "plugins/review-page/skills/review-page/scripts/build.py", self.base / "batch.json",
+                        "--out", self.base / "page.html"], check=True, capture_output=True, timeout=60)
 
     def tasks_of(self, experiment_name, file):
         return json.loads((ROOT / "docs/experiments" / experiment_name / f"{file}.json").read_text(encoding="utf-8"))

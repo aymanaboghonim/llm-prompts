@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Build the page where a person chooses between the two sides, and then checks the marks of the judge.
+"""Build the page where a person gives the marks that are listed in checks.json, without seeing the marks of the judge.
 
     python3 scripts/experiment_page.py docs/experiments/review-page-2 RESULT_FOLDER
 
-It writes RESULT_FOLDER/page. The page is in Arabic, for the owner. The marks stay locked until every choice is saved.
-It never reads key.json. The texts of Claude become HTML with the Markdown package that the docs site already pins.
+It writes RESULT_FOLDER/page. The page is in Arabic, for the owner. It never reads key.json or marks.json. The texts of Claude become HTML with the Markdown package that the docs site already pins.
 """
 
 import json
@@ -34,34 +33,37 @@ def to_html(texts):
 
 def build(experiment, result, convert=to_html):
     result = Path(result)
-    about, marks = verdict.read(result / "about.json"), verdict.read(result / "marks.json")
+    about, checks = verdict.read(result / "about.json"), verdict.read(result / "checks.json")
     page = result / "page"
     shutil.rmtree(page, ignore_errors=True)
     page.mkdir()
-    texts, tasks = [], []
+    texts, tasks = [], {}
 
     def later(text):  # all texts are converted in one go
         texts.append(RUNS.sub("&lt;", text))
         return len(texts) - 1
 
+    rubric = {criterion["id"]: criterion["person"] for criterion in verdict.read(Path(experiment) / "rubric.json")}
     for task in verdict.tasks_of(experiment, about):
-        sides = []
+        sides = {}
         for letter, side in verdict.SIDES.items():
-            files = []
-            for path in sorted((result / task["id"] / side).iterdir()):
+            files, shown = [], sorted((result / task["id"] / side).iterdir())
+            pages = any(path.suffix in (".html", ".htm") for path in shown)
+            for path in shown:
                 if path.suffix in (".html", ".htm"):
                     name = f"{task['id']}-{letter}-{path.stem}.html"
                     shutil.copy(path, page / name)
                     files.append({"name": path.name, "page": name})
-                elif path.name != "message.md":
+                elif path.name != "message.md" and not (pages and path.suffix == ".json"):
                     text = path.read_text(encoding="utf-8")
                     files.append({"name": path.name, "text": later(text if path.suffix == ".md" else f"```\n{text}\n```")})
             files.sort(key=lambda file: "page" not in file)
-            sides.append({"side": side, "message": later((result / task["id"] / side / "message.md").read_text(encoding="utf-8")),
-                          "files": files, "marks": marks[task["id"]][side]})
-        tasks.append({"id": task["id"], "request": task["request"], "quick": bool(task.get("quick")), "facts": task["facts"],
-                      "open_item": task.get("open_item"), "false_claim": task.get("false_or_conflicting"), "sides": sides})
-    data = {"rehearsal": about["rehearsal"], "tasks": tasks, "texts": convert(texts)}
+            sides[side] = {"message": later((result / task["id"] / side / "message.md").read_text(encoding="utf-8")), "files": files}
+        tasks[task["id"]] = {"request": task["request"], "facts": task["facts"], "decisions": task.get("decisions", []),
+                             "open_item": task.get("open_item"), "false_claim": task.get("false_or_conflicting"), "sides": sides}
+    # Only what to mark. The page never says what the judge said, or why a mark is on the list.
+    items = [{"id": verdict.name_of(item), **{name: item[name] for name in ("task", "side", "mark")}} for item in checks]
+    data = {"rehearsal": about["rehearsal"], "tasks": tasks, "items": items, "rubric": rubric, "texts": convert(texts)}
     source = TEMPLATE.read_text(encoding="utf-8").replace("/*DATA*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     (page / "index.html").write_text(source, encoding="utf-8")
     return page

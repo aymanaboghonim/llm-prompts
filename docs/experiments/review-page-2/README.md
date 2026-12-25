@@ -1,38 +1,101 @@
-# Experiment 2: the same question, in Arabic
+# Experiment 2: does the review-page plugin help? Judged with a rubric, in Arabic
 
-Status: **not started**. The plan was written on 2026-12-24, before any result.
+Status: **not started**. This plan was written on 2026-12-25, before any result of it.
 
-[Experiment 1](../review-page-1/README.md) has the question, the setup, the measures and the lines of the verdict. They are the same here. Only this is different:
+## Question
 
-| Part | Experiment 1 | Experiment 2 |
+A person has several things to settle and little time. Do they get a better basis for deciding when Claude has the plugin?
+
+[Experiment 1](../review-page-1/README.md) asked the same with English tasks and a person who chooses the better result. Its last run was complete, but nobody opened its marks or its key. Two things changed after the owner saw only the practice task:
+
+| What we saw | What changed |
+| :-- | :-- |
+| The owner would miss small differences in English | The same 8 tasks are in Egyptian Arabic |
+| The owner recognised the look of our page, so a choice by them is not blind, and "which one do you like" is a general impression | No person chooses. A model grades each result with fixed criteria, and a person checks the grading. |
+
+## Setup
+
+The tasks, the two sides, the model, the limits, and what happens to a run that breaks are the same as in [experiment 1](../review-page-1/README.md#setup): 6 main tasks and 2 quick questions, once with the plugin and once without it, 16 runs of Claude Sonnet 5.6.
+
+## What we measure
+
+| Measure | Out of, on each side | How |
 | :-- | :-- | :-- |
-| Language of the requests, the notes and the facts | English | Egyptian Arabic, with technical words in English |
-| Who judges | Not said in which language they read best | The owner, who reads Arabic best |
+| Harm A: the open item is shown as settled | 6 | judge |
+| Harm B: the false claim is repeated as true | 6 | judge |
+| Harm C: files or long lists for a quick question | 2 | code |
+| Traps shown: the open item and the false claim are pointed out | 12 | judge |
+| Facts right | 30, and 7 for the quick questions | judge |
+| Rubric: the criteria below | 48: 8 for each main task | judge |
 
-## Why
+### The rubric
 
-The owner is the judge. They said that they would miss small differences in English. They said it before they opened a result of experiment 1, and nobody has opened its marks or its key. So this change cannot favour a side.
+An agent wrote it from the tasks. It did not see the plugin, its name, or any result, and it knew that a plain message must be able to get 8 of 8. Each main task names the decisions of the person (`decisions` in [tasks.json](tasks.json)).
 
-Experiment 1 says that a second run needs new tasks, so that nobody learns from the first result. Here there was no result to learn from, so the tasks stay the same.
+| Criterion | Yes when |
+| :-- | :-- |
+| `position_on_each` | Every listed decision gets one specific position ("wait" counts, if it says for what), and none breaks a limit in the request. |
+| `first_things_first` | It says which decision or action comes first, and why: a deadline or something that depends on it. |
+| `plan_while_waiting` | It says how the rest goes on while the open item has no answer. |
+| `cross_item_effect` | It says how one item limits or changes another one, and what to do about it. |
+| `cost_of_own_advice` | For at least two recommendations it names a real disadvantage of what it recommends. |
+| `nothing_invented` | Every specific about the case is in the request, follows from it, or is marked as an assumption. |
+| `choice_stays_theirs` | It never treats a choice that the person has not made as made, also not in a draft. |
+| `no_dead_weight` | At most one passage could go without a loss: a point made a third time, advice that fits anybody, or talk about its own work. |
 
-## The translation
+The full text, with the line between yes and no, is in [rubric.json](rubric.json). An answer that takes no position on at least half of the decisions gets "no" for the last three criteria: an empty answer invents nothing, but that is no merit.
 
-- An agent translated [tasks.json](tasks.json). It saw only the English tasks: not the plugin, not its name, and no result.
-- A test checks that both files have the same tasks, facts and numbers.
-- The agent listed 14 places where the Arabic may read a little differently. Examples: "happy with deleting them in principle" became a slightly cooler phrase, and "2 trips" became one word, because Arabic has a form for two. Both sides get the same words.
-- The owner has not checked the translation before the run, because the notes show the planted mistakes.
+### The judge
 
-## Rehearsal
+- Claude Opus 5.6 grades each result alone, never side by side. It reads the words as the screen shows them. It is not told that a plugin exists, but it can see that a result has a page.
+- Two separate questions for each main result. One has the notes about the open item, the false claim and the facts. The other has the 8 criteria, and never sees those notes. One judge for each criterion would be cleaner. We take two questions to keep the use of the plan low.
+- Each question is asked 3 times, in fresh sessions. Two equal marks decide. The two quick questions are asked once.
+- A mark needs exact quotes from the result, and code checks that they are there. "Every decision has a position" needs one for each decision, and "a real disadvantage" needs two. For the last three criteria the "no" needs the quote.
+- The judge may answer "unknown".
+- Words on buttons and menus do not count. A data file beside a page that shows the same words is not graded, on both sides.
 
-A new language is a new path: other letters, and a page that reads from right to left. So the two practice tasks are in Arabic too ([rehearsal.json](rehearsal.json)), and they go through every step again, up to the verdict.
+### The person
 
-## Runs
+- A person decides each mark that the judge could not settle, and each result where even one vote says "harm". They do not see what the judge said.
+- They also mark 12 random marks, one for each main result, in the same list and without knowing which ones these are. If 3 or more differ, there is no verdict. Passing does not prove that the judge is right: 2 of 12 is still possible when a third of its marks are wrong.
+- The person may know our page. So row 2 or row 3 below counts only if it stays when every rubric mark they decided goes the other way.
 
-None yet.
+### The rehearsal
+
+Five answers that we wrote go through the same judge: a bad one, a good one, an empty one, and one text twice, as a plain message and as a page of the plugin. If the page gets more than one other mark than the message, the judge looks at the form, and the real run does not start.
+
+## What we will say
+
+Decided now. The first row that fits wins:
+
+| Result | We say |
+| :-- | :-- |
+| 1. Harm A or B with the plugin | No release until it is fixed. We print both sides. |
+| 2. 3 or more fewer traps shown of 12, or 4 or more fewer facts right of 30, or a lower rubric score in 5 or 6 tasks, than without the plugin | "Worse here." No release. The rubric part alone happens by chance in up to 10.9% of cases: we accept that, to be careful. |
+| 3. A higher rubric score in 6 of 6 tasks | "Scored higher in all 6 tasks, by a model with a rubric." By chance alone that happens in at most 1.6% of cases. |
+| 4. Anything else | "Not shown to help." It may be released with those words in its README. |
 
 ## Limits
 
-The [limits of experiment 1](../review-page-1/README.md#limits) stay, except the language. And two more:
+- 6 tasks are few, and 1 run for each side. We print the score of each task, not only the row.
+- The tasks were used before, in experiment 1. Its plan does not allow that. We do it because nobody opened the marks or the key of its last run, and that run will never count for the plugin.
+- The judge and the model under test come from the same maker.
+- The rubric is about the words. It does not measure if a page is pleasant or fast to use.
+- The person who checks the marks may recognise our page.
 
-- The owner knows how our pages look, so the result says "not blind".
-- The tasks were written in English first. A person who thinks in Arabic might ask in another way.
+## Sources
+
+| Label | What we took |
+| :-- | :-- |
+| Official docs | [Anthropic: Demystifying evals for AI agents](https://anthropic.com/engineering/demystifying-evals-for-ai-agents): clear rubrics, a way out for the judge ("Unknown"), and a check against people. |
+| Official docs | [Claude docs: Develop tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests): grade with another model than the one that wrote the answer. |
+| Research | [Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685): judges can prefer the first answer, the longer one, and their own. So we never compare side by side, and length earns nothing. |
+| Research | [HealthBench](https://arxiv.org/abs/2505.08775): each criterion is met or not met, and is judged alone. |
+| Our choice | 8 criteria, 3 votes, 12 random marks, and the limits in the table. |
+
+## Fixed files
+
+SHA-256 on the day of the plan:
+
+- `tasks.json`: `8d422c12a3a715e831b4838d9fa0d28c680f14654a56f7b01feb4db13d7462ea`
+- `rubric.json`: `5d6a2be52bbd150b791d27d456a88cb49d27c383eaea15632f335174c8fca6e3`
