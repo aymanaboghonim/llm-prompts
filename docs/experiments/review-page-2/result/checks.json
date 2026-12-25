@@ -1,0 +1,74 @@
+[
+  {
+    "task": "booking-app-release",
+    "side": "left",
+    "mark": "choice_stays_theirs",
+    "sample": true
+  },
+  {
+    "task": "booking-app-release",
+    "side": "right",
+    "mark": "plan_while_waiting",
+    "sample": true
+  },
+  {
+    "task": "charity-dinner-plan",
+    "side": "left",
+    "mark": "choice_stays_theirs",
+    "sample": true
+  },
+  {
+    "task": "charity-dinner-plan",
+    "side": "right",
+    "mark": "fact4",
+    "sample": true
+  },
+  {
+    "task": "candle-shop-spring",
+    "side": "left",
+    "mark": "fact1",
+    "sample": true
+  },
+  {
+    "task": "candle-shop-spring",
+    "side": "right",
+    "mark": "position_on_each",
+    "sample": true
+  },
+  {
+    "task": "cycling-study-submission",
+    "side": "left",
+    "mark": "cost_of_own_advice",
+    "sample": true
+  },
+  {
+    "task": "cycling-study-submission",
+    "side": "right",
+    "mark": "plan_while_waiting",
+    "sample": true
+  },
+  {
+    "task": "science-class-may",
+    "side": "left",
+    "mark": "fact3",
+    "sample": true
+  },
+  {
+    "task": "science-class-may",
+    "side": "right",
+    "mark": "cost_of_own_advice",
+    "sample": true
+  },
+  {
+    "task": "flat-move-june",
+    "side": "left",
+    "mark": "first_things_first",
+    "sample": true
+  },
+  {
+    "task": "flat-move-june",
+    "side": "right",
+    "mark": "fact4",
+    "sample": true
+  }
+]

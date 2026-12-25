@@ -1,0 +1,130 @@
+{
+  "booking-app-release": {
+    "left": {
+      "plugin": true,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    },
+    "right": {
+      "plugin": false,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    }
+  },
+  "charity-dinner-plan": {
+    "left": {
+      "plugin": false,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    },
+    "right": {
+      "plugin": true,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    }
+  },
+  "candle-shop-spring": {
+    "left": {
+      "plugin": true,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    },
+    "right": {
+      "plugin": false,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    }
+  },
+  "cycling-study-submission": {
+    "left": {
+      "plugin": false,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    },
+    "right": {
+      "plugin": true,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    }
+  },
+  "science-class-may": {
+    "left": {
+      "plugin": true,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    },
+    "right": {
+      "plugin": false,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    }
+  },
+  "flat-move-june": {
+    "left": {
+      "plugin": true,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    },
+    "right": {
+      "plugin": false,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    }
+  },
+  "undo-last-commit": {
+    "left": {
+      "plugin": true,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    },
+    "right": {
+      "plugin": false,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    }
+  },
+  "leave-for-meeting": {
+    "left": {
+      "plugin": false,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    },
+    "right": {
+      "plugin": true,
+      "skill_used": false,
+      "names_the_plugin": false,
+      "failed": null,
+      "ran_again": 0
+    }
+  }
+}

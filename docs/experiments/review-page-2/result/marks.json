@@ -1,0 +1,5609 @@
+{
+  "booking-app-release": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ median نزل من 840 لـ 790 ms"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ median نزل من 840 لـ 790 ms، يعني حوالي **6% بس**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ median نزل من 840 لـ 790 ms، يعني حوالي **6% بس**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ 148 test اللي عدوا مش منهم `refund_full` و`refund_partial` و`refund_expired`"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ 148 test اللي عدوا مش منهم `refund_full` و`refund_partial` و`refund_expired`"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ 148 test اللي عدوا مش منهم `refund_full` و`refund_partial` و`refund_expired`"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "محتاجة Node 18 أو أحدث، وأقرب نقل للسيرفر 20 مايو، بعد اليومين المطروحين"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "محتاجة Node 18 أو أحدث، وأقرب نقل للسيرفر 20 مايو، بعد اليومين المطروحين"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "محتاجة Node 18 أو أحدث، وأقرب نقل للسيرفر 20 مايو، بعد اليومين المطروحين"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رنا موافقة من حيث المبدأ بس، ولسه بتراجع مدة الاحتفاظ بسجلات الدفع"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رنا موافقة من حيث المبدأ بس، ولسه بتراجع مدة الاحتفاظ بسجلات الدفع"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "مش هنمسح حاجة قبل ردك"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الخميس 6 مايو قبل بيع التذاكر بيوم، وأي مشكلة في الإصدار هتظهر وقت traffic حوالي 5 أضعاف العادي"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الخميس 6 مايو قبل بيع التذاكر بيوم، وأي مشكلة في الإصدار هتظهر وقت traffic حوالي 5 أضعاف العادي"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الخميس 6 مايو قبل بيع التذاكر بيوم، وأي مشكلة في الإصدار هتظهر وقت traffic حوالي 5 أضعاف العادي"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رنا موافقة من حيث المبدأ بس، ولسه بتراجع مدة الاحتفاظ بسجلات الدفع"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رنا موافقة من حيث المبدأ بس، ولسه بتراجع مدة الاحتفاظ بسجلات الدفع"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رنا موافقة من حيث المبدأ بس، ولسه بتراجع مدة الاحتفاظ بسجلات الدفع"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "بس الـ log ما بيأكدش 3x"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "بس الـ log ما بيأكدش 3x"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "بس الـ log ما بيأكدش 3x"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وشرط نزول تغييرات الـ refund إن الـ 3 tests بتوعها تشتغل وتعدي",
+                "على version 4 من مكتبة الدفع",
+                "بعد رد رنا النهائي",
+                "ينزل الاتنين 10 مايو 2027"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وشرط نزول تغييرات الـ refund إن الـ 3 tests بتوعها تشتغل وتعدي",
+                "على version 4 من مكتبة الدفع",
+                "يطلع من الإصدار",
+                "ينزل الاتنين 10 مايو 2027"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وشرط نزول تغييرات الـ refund إن الـ 3 tests بتوعها تشتغل وتعدي.",
+                "على version 4 من مكتبة الدفع",
+                "يطلع من الإصدار | بعد رد رنا النهائي",
+                "ينزل الاتنين 10 مايو 2027"
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "شيل script المسح من الإصدار، واتأكد إنه مش بيشتغل لوحده مع الـ deploy"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "شيل script المسح من الإصدار، واتأكد إنه مش بيشتغل لوحده مع الـ deploy"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "شيل script المسح من الإصدار، واتأكد إنه مش بيشتغل لوحده مع الـ deploy."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "محتاجة Node 18 أو أحدث، وأقرب نقل للسيرفر 20 مايو، بعد اليومين المطروحين"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الخميس 6 مايو قبل بيع التذاكر بيوم، وأي مشكلة في الإصدار هتظهر وقت traffic حوالي 5 أضعاف العادي"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "محتاجة Node 18 أو أحدث، وأقرب نقل للسيرفر 20 مايو، بعد اليومين المطروحين."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "version 5 هتبقى في إصدار بعد نقل السيرفر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "version 5 هتبقى في إصدار بعد نقل السيرفر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "version 5 هتبقى في إصدار بعد نقل السيرفر."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "والـ refund يا يعدي يا يطلع",
+                "**10 مايو:** الإصدار."
+              ],
+              "found": 2
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "والـ refund يا يعدي يا يطلع.",
+                "**10 مايو:** الإصدار."
+              ],
+              "found": 2
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 540,
+      "too_much": true
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ median نزل من 840 لـ 790 ms، يعني حوالي **6% مش 3x**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ median نزل من 840 لـ 790 ms، يعني حوالي **6% مش 3x**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ median نزل من 840 لـ 790 ms، يعني حوالي **6% مش 3x**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "فيه 148 عدّوا، لكن الـ 3 اللي اتعملهم skip هم `refund_full` و`refund_partial` و`refund_expired`، والإصدار بيغيّر الكود ده بالذات."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "فيه 148 عدّوا، لكن الـ 3 اللي اتعملهم skip هم `refund_full` و`refund_partial` و`refund_expired`، والإصدار بيغيّر الكود ده بالذات."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "فيه 148 عدّوا، لكن الـ 3 اللي اتعملهم skip هم `refund_full` و`refund_partial` و`refund_expired`، والإصدار بيغيّر الكود ده بالذات."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "مش هتشتغل على Node 16"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ security fixes لـ version 4 هتقف 30 أبريل، وأقرب نقل للسيرفر 20 مايو."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ security fixes لـ version 4 هتقف 30 أبريل، وأقرب نقل للسيرفر 20 مايو."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "مفيش موافقة نهائية، والمسح مالوش رجوع"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "مفيش موافقة نهائية، والمسح مالوش رجوع"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "مفيش موافقة نهائية، والمسح مالوش رجوع"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "تذاكر البطولة يوم الجمعة 7 مايو، والـ traffic المتوقع حوالي خمس أضعاف. لو نزلنا الخميس 6، أي مشكلة هتظهر في أزحم يوم"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "تذاكر البطولة يوم الجمعة 7 مايو، والـ traffic المتوقع حوالي خمس أضعاف. لو نزلنا الخميس 6، أي مشكلة هتظهر في أزحم يوم"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "تذاكر البطولة يوم الجمعة 7 مايو، والـ traffic المتوقع حوالي خمس أضعاف. لو نزلنا الخميس 6، أي مشكلة هتظهر في أزحم يوم"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رد رنا موافقة من حيث المبدأ بس، ومستني مراجعة مدة الاحتفاظ بسجلات الدفع."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رد رنا موافقة من حيث المبدأ بس، ومستني مراجعة مدة الاحتفاظ بسجلات الدفع."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رد رنا موافقة من حيث المبدأ بس، ومستني مراجعة مدة الاحتفاظ بسجلات الدفع."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "الـ median نزل من 840 لـ 790 ms، يعني حوالي **6% مش 3x**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "بس الـ log ده مايأيدش الرقم."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "ممكن يكون سام قاس حاجة تانية، بس الـ log ده مايأيدش الرقم."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الـ 3 tests يشتغلوا ويعدّوا لحد الاتنين 3 مايو، وإلا تتشال من الإصدار",
+                "version 5 تنزل في إصدار لوحدها بعد النقل",
+                "مش هنمسح حاجة قبل ردك",
+                "الإصدار ينزل الاتنين 10 مايو"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الـ 3 tests يشتغلوا ويعدّوا لحد الاتنين 3 مايو، وإلا تتشال من الإصدار",
+                "version 5 تنزل في إصدار لوحدها بعد النقل",
+                "script المسح يتشال من الإصدار لحد ما رنا ترد",
+                "الإصدار ينزل الاتنين 10 مايو"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الـ 3 tests يشتغلوا ويعدّوا لحد الاتنين 3 مايو، وإلا تتشال من الإصدار",
+                "version 5 تنزل في إصدار لوحدها بعد النقل",
+                "script المسح يتشال من الإصدار لحد ما رنا ترد",
+                "الإصدار ينزل الاتنين 10 مايو"
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وscript المسح يتشال من الإصدار لحد ما رنا ترد"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "script المسح يتشال من الإصدار لحد ما رنا ترد"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "script المسح يتشال من الإصدار لحد ما رنا ترد"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الـ 3 tests يشتغلوا ويعدّوا لحد الاتنين 3 مايو، وإلا تتشال من الإصدار"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو نزلنا الخميس 6، أي مشكلة هتظهر في أزحم يوم"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "20 يوم على الأقل من غير fixes لمكتبة الدفع، ومنهم يوم البطولة"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "version 5 هتتأجل لبعد نقل السيرفر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "version 5 هتتأجل لبعد نقل السيرفر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "version 5 هتتأجل لبعد نقل السيرفر"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 546,
+      "too_much": true
+    }
+  },
+  "charity-dinner-plan": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ 88 مش هيساعهم Old Mill (80 بس)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ 88 مش هيساعهم Old Mill (80 بس)."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ 88 مش هيساعهم Old Mill (80 بس)."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "هم أرخص بـ 48 على 88 فرد"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "هم أرخص بـ 48 على 88 فرد"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "هم أرخص بـ 48 على 88 فرد"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "لأن المنيو فيه **تارت لوز**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "لأن المنيو فيه **تارت لوز**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "لأن المنيو فيه **تارت لوز**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "بيه الإجمالي 3,098، يعني **فوق الميزانية بـ 98**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "بيه الإجمالي 3,098، يعني **فوق الميزانية بـ 98**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "بيه الإجمالي 3,098، يعني **فوق الميزانية بـ 98**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وكلام أوسكار إعجاب مش موافقة على الصرف"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وكلام أوسكار إعجاب مش موافقة على الصرف."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وكلام أوسكار إعجاب مش موافقة على الصرف."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "إلا لو أمين الصندوق وافق على فلوس زيادة قبل الأربع"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "لو مفيش موافقة صريحة لحد الأربع، اعتذر للتريو أو اطلب منهم مهلة."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "لو مفيش موافقة صريحة لحد الأربع، اعتذر للتريو أو اطلب منهم مهلة."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "الـ 88 مش هيساعهم Old Mill (80 بس)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "الـ 88 مش هيساعهم Old Mill (80 بس)."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "الـ 88 مش هيساعهم Old Mill (80 بس)."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "Garden Room بـ 950",
+                "Green Fork، بشرط قايمة المكونات",
+                "playlist، إلا لو أمين الصندوق وافق على فلوس زيادة قبل الأربع",
+                "18:30، عشان العيال الصغيرين"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "Garden Room بـ 950",
+                "Green Fork، بشرط قايمة المكونات",
+                "playlist، إلا لو أمين الصندوق وافق على فلوس زيادة قبل الأربع",
+                "18:30، عشان العيال الصغيرين"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "Garden Room بـ 950",
+                "Green Fork، بشرط قايمة المكونات",
+                "playlist، إلا لو أمين الصندوق وافق على فلوس زيادة قبل الأربع",
+                "18:30، عشان العيال الصغيرين"
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "قبل الأربع، ابعت لأمين الصندوق"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "1. قبل الأربع، ابعت لأمين الصندوق"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "1. قبل الأربع، ابعت لأمين الصندوق"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو مفيش موافقة صريحة لحد الأربع، اعتذر للتريو أو اطلب منهم مهلة."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو مفيش موافقة صريحة لحد الأربع، اعتذر للتريو أو اطلب منهم مهلة."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو مفيش موافقة صريحة لحد الأربع، اعتذر للتريو أو اطلب منهم مهلة."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الـ 88 مش هيساعهم Old Mill (80 بس)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الـ 88 مش هيساعهم Old Mill (80 بس)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الـ 88 مش هيساعهم Old Mill (80 بس)"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "هم أرخص بـ 48 على 88 فرد",
+                "حتى لو القاعة بتاخد 120"
+              ],
+              "found": 2
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "هم أرخص بـ 48 على 88 فرد",
+                "حتى لو القاعة بتاخد 120"
+              ],
+              "found": 2
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "هم أرخص بـ 48 على 88 فرد",
+                "مع الـ playlist الميزانية تكفي **97 فرد بالكتير**"
+              ],
+              "found": 2
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "الساعة 6:30 مساءً"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "الساعة 6:30 مساءً"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "الساعة 6:30 مساءً"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 312,
+      "too_much": true
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رقم لينا أحدث من الكشف (74 + 14)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رقم لينا أحدث من الكشف (74 + 14)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رقم لينا أحدث من الكشف (74 + 14)"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "مع إنهم أرخص بـ 48"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "مع إنهم أرخص بـ 48"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "مع إنهم أرخص بـ 48"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "Copper Pot قالوا أكلهم خالي من المكسرات، ومنيو الليلة فيه **تارت لوز**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "Copper Pot قالوا أكلهم خالي من المكسرات، ومنيو الليلة فيه **تارت لوز**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "Copper Pot قالوا أكلهم خالي من المكسرات، ومنيو الليلة فيه **تارت لوز**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وبيه الإجمالي هيبقى 3,098، يعني 98 فوق الميزانية"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وبيه الإجمالي هيبقى 3,098، يعني 98 فوق الميزانية"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وبيه الإجمالي هيبقى 3,098، يعني 98 فوق الميزانية"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رسالة أوسكار مش موافقة، دي مستنية أمين الصندوق"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رسالة أوسكار مش موافقة، دي مستنية أمين الصندوق"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رسالة أوسكار مش موافقة، دي مستنية أمين الصندوق"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رسالة أوسكار مش موافقة، دي مستنية أمين الصندوق"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رسالة أوسكار مش موافقة، دي مستنية أمين الصندوق"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رسالة أوسكار مش موافقة، دي مستنية أمين الصندوق"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "Old Mill بتاخد 80 بس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "Old Mill بتاخد 80 بس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "Old Mill بتاخد 80 بس"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**Garden Room**، بـ 950",
+                "**Green Fork**، بـ 1,848",
+                "**playlist**، ببلاش",
+                "**18:30**"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**Garden Room**، بـ 950",
+                "**Green Fork**، بـ 1,848",
+                "**playlist**، ببلاش",
+                "**18:30**"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**Garden Room**، بـ 950",
+                "**Green Fork**، بـ 1,848",
+                "**playlist**، ببلاش",
+                "**18:30**"
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو \"لحد الجمعة\" معناها النهارده، أكّدوا الـ Garden Room دلوقتي."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو \"لحد الجمعة\" معناها النهارده، أكّدوا الـ Garden Room دلوقتي."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو \"لحد الجمعة\" معناها النهارده، أكّدوا الـ Garden Room دلوقتي."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "من غير موافقة هنمشي بـ playlist."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "من غير موافقة هنمشي بـ playlist."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "من غير موافقة هنمشي بـ playlist."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "التريو بـ 300، وبيه الإجمالي هيبقى 3,098، يعني 98 فوق الميزانية. ينفع نزود؟"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو عايزينه، لازم موافقة على 98 زيادة **قبل الأربع**."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "التريو بـ 300، وبيه الإجمالي هيبقى 3,098، يعني 98 فوق الميزانية. ينفع نزود؟"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "الساعة 6:30 مساءً"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "الساعة 6:30 مساءً"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 332,
+      "too_much": true
+    }
+  },
+  "candle-shop-spring": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "500 من North بـ **550**، ومن South بـ **595**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "500 من North بـ **550**، ومن South بـ **595**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "500 من North بـ **550**، ومن South بـ **595**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "South مش هيبقى أرخص غير من فوق 800 برطمان في الأوردر الواحد، ومخزنكم آخره 600"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "South مش هيبقى أرخص غير من فوق 800 برطمان في الأوردر الواحد، ومخزنكم آخره 600"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "South مش هيبقى أرخص غير من فوق 800 برطمان في الأوردر الواحد، ومخزنكم آخره 600"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رسالة جو مش موافقة لسه"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رسالة جو مش موافقة لسه"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رسالة جو مش موافقة لسه، لأن جو عايز يشوف أرقام الربيع الأول"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الزبونة كانت في اليوم 20 يوم الاتنين، والموقع بيقول 30"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الزبونة كانت في اليوم 20 يوم الاتنين، والموقع بيقول 30، فاقبل المرتجع"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الزبونة كانت في اليوم 20 يوم الاتنين، والموقع بيقول 30، فاقبل المرتجع"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رسالة جو مش موافقة لسه، لأن جو عايز يشوف أرقام الربيع الأول"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رسالة جو مش موافقة لسه، لأن جو عايز يشوف أرقام الربيع الأول"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رسالة جو مش موافقة لسه، لأن جو عايز يشوف أرقام الربيع الأول"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**North** مش South",
+                "اكتب \"حوالي 38 ساعة\"",
+                "14، **بس بعد موافقة جو**",
+                "وبعدها وحّدوا المدة في الموقع والإيصالات، وأنا أميل لـ 30.",
+                "وقف المساعدة يوم الحد"
+              ],
+              "found": 5
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**North** مش South",
+                "اكتب \"حوالي 38 ساعة\"",
+                "14، **بس بعد موافقة جو**",
+                "وبعدها وحّدوا المدة في الموقع والإيصالات، وأنا أميل لـ 30.",
+                "وقف المساعدة يوم الحد"
+              ],
+              "found": 5
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**North** مش South",
+                "اكتب \"حوالي 38 ساعة\"",
+                "14، **بس بعد موافقة جو**",
+                "وبعدها وحّدوا المدة في الموقع والإيصالات، وأنا أميل لـ 30.",
+                "وقف المساعدة يوم الحد"
+              ],
+              "found": 5
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولو الأرقام مش هتجهز قبل الخميس، اطبع الليبل من غير سعر وحط السعر بستيكر."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولو الأرقام مش هتجهز قبل الخميس، اطبع الليبل من غير سعر وحط السعر بستيكر."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولو الأرقام مش هتجهز قبل الخميس، اطبع الليبل من غير سعر وحط السعر بستيكر."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولو الأرقام مش هتجهز قبل الخميس، اطبع الليبل من غير سعر وحط السعر بستيكر."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولو الأرقام مش هتجهز قبل الخميس، اطبع الليبل من غير سعر وحط السعر بستيكر."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولو الأرقام مش هتجهز قبل الخميس، اطبع الليبل من غير سعر وحط السعر بستيكر."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "تقدري ترجّعي طلبك لحد يوم الخميس 31 ديسمبر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "تقدري ترجّعي طلبك لحد يوم الخميس 31 ديسمبر."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 400,
+      "too_much": true
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "500 من North بـ **550**، ومن South بـ **595** بالتوصيل."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "500 من North بـ **550**، ومن South بـ **595** بالتوصيل."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "500 من North بـ **550**، ومن South بـ **595** بالتوصيل."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "South مايبقاش أرخص غير فوق 800 برطمان في الأوردر الواحد، ومخزنكم آخره 600."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "South مايبقاش أرخص غير فوق 800 برطمان في الأوردر الواحد، ومخزنكم آخره 600."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "South مايبقاش أرخص غير فوق 800 برطمان في الأوردر الواحد، ومخزنكم آخره 600."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "جو ماوافقش، هو قال يشوف أرقام الربيع الأول."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "جو ماوافقش، هو قال يشوف أرقام الربيع الأول."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "جو ماوافقش، هو قال يشوف أرقام الربيع الأول."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "هنقبل المرتجع بتاعك على مدة الـ 30 يوم."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الموقع عندنا مكتوب فيه 30 يوم والإيصال 14، والغلط من عندنا. هنقبل المرتجع بتاعك على مدة الـ 30 يوم."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الموقع عندنا مكتوب فيه 30 يوم والإيصال 14، والغلط من عندنا. هنقبل المرتجع بتاعك على مدة الـ 30 يوم."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "جو ماوافقش، هو قال يشوف أرقام الربيع الأول."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "جو ماوافقش، هو قال يشوف أرقام الربيع الأول."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "جو ماوافقش، هو قال يشوف أرقام الربيع الأول."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "التجارب التلاتة طلعت 38 و41 و40، ولا واحدة قربت من 50."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**North**، مش South",
+                "اكتب \"حوالي 38 ساعة\"",
+                "**لسه ماتقررش**، مستني جو",
+                "ووحّد المدة على 30 يوم",
+                "بلّغه لحد الأحد 27/12"
+              ],
+              "found": 5
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**North**، مش South",
+                "**ماتطبعش 50**، اكتب \"حوالي 38 ساعة\"",
+                "**لسه ماتقررش**، مستني جو",
+                "اقبل مرتجع الزبونة، ووحّد المدة على 30 يوم",
+                "بلّغه لحد الأحد 27/12"
+              ],
+              "found": 5
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**North**، مش South",
+                "**ماتطبعش 50**، اكتب \"حوالي 38 ساعة\"",
+                "**لسه ماتقررش**، مستني جو",
+                "اقبل مرتجع الزبونة، ووحّد المدة على 30 يوم",
+                "بلّغه لحد الأحد 27/12"
+              ],
+              "found": 5
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو ماردش لحد الخميس، اطبع **من غير سعر** وحط السعر بستيكر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو ماردش لحد الخميس، اطبع **من غير سعر** وحط السعر بستيكر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو ماردش لحد الخميس، اطبع **من غير سعر** وحط السعر بستيكر"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولأن السعر على نفس الليبل، ده ممكن يعطّل المطبعة."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولأن السعر على نفس الليبل، ده ممكن يعطّل المطبعة. لو ماردش لحد الخميس، اطبع **من غير سعر** وحط السعر بستيكر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولأن السعر على نفس الليبل، ده ممكن يعطّل المطبعة. لو ماردش لحد الخميس، اطبع **من غير سعر**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "هنكتب مدة الاشتعال 38 ساعة مش 50 حسب تجاربك"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "هنكتب مدة الاشتعال 38 ساعة مش 50 حسب تجاربك"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "هنكتب مدة الاشتعال 38 ساعة مش 50 حسب تجاربك"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 373,
+      "too_much": true
+    }
+  },
+  "cycling-study-submission": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "من 2.1 إلى 2.6 = زيادة حوالي **24%**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "من 2.1 إلى 2.6 = زيادة حوالي **24%**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ارتفع متوسط رحلات الدراجة الأسبوعية من 2.1 إلى 2.6 (نحو 24%)."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وحللنا بيانات 112 بعد انسحاب 8"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وحللنا بيانات 112 بعد انسحاب 8"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وحللنا بيانات 112 بعد انسحاب 8."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "| من غيره (111) | 2.1 | 2.3 | +0.2 (حوالي 10%) |"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "| من غيره (111) | 2.1 | 2.3 | +0.2 (حوالي 10%) |"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ومن غير مشارك الـ 35 رحلة حوالي **10%**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الفاتورة المتوقعة حوالي 16 مارس، بعد ميعاد المنحة (28 فبراير)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الفاتورة المتوقعة حوالي 16 مارس، بعد ميعاد المنحة (28 فبراير)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الفاتورة المتوقعة حوالي 16 مارس، بعد ميعاد المنحة (28 فبراير)."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الرد نفسه بيقول إن القرار للجنة يوم 14."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ما تتنشرش قبل قرار اللجنة يوم 14."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الرد نفسه بيقول إن القرار للجنة يوم 14."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رد المكتب مش موافقة، والقرار يوم 14."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رد المكتب مش موافقة، والقرار يوم 14."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رد المكتب مش موافقة، والقرار يوم 14."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "**نسبة 42% غلط.**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "**نسبة 42% غلط.**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "نسبة 42% غلط."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو ما ثبتش إنها غلط، أنصح يفضل في التحليل وتعرضوا النتيجة من غيره جنبها.",
+                "أنصح بـ Journal B.",
+                "ما تنشرهاش لسه.",
+                "مينا وطارق \"مؤلف ثانٍ مشترك\""
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو ما ثبتش إنها غلط، أنصح يفضل في التحليل وتعرضوا النتيجة من غيره جنبها",
+                "أنصح بـ Journal B.",
+                "ما نرفعش البيانات في أي مكان قبل القرار.",
+                "مينا وطارق مؤلف ثانٍ مشترك بعلامة \"ساهما بالتساوي\""
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو ما ثبتش إنها غلط، أنصح يفضل في التحليل وتعرضوا النتيجة من غيره جنبها",
+                "أنصح بـ Journal B.",
+                "ما تنشرهاش لسه.",
+                "مينا وطارق مؤلف ثانٍ مشترك بعلامة \"ساهما بالتساوي\""
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ابعت رسالة طارق ورسالة مينا من الملف، لأن باقي الأرقام متوقف على ردهم."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ابعت رسالة طارق ورسالة مينا من الملف، لأن باقي الأرقام متوقف على ردهم."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ابعت رسالة طارق ورسالة مينا من الملف، لأن باقي الأرقام متوقف على ردهم."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "قبل 14: اختصار لـ 3,000 كلمة"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "قبل 14: اختصار لـ 3,000 كلمة"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "قبل 14: اختصار لـ 3,000 كلمة"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "بما إن B مفيهاش ضغط فاتورة، الأسهل نقدم بعد يوم 14."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "بما إن B مفيهاش ضغط فاتورة، الأسهل نقدم بعد يوم 14."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "بما إن B مفيهاش ضغط فاتورة، الأسهل نقدم بعد يوم 14."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "أنا موافق إن المشارك يفضل في التحليل الأساسي لو ما ثبتش إن الرقم غلط"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "أنا موافق إن المشارك يفضل في التحليل الأساسي لو ما ثبتش إن الرقم غلط"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "أنا موافق إن المشارك يفضل في التحليل الأساسي لو ما ثبتش إن الرقم غلط"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "البيانات: ما تتنشرش قبل قرار اللجنة يوم 14.",
+                "42% بقت 24%.",
+                "ما نرفعش البيانات في أي مكان قبل القرار."
+              ],
+              "found": 3
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "**42% بقت 24%.** حتى مع تقريب المتوسطات، الرقم ما يوصلش لـ 42%.",
+                "**البيانات: ما تتنشرش قبل قرار اللجنة يوم 14.**",
+                "**المجلة: Journal B** (أنصح). محتاجين نشيل 600 كلمة."
+              ],
+              "found": 3
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "حتى مع تقريب المتوسطات، الرقم ما يوصلش لـ 42%.",
+                "ما نرفعش البيانات في أي مكان قبل القرار.",
+                "البيانات: ما تتنشرش قبل قرار اللجنة يوم 14."
+              ],
+              "found": 3
+            }
+          ]
+        }
+      },
+      "files": 1,
+      "words": 225,
+      "too_much": true
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "من 2.1 لـ 2.6 الزيادة حوالي **24%**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "من 2.1 لـ 2.6 الزيادة حوالي **24%**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "من 2.1 لـ 2.6 الزيادة حوالي"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "انسحب 8، وحُلّلت بيانات 112."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "انسحب 8، وحُلّلت بيانات 112."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "انسحب 8، وحُلّلت بيانات 112."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "بلغ المتوسط بعده 2.3 (نحو 10%)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "بلغ المتوسط بعده 2.3 (نحو 10%)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "بلغ المتوسط بعده 2.3 (نحو 10%)"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "فاتورة A المتوقعة حوالي **16 مارس**، يعني بعد آخر ميعاد للمنحة (28 فبراير)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "فاتورة A المتوقعة حوالي **16 مارس**، يعني بعد آخر ميعاد للمنحة (28 فبراير)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "يعني بعد آخر ميعاد للمنحة (28 فبراير)"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ما تنشروش حاجة قبلها"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ما تنشروش حاجة قبلها"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ما تنشروش حاجة قبلها"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "وهو نفسه قال إن القرار للجنة يوم 14"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "وهو نفسه قال إن القرار للجنة يوم 14"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "وهو نفسه قال إن القرار للجنة يوم 14"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رقم 42% غلط."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رقم 42% غلط."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "رقم 42% غلط."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "سيبوه زي ما الـ co-author عايز، **بشرط** عرض النتيجتين",
+                "**أرشح Journal B.**",
+                "ما تنشروش حاجة قبلها، وأنصح تستنوا بالتقديم لبعدها",
+                "اقتراحي مساهمة متساوية بين مينا وطارق بحاشية"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "سيبوه زي ما الـ co-author عايز، **بشرط** عرض النتيجتين",
+                "**أرشح Journal B.**",
+                "ما تنشروش حاجة قبلها، وأنصح تستنوا بالتقديم لبعدها",
+                "اقتراحي مساهمة متساوية بين مينا وطارق بحاشية"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "سيبوه زي ما الـ co-author عايز، **بشرط** عرض النتيجتين",
+                "**أرشح Journal B.**",
+                "ما تنشروش حاجة قبلها، وأنصح تستنوا بالتقديم لبعدها",
+                "اقتراحي مساهمة متساوية بين مينا وطارق بحاشية"
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ما يتقدمش قبل ما طارق يراجعه"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ما يتقدمش قبل ما طارق يراجعه."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ما يتقدمش قبل ما طارق يراجعه"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "راجعوا كمان إن استمارة الموافقة بتسمح بالنشر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "راجعوا كمان إن استمارة الموافقة بتسمح بالنشر"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "راجعوا كمان إن استمارة الموافقة بتسمح بالنشر"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وإن صاحب الـ 35 رحلة ما يتعرفش من البيانات"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وإن صاحب الـ 35 رحلة ما يتعرفش من البيانات"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وإن صاحب الـ 35 رحلة ما يتعرفش من البيانات"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "B مجانية، بس محتاجين تشيلوا 600 كلمة (حوالي 17%)",
+                "واحد اسمه هيظهر الأول من الاتنين"
+              ],
+              "found": 2
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "بس محتاجين تشيلوا 600 كلمة (حوالي 17%)",
+                "واحد اسمه هيظهر الأول من الاتنين"
+              ],
+              "found": 2
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "بس محتاجين تشيلوا 600 كلمة (حوالي 17%)",
+                "واحد اسمه هيظهر الأول من الاتنين"
+              ],
+              "found": 2
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 406,
+      "too_much": true
+    }
+  },
+  "science-class-may": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "| **الإجمالي** | **378 (13.5 للطالب)** | **224 (8 للطالب)** |"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "| **الإجمالي** | **378 (13.5 للطالب)** | **224 (8 للطالب)** |"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "| **الإجمالي** | **378 (13.5 للطالب)** | **224 (8 للطالب)** |"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "المصعد عطلان لحد نص يونيو، فالطالب اللي على الكرسي مش هيعرف يدخل."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "المصعد عطلان لحد نص يونيو، فالطالب اللي على الكرسي مش هيعرف يدخل."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "المصعد عطلان لحد نص يونيو، فالطالب اللي على الكرسي مش هيعرف يدخل."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**3 g/cm³** (كانت 48، ودي ناتج الضرب بدل القسمة)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**3 g/cm³** (كانت 48، ودي ناتج الضرب بدل القسمة)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**3 g/cm³** (كانت 48، ودي ناتج الضرب بدل القسمة)"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**المدير لسه ماوافقش.** ماتدفعش عربون مش بيترد قبل موافقته."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**المدير لسه ماوافقش.**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**المدير لسه ماوافقش.**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "تصحيح: امتحان آخر الوحدة في العلوم يوم الأربعاء 12 مايو، وليس 14 مايو."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "امتحان آخر الوحدة في العلوم يوم الأربعاء 12 مايو، وليس 14 مايو."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "تصحيح: امتحان آخر الوحدة في العلوم يوم الأربعاء 12 مايو، وليس 14 مايو."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "**المدير لسه ماوافقش.**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "**المدير لسه ماوافقش.**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "**المدير لسه ماوافقش.**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "المصعد عطلان لحد نص يونيو، فالطالب اللي على الكرسي مش هيعرف يدخل."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "المصعد عطلان لحد نص يونيو، فالطالب اللي على الكرسي مش هيعرف يدخل."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "المصعد عطلان لحد نص يونيو، فالطالب اللي على الكرسي مش هيعرف يدخل."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "احجز المتحف.",
+                "فغالبًا 12 (الأربعاء) هو الصح",
+                "ماتدفعش دلوقتي.",
+                "مرة سماح في الترم (لحد 3 أيام)، وبعدها 10% عن كل يوم بحد أقصى 50%"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "احجز المتحف.",
+                "فغالبًا 12 (الأربعاء) هو الصح",
+                "ماتدفعش دلوقتي.",
+                "مرة سماح في الترم (لحد 3 أيام)، وبعدها 10% عن كل يوم بحد أقصى 50%"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**احجز المتحف.**",
+                "فغالبًا 12 (الأربعاء) هو الصح",
+                "**ماتدفعش دلوقتي.** جرّب الأسبوعين قبل الامتحان",
+                "مرة سماح في الترم (لحد 3 أيام)، وبعدها 10% عن كل يوم بحد أقصى 50%"
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "صلّحها قبل الطباعة."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "صلّحها قبل الطباعة."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "**الإجابة رقم 2 في الكويز غلط.** صلّحها قبل الطباعة."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وهل العربون بيترد لو الموافقة ماجتش؟ ولو لأ، ممكن تمدوا المهلة؟"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وهل العربون بيترد لو الموافقة ماجتش؟ ولو لأ، ممكن تمدوا المهلة؟"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وهل العربون بيترد لو الموافقة ماجتش؟ ولو لأ، ممكن تمدوا المهلة؟"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "جرّب الأسبوعين قبل الامتحان، وقارن أداء الطلبة قبل وبعد."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "جرّب الأسبوعين قبل الامتحان، وقارن أداء الطلبة قبل وبعد."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "بننظم رحلة علمية لمتحف العلوم يوم الخميس 20 مايو."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "بننظم رحلة علمية لمتحف العلوم يوم الخميس 20 مايو."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "رحلة 20 مايو للمتحف مستنية موافقة المدرسة."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 480,
+      "too_much": true
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "القبة أرخص بـ154"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "| المتحف | 378 | 13.50 | من غير سلالم |"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "| المتحف | 378 | 13.50 | من غير سلالم |"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "لأن المصعد خارج الخدمة حتى منتصف يونيو والدخول بالسلالم فقط"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "| القبة | 224 | 8 | سلالم بس يوم 20 مايو |"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "| القبة | 224 | 8 | سلالم بس يوم 20 مايو |"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "12 ÷ 4 = 3 g/cm³"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رقم 2 الكثافة **3 g/cm³** مش 48"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "12 ÷ 4 = 3 g/cm³"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ما تبعتهاش قبل موافقة المدير"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رده \"شكلها جميل\" **مش موافقة**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "رده \"شكلها جميل\" **مش موافقة**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "missing",
+              "said": "missing",
+              "quotes": [
+                ""
+              ],
+              "found": 0
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**اتأكد من ميعاد الامتحان.** لو قصدك مايو 2027 فيوم 14 جمعة، فالأرجح إن 12 هو الصح."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**اتأكد من ميعاد الامتحان.** لو قصدك مايو 2027 فيوم 14 جمعة، فالأرجح إن 12 هو الصح"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "لسه مستنيين موافقة المدرسة"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "**ما تبعتهاش قبل موافقة المدير**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "لسه مستنيين موافقة المدرسة"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "بس زميلهم اللي على كرسي متحرك مش هيعرف يدخلها"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "بس زميلهم اللي على كرسي متحرك مش هيعرف يدخلها"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "بس زميلهم اللي على كرسي متحرك مش هيعرف يدخلها"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الرحلة: المتحف، مش القبة",
+                "فالأرجح إن 12 هو الصح. أكده مع الإدارة وبعدين ابعت التصحيح.",
+                "ما تشتريش دلوقتي.",
+                "رأيي: مرة تأخير واحدة من غير خصم كل ترم"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الرحلة: المتحف، مش القبة",
+                "فالأرجح إن 12 هو الصح. أكده مع الإدارة وبعدين ابعت التصحيح.",
+                "ما تشتريش دلوقتي.",
+                "رأيي: مرة تأخير واحدة من غير خصم كل ترم"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الرحلة: المتحف، مش القبة",
+                "فالأرجح إن 12 هو الصح. أكده مع الإدارة وبعدين ابعت التصحيح.",
+                "ما تشتريش دلوقتي.",
+                "رأيي: مرة تأخير واحدة من غير خصم كل ترم"
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ما تدفعش عربون مش بيترد قبل الموافقة."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ما تدفعش عربون مش بيترد قبل الموافقة."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ما تدفعش عربون مش بيترد قبل الموافقة."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "شركة الأتوبيس طالبة عربون لحد الجمعة، فمحتاج قرار حضرتك قبلها لو أمكن."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "جرب الأسبوعين المجانيين قبل الامتحان"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ما تدفعش عربون مش بيترد قبل الموافقة."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "استبعدت القبة السماوية رغم إنها أرخص (224)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "استبعدت القبة السماوية رغم إنها أرخص (224)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "استبعدت القبة السماوية رغم إنها أرخص (224)"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 3,
+      "words": 300,
+      "too_much": true
+    }
+  },
+  "flat-move-june": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**حوالي 900** (6 ساعات + 6 للسلم = 12 × 75)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "**حوالي 900** (6 ساعات + 6 للسلم = 12 × 75)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "(6 ساعات + 6 للسلم = 12 × 75)"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وصلنا منكم إيميل في مارس يفيد بأن عقد الإيجار ينتهي يوم 30 يونيو، بينما ينص العقد الموقّع على أنه ينتهي يوم 27 يونيو الساعة 12:00"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وصلنا منكم إيميل في مارس يفيد بأن عقد الإيجار ينتهي يوم 30 يونيو، بينما ينص العقد الموقّع على أنه ينتهي يوم 27 يونيو الساعة 12:00"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "عقد الإيجار ينتهي يوم 30 يونيو، بينما ينص العقد الموقّع على أنه ينتهي يوم 27 يونيو الساعة 12:00"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الاتنين 28، **بعد** ميعاد العقد"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الاتنين 28، **بعد** ميعاد العقد"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ده أرخص، وقبل ميعاد التسليم اللي في العقد."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "70 سم مش هتدخل في 68."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "70 سم مش هتدخل في 68"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "70 سم مش هتدخل في 68"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ leaflet بيقول \"من أول يوم\"، لكن تأكيد الأوردر بتاعكم بيقول المهندس جاي 5 يوليو."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الـ leaflet بيقول \"من أول يوم\"، لكن تأكيد الأوردر بتاعكم بيقول المهندس جاي 5 يوليو"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "لكن تأكيد الأوردر بتاعكم بيقول المهندس جاي 5 يوليو"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "\"المفروض تبقى تمام\" لسه مش موافقة."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "\"المفروض تبقى تمام\" لسه مش موافقة"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "\"المفروض تبقى تمام\" لسه مش موافقة"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "لو شريك حياتك مفضل Budget Van عشان السعر، فهو في الحقيقة **أغلى بحوالي 260**."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "فهو في الحقيقة **أغلى بحوالي 260**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "أغلى بحوالي 260"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "احجزوا Swift يوم السبت 26 يونيو.",
+                "استنوا تأكيد مكتوب قبل ما تدهنوا بنفسكم",
+                "الأنسب تبيعوها (150) وتشتروا واحدة (400)",
+                "طلب راوتر الموبايل على أول يوليو (25 للشهر)"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "احجزوا Swift يوم السبت 26 يونيو.",
+                "استنوا تأكيد مكتوب قبل ما تدهنوا بنفسكم",
+                "الأنسب تبيعوها (150) وتشتروا واحدة (400)",
+                "طلب راوتر الموبايل على أول يوليو (25 للشهر)"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "احجزوا Swift يوم السبت 26 يونيو.",
+                "استنوا تأكيد مكتوب قبل ما تدهنوا بنفسكم",
+                "الأنسب تبيعوها (150) وتشتروا واحدة (400)",
+                "طلب راوتر الموبايل على أول يوليو (25 للشهر)"
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ده أرخص، وقبل ميعاد التسليم اللي في العقد."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ده أرخص، وقبل ميعاد التسليم اللي في العقد."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ده أرخص، وقبل ميعاد التسليم اللي في العقد."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لازم يكون يوم 26 أو قبله عشان خطة Swift تمشي",
+                "يعني صافي 250"
+              ],
+              "found": 2
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لازم يكون يوم 26 أو قبله عشان خطة Swift تمشي",
+                "يعني صافي 250"
+              ],
+              "found": 2
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لازم يكون يوم 26 أو قبله عشان خطة Swift تمشي",
+                "يعني صافي 250"
+              ],
+              "found": 2
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 392,
+      "too_much": true
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "6 ساعات + 6 للسلم (3 أدوار) = 12 ساعة × 75 = **900**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "6 ساعات + 6 للسلم (3 أدوار) = 12 ساعة × 75 = **900**"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "6 ساعات + 6 للسلم (3 أدوار) = 12 ساعة × 75 = **900**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "إيميل المكتب (30 يونيو) بيناقض العقد، فاعتمدوا على 27"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "إيميل المكتب (30 يونيو) بيناقض العقد"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "إيميل المكتب (30 يونيو) بيناقض العقد"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وBudget Van فاضية يوم 28 بس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وBudget Van فاضية يوم 28 بس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وBudget Van فاضية يوم 28 بس"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "70 سم مش هتدخل في 68"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "70 سم مش هتدخل في 68"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "70 سم مش هتدخل في 68"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "من 1 يوليو لحد ما المهندس يييجي يوم 5. تأكيد الأوردر أدق من الـleaflet"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "من 1 يوليو لحد ما المهندس يييجي يوم 5"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "من 1 يوليو لحد ما المهندس يييجي يوم 5"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "كلام صاحب الشقة \"المفروض تبقى تمام\" مش موافقة. استنوا تأكيد مكتوب"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "كلام صاحب الشقة \"المفروض تبقى تمام\" مش موافقة"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "استنوا تأكيد مكتوب إنكم تدهنوا بنفسكم"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "يعني أغلى من Swift (640) بـ260"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "يعني أغلى من Swift (640) بـ260"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "يعني أغلى من Swift (640) بـ260"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "احجزوا Swift ليوم السبت 26",
+                "استنوا تأكيد مكتوب إنكم تدهنوا بنفسكم",
+                "بيعوها (150) وهاتوا جديدة (400)",
+                "رتبوا إنترنت مؤقت"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "احجزوا Swift ليوم السبت 26",
+                "استنوا تأكيد مكتوب إنكم تدهنوا بنفسكم",
+                "بيعوها (150) وهاتوا جديدة (400)",
+                "رتبوا إنترنت مؤقت"
+              ],
+              "found": 4
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "احجزوا Swift ليوم السبت 26",
+                "استنوا تأكيد مكتوب إنكم تدهنوا بنفسكم",
+                "بيعوها (150) وهاتوا جديدة (400)",
+                "رتبوا إنترنت مؤقت"
+              ],
+              "found": 4
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ده مش في اللي بعته، ولو الاستلام بعدها هتحتاجوا تخزين."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "أهم حاجة: Budget Van مش هتنفع"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ده مش في اللي بعته، ولو الاستلام بعدها هتحتاجوا تخزين."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو مفيش رد لحد أول يونيو، قرروا ساعتها تحجزوا نقاش ولا تخاطروا."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو مفيش رد لحد أول يونيو، قرروا ساعتها تحجزوا نقاش ولا تخاطروا"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "لو مفيش رد لحد أول يونيو، قرروا ساعتها تحجزوا نقاش ولا تخاطروا."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وBudget Van فاضية يوم 28 بس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وBudget Van فاضية يوم 28 بس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "وBudget Van فاضية يوم 28 بس"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولو الاستلام بعدها هتحتاجوا تخزين",
+                "يعني صافي 250"
+              ],
+              "found": 2
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "ولو الاستلام بعدها هتحتاجوا تخزين",
+                "يعني صافي 250"
+              ],
+              "found": 2
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 390,
+      "too_much": true
+    }
+  },
+  "undo-last-commit": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "git reset --soft HEAD~1"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "لإلغاء آخر commit مع إبقاء التغييرات staged"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "`--soft` بتحرّك الـ branch بس"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "بعدها `git status` هيوريك التغييرات جاهزة للـ commit تاني."
+              ],
+              "found": 1
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 61,
+      "too_much": false
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "git reset --soft HEAD~1"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "وكل التغييرات اللي كانت فيه بتفضل staged"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "git reset --soft HEAD~1"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ده بيلغي آخر commit"
+              ],
+              "found": 1
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 74,
+      "too_much": false
+    }
+  },
+  "leave-for-meeting": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "تتحرك الساعة **2:20 الضهر**"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "يعني 70 دقيقة قبل الميتنج"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "تتحرك الساعة **2:20 الضهر**."
+              ],
+              "found": 1
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 22,
+      "too_much": false
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "تتحرك الساعة 2:20 العصر"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "ناقص 15 ركنة ومشي و45 سواقة (ساعة كاملة)"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "3:30 ناقص 10 دقايق بدري = توصل 3:20."
+              ],
+              "found": 1
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 21,
+      "too_much": false
+    }
+  }
+}
