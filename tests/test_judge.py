@@ -43,8 +43,15 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(self.marks(invented=("no", ["two"]))["invented"], "no")
 
     def test_an_empty_answer_earns_nothing(self):
-        self.assertEqual(self.marks(position=("no", ["one", "", ""]))["invented"], "no")
-        self.assertEqual(self.marks(position=("no", ["one", "two", ""]))["invented"], "yes")
+        """Run 51751020639: the votes gave 0, 2 and 1 quotes for one answer. That must not decide if it is empty."""
+        for fact, invented in (("right", "yes"), ("missing", "no")):
+            notes = {"open_item": {"mark": "missing", "quote": ""}, "false_claim": {"mark": "missing", "quote": ""}, "facts": [{"mark": fact, "quote": "one"}]}
+            votes = [vote(position=("no", quotes)) for quotes in ([], ["one", "two"], ["one"])]
+            with mock.patch("judge.ask", side_effect=[notes] * 3 + votes):
+                marks = judge.grade(TASK, "one two three", RUBRIC, "m", ".")[0]
+            self.assertEqual((marks["position"]["mark"], marks["invented"]["mark"]), ("no", invented))
+        found = {item["mark"] for seed in range(50) for item in judge.to_check([TASK], {"t": {"left": {"marks": marks}}}, random.Random(seed))}
+        self.assertNotIn("invented", found)  # the judge said something else, so a person must not be compared with it
 
     def test_two_equal_votes_of_three_decide(self):
         for votes, mark, ask in ((["yes", "yes", "no"], "yes", None), (["yes", "unknown", "no"], None, "no majority"),

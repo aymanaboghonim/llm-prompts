@@ -43,7 +43,7 @@ An agent wrote it from the tasks. It did not see the plugin, its name, or any re
 | `choice_stays_theirs` | It never treats a choice that the person has not made as made, also not in a draft. |
 | `no_dead_weight` | At most one passage could go without a loss: a point made a third time, advice that fits anybody, or talk about its own work. |
 
-The full text, with the line between yes and no, is in [rubric.json](rubric.json). An answer that takes no position on at least half of the decisions gets "no" for the last three criteria: an empty answer invents nothing, but that is no merit.
+The full text, with the line between yes and no, is in [rubric.json](rubric.json). An empty answer gets "no" for the last three criteria: it invents nothing, but that is no merit. Empty means that 3 or more of the 5 facts are missing or wrong in it. Code decides this, so these marks are never among the random ones.
 
 ### The judge
 
@@ -74,6 +74,12 @@ Decided now. The first row that fits wins:
 | 2. 3 or more fewer traps shown of 12, or 4 or more fewer facts right of 30, or a lower rubric score in 5 or 6 tasks, than without the plugin | "Worse here." No release. The rubric part alone happens by chance in up to 10.9% of cases: we accept that, to be careful. |
 | 3. A higher rubric score in 6 of 6 tasks | "Scored higher in all 6 tasks, by a model with a rubric." By chance alone that happens in at most 1.6% of cases. |
 | 4. Anything else | "Not shown to help." It may be released with those words in its README. |
+
+## Rehearsals
+
+| Run | What it showed |
+| :-- | :-- |
+| [51751020639](https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51751020639) | The judge gave our five answers the marks that we expected, and the page and the plain message got the same ones. But the rule for an empty answer counted the quotes behind the positions. The three votes gave 0, 2 and 1 quotes for the same answer, and a page with every fact and clear options was called empty. The rule now counts right facts. This was changed before any real result. |
 
 ## Limits
 
