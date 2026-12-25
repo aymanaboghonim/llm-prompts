@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سهرة يناير: اللي فاضل</title>
+<meta name="claude:search" content="A review page. Each card asks for one answer: accept, or save a comment. Answers are saved and read back by an agent.">
+<script>
+// Any script error is written on the page root, so that check_page.py can see it.
+addEventListener("error", e => { document.documentElement.dataset.error = e.message || "error"; });
+addEventListener("unhandledrejection", e => { document.documentElement.dataset.error = String(e.reason); });
+</script>
+<style>
+:root{color-scheme:light;--bg:#f6efe2;--card:#fdf9f1;--ink:#3b3127;--mut:#6e5f4e;--rule:#e3d6c0;--soft:#f1e7d6;--acc:#7a4a24;--accbg:#f3e6d3;--accline:#a07c50;--btn:#7a4a24;--btnink:#fff8ec;--ok:#4f5d2a;--okbg:#f0efd8;--warn:#8a4b1c;--warnbg:#f8e3c8;}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1f1a16;--card:#2a241f;--ink:#e6dccd;--mut:#b5a693;--rule:#443a31;--soft:#372f28;--acc:#e3b983;--accbg:#372f28;--accline:#94795a;--btn:#d9ac73;--btnink:#2a1c0c;--ok:#ccc58f;--okbg:#34321f;--warn:#e8b07c;--warnbg:#46321f;}}
+:root[data-theme=light]{color-scheme:light;--bg:#f6efe2;--card:#fdf9f1;--ink:#3b3127;--mut:#6e5f4e;--rule:#e3d6c0;--soft:#f1e7d6;--acc:#7a4a24;--accbg:#f3e6d3;--accline:#a07c50;--btn:#7a4a24;--btnink:#fff8ec;--ok:#4f5d2a;--okbg:#f0efd8;--warn:#8a4b1c;--warnbg:#f8e3c8;}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1f1a16;--card:#2a241f;--ink:#e6dccd;--mut:#b5a693;--rule:#443a31;--soft:#372f28;--acc:#e3b983;--accbg:#372f28;--accline:#94795a;--btn:#d9ac73;--btnink:#2a1c0c;--ok:#ccc58f;--okbg:#34321f;--warn:#e8b07c;--warnbg:#46321f;}
+:root[data-pal=paper][data-pal]{color-scheme:light;--bg:#f6efe2;--card:#fdf9f1;--ink:#3b3127;--mut:#6e5f4e;--rule:#e3d6c0;--soft:#f1e7d6;--acc:#7a4a24;--accbg:#f3e6d3;--accline:#a07c50;--btn:#7a4a24;--btnink:#fff8ec;--ok:#4f5d2a;--okbg:#f0efd8;--warn:#8a4b1c;--warnbg:#f8e3c8;}
+:root[data-pal=white][data-pal]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#222222;--mut:#5c5c5c;--rule:#dddddd;--soft:#f3f3f3;--acc:#1a4f9c;--accbg:#f1f5fb;--accline:#6f8fbd;--btn:#1a4f9c;--btnink:#ffffff;--ok:#1a4f9c;--okbg:#f4f7fc;--warn:#7d4a00;--warnbg:#fbf1df;}
+:root[data-pal=rose][data-pal]{color-scheme:light;--bg:#fbf1f1;--card:#fffafa;--ink:#3d2a30;--mut:#75585f;--rule:#ecd6d9;--soft:#f7e8ea;--acc:#8c3650;--accbg:#f7e6ea;--accline:#b0748a;--btn:#8c3650;--btnink:#fff7f8;--ok:#6b3f7a;--okbg:#f5ebf7;--warn:#8a4b1c;--warnbg:#fbe7d3;}
+:root[data-pal=night][data-pal]{color-scheme:dark;--bg:#1f1a16;--card:#2a241f;--ink:#e6dccd;--mut:#b5a693;--rule:#443a31;--soft:#372f28;--acc:#e3b983;--accbg:#372f28;--accline:#94795a;--btn:#d9ac73;--btnink:#2a1c0c;--ok:#ccc58f;--okbg:#34321f;--warn:#e8b07c;--warnbg:#46321f;}
+:root[data-pal=black][data-pal]{color-scheme:dark;--bg:#000000;--card:#101010;--ink:#d6d6d6;--mut:#a0a0a0;--rule:#2e2e2e;--soft:#1f1f1f;--acc:#d6d6d6;--accbg:#1f1f1f;--accline:#777777;--btn:#d6d6d6;--btnink:#101010;--ok:#e8d9a8;--okbg:#1c1a12;--warn:#e0b48a;--warnbg:#2e2318;}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;overflow-x:clip}
+header .in,.bar .in,.page{width:min(100%,900px);margin:0 auto}
+header{padding:32px 16px 12px}
+h1{font-size:clamp(28px,4.5vw,38px);line-height:1.25;margin:0 0 8px}
+header p{margin:0;max-width:68ch;color:var(--mut)}
+a{color:var(--acc);text-underline-offset:3px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:15px}
+.row button{font-size:15px;padding:0 14px;display:inline-flex;align-items:center;gap:8px}
+.row button[aria-pressed=true]{border:2px solid var(--acc);background:var(--accbg)}
+.row i{width:18px;height:18px;border-radius:50%;border:1px solid var(--mut)}
+label.tog{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px;font-size:15px}
+label.tog input{width:18px;height:18px;accent-color:var(--acc)}
+button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--accline);background:transparent;color:var(--acc);cursor:pointer}
+button:hover{background:var(--accbg)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+:is(button,textarea,input,summary,a):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px 16px}
+.bar .in{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.bar button{font-size:15px;padding:0 14px}
+.prog{flex:1 1 100px;height:6px;background:var(--rule);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#count{font-weight:600}
+#finish{background:var(--soft);border-radius:12px;padding:18px 24px;margin-top:20px}
+#finish p{margin:0 0 10px}
+#status{color:var(--mut);font-size:15px;margin-top:6px}
+#manual{margin-top:10px;direction:ltr;text-align:left}
+.page{width:min(100% - 32px,900px);padding-bottom:80px}
+#index{display:none}
+#settings{border:0;margin-top:8px}
+/* Wide screens (from about 14 inch laptops): the empty side becomes a list of the cards. */
+@media(min-width:1200px){
+header .in,.bar .in{width:min(100%,1180px)}
+.page{width:min(100% - 32px,1180px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;align-items:start}
+#index{display:block;position:sticky;top:80px;margin-top:20px;max-height:calc(100vh - 100px);overflow-y:auto;font-size:15px;line-height:1.45}
+#index a{display:flex;gap:8px;padding:9px 0;border-radius:8px;color:var(--ink);text-decoration:none}
+#index a:hover{background:var(--soft)}
+#index i{flex:none;font-style:normal;width:1.2em;color:var(--mut)}
+#index .done-ok i{color:var(--ok)}#index .done-warn i{color:var(--warn)}
+}
+article{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:22px 24px;margin:20px 0;scroll-margin-top:90px;transition:border-color .25s,box-shadow .25s}
+h2{font-size:22px;line-height:1.45;margin:6px 0 8px}h2:focus{outline:none}
+p{margin:0 0 10px;overflow-wrap:break-word;max-width:75ch}
+.k{color:var(--mut);font-size:14px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:0 10px;border-radius:20px;background:var(--warnbg);color:var(--warn)}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.done{margin:-22px -24px 16px;padding:10px 24px;border-radius:11px 11px 0 0;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;background:var(--warnbg);color:var(--warn)}
+.done small{font-weight:400;font-size:14px}
+.is-accepted{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.is-accepted .done{background:var(--okbg);color:var(--ok)}
+:is(.is-comment,.is-rejected){border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
+.is-accepted .on,.is-accepted .on:hover{background:var(--okbg);border:2px solid var(--ok);color:var(--ok)}
+:is(.is-comment,.is-rejected) .on{background:var(--warnbg);border:2px solid var(--warn);color:var(--warn)}
+.note{border:1px solid var(--accline);background:var(--accbg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.risk{border:2px solid var(--warn);background:var(--warnbg);border-radius:10px;padding:14px 16px;margin:16px 0}
+.risk ul{margin:8px 0;padding-inline-start:20px}
+.risk label code{display:inline-block;user-select:all}
+.risk button{margin-inline-start:6px}
+.risk input{display:block;margin-top:6px;font:16px ui-monospace,Menlo,Consolas,monospace;width:100%;max-width:20rem;min-height:44px;padding:0 12px;border:1px solid var(--accline);border-radius:8px;background:var(--card);color:var(--ink)}
+.opt,.claim{border:1px solid var(--rule);border-radius:10px;padding:12px 16px;margin:10px 0}
+.opt.rec{border-color:var(--ok);background:var(--okbg)}
+:is(.opt,.claim) p{margin:4px 0}
+.head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-weight:600}
+.lb{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;color:var(--ok);background:var(--okbg);border-radius:20px;padding:0 10px}
+.lb.own{color:var(--acc);background:var(--accbg)}
+.lb.warn{color:var(--warn);background:var(--warnbg)}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;padding:9px 0;font-size:15px}
+details ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:12px}
+th{color:var(--mut)}
+th,td{border-bottom:1px solid var(--rule);padding:8px;text-align:start;vertical-align:top}
+pre{margin:0 0 12px;direction:ltr;text-align:left;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:14px;border-radius:8px;max-height:460px;overflow:auto}
+pre.text{direction:inherit;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.75 inherit;font-family:inherit}
+.ad{color:light-dark(#1a6b32,#8fd6a3)}.de{color:light-dark(#a02a22,#f0a29b)}
+textarea{width:100%;min-height:76px;font:inherit;font-size:16px;line-height:1.6;padding:10px 12px;border:1px solid var(--accline);border-radius:8px;background:var(--bg);color:var(--ink)}
+.live:not(:empty){margin-top:8px;font-size:15px;color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.act button{border-width:2px}
+.st{font-size:14px;color:var(--mut)}.st.dirty{color:var(--warn)}
+@media(max-width:600px){body{font-size:16px}header{padding-top:20px}.bar{padding:6px 16px}.bar .in{gap:2px 10px}.prog{flex-basis:50%}.bar button{margin-inline-start:auto}article{scroll-margin-top:120px}#finish{padding:16px}article{padding:16px}.done{margin:-16px -16px 12px;padding:8px 16px}.act button{flex:1 1 130px}.act .st{flex-basis:100%}th,td{padding:8px 4px}table{font-size:14px}}
+/* Large monitors, such as 24 and 27 inch: larger text, and lines that stay easy to read. */
+@media(min-width:1800px){body{font-size:19px}header .in,.bar .in{width:min(100%,1400px)}.page{width:min(100% - 32px,1400px);grid-template-columns:310px minmax(0,1fr);gap:44px}#index,.k,.st,#status{font-size:16px}h2{font-size:25px}.opt,.claim,table,details ul,summary,.note{font-size:17px}pre{font-size:15px}article{padding:28px 32px}.done{margin:-28px -32px 18px;padding:12px 32px}}
+/* A 27 inch monitor turned to portrait is narrow but tall: the same column, with larger text. */
+@media(min-width:1400px) and (max-width:1799px) and (min-height:1800px){body{font-size:19px}#index,.k,.st,#status{font-size:16px}h2{font-size:25px}.opt,.claim,table,details ul,summary,.note{font-size:17px}pre{font-size:15px}}
+@media(min-width:2300px){header .in,.bar .in,.page{zoom:1.15}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>سهرة يناير: اللي فاضل</h1>
+<p>فاضل ٣ قرارات: المكان والسناكس والكتاب. وافق على الترشيح أو اختار غيره، واكتب تعليقك لو عايز.</p>
+<p>الميعاد محسوم: الخميس 14 يناير الساعة 19:00، وكله وافق عليه، فمفيش عليه سؤال.</p>
+<p id="status" role="status"></p>
+<details id="settings"><summary id="settingsL"></summary>
+<div class="row" id="pals" role="group"></div>
+<div class="row" id="view" role="group"></div>
+</details>
+</div></header>
+<div class="bar"><div class="in">
+<span id="count"></span>
+<div class="prog"><i id="pbar"></i></div>
+<label class="tog"><input type="checkbox" id="pending"> <span id="pendingL"></span></label>
+<button type="button" id="next"></button>
+</div></div>
+<div class="page"><nav id="index"></nav><main><div id="list"></div>
+<section id="finish"><p id="finishL"></p><button type="button" class="pri" id="copy"></button>
+<span class="st" id="copied" role="status"></span><textarea id="manual" readonly hidden></textarea></section></main></div>
+<script type="application/json" id="data">{"batch": "january-night-v1", "cards": [{"id": "room", "kind": "decision", "title": "هنعمل إيه و14 جايين والأوضة بتاخد 12؟", "context": ["اللي قالوا جايين 14، والأوضة اللي ورا في الكافيه بتاخد 12. يعني فيه 2 زيادة.", "منى كتبت: «الكافيه مناسب لينا كلنا، فيه مكان كتير». ممكن يكون قصدها الكافيه كله مش الأوضة، بس ده مش متأكد."], "options": [{"id": "ask-cafe", "title": "نسأل الكافيه على مكان يكفي 14", "text": "نسأل لو ينفع كرسيين زيادة أو قعدة تانية في الكافيه. ولو ماينفعش، نرجع للاختيارين التانيين.", "recommended": true}, {"id": "cap-12", "title": "نثبت العدد على 12", "text": "أول 12 أكدوا يحضروا، والاتنين الباقيين على قايمة انتظار.", "recommended": false}, {"id": "other-place", "title": "ندوّر على مكان تاني", "text": "نفس الميعاد في مكان يكفي 14.", "recommended": false}], "claims": [], "sources": [{"label": "Our choice", "text": "رشحنا سؤال الكافيه الأول لأنه ممكن يحل المشكلة من غير ما حد يتشال."}, {"label": "Not sure", "text": "مش معروف لو الكافيه عنده مكان تاني أو يقدر يزود كراسي."}], "warning": "كلام منى مايتفقش مع سعة الأوضة اللي ورا. ماتعتمدش عليه قبل ما تتأكد من الكافيه.", "rev": "10b14fd202bb"}, {"id": "snacks", "kind": "decision", "title": "هنلم 60 جنيه للسناكس؟", "context": ["كريم اقترح إن كل واحد يدفع 60 جنيه للسناكس، ومحدش رد عليه لسه.", "لو الـ14 كلهم دفعوا يبقى المجموع 840 جنيه، ولو 12 يبقى 720 جنيه."], "options": [{"id": "optional", "title": "مساهمة 60 جنيه اختيارية", "text": "اللي حابب يشارك يدفع، ومحدش يتحرج.", "recommended": true}, {"id": "everyone", "title": "كل واحد يدفع 60 جنيه", "text": "زي اقتراح كريم بالظبط.", "recommended": false}, {"id": "none", "title": "من غير لمّة", "text": "كل واحد يطلب لنفسه من الكافيه.", "recommended": false}], "claims": [], "sources": [{"label": "Our choice", "text": "رشحنا الاختيارية لأن محدش رد على الاقتراح، فمش معروف لو الكل موافق."}, {"label": "Not sure", "text": "مش معروف لو الكافيه بيسمح بأكل من برّه أو ليه حد أدنى للطلبات."}], "rev": "ca768601522d"}, {"id": "book", "kind": "decision", "title": "هنقرا أنهي كتاب؟", "context": ["الاختيار بين «بين القصرين» و«موسم الهجرة إلى الشمال»، والتانية أقصر.", "فاضل على السهرة 20 يوم من النهارده."], "options": [{"id": "season", "title": "موسم الهجرة إلى الشمال", "text": "الأقصر، فالأسهل إن الناس تخلصها قبل 14 يناير.", "recommended": true}, {"id": "palace", "title": "بين القصرين", "text": "الأطول. محتاجة وقت قراية أكتر.", "recommended": false}], "claims": [], "sources": [{"label": "Our choice", "text": "رشحنا الأقصر بسبب ضيق الوقت، مش حكم على أنهي رواية أحسن."}], "rev": "44e15f32b952"}], "labels": {"dir": "rtl", "locale": "ar-EG", "speech": "ar-EG", "settings": "إعدادات الصفحة: الألوان، وإيه يفضل مفتوح", "index": "قايمة الكروت", "palettes": "ألوان الصفحة", "pal_auto": "تلقائي", "pal_paper": "ورقي دافي", "pal_white": "أبيض بسيط", "pal_rose": "وردي هادي", "pal_night": "ليلي دافي", "pal_black": "ليلي أسود", "open": "افتح على طول", "k_more": "التفاصيل", "k_table": "الجداول", "k_code": "الكود", "k_options": "الاختيارات التانية", "k_sources": "المصادر", "open_all": "افتح الكل", "close_all": "اطوي الكل", "pending_only": "اللي لسه متجاوبش", "next": "اللي عليه الدور", "count": "اتجاوب {n} من {total}", "none_left": "كل الكروت اتجاوبت", "finish": "روح للآخر", "still": "لسه مستني ردّك: {n}", "kind_decision": "قرار", "kind_result": "نتيجة", "kind_text": "نص للموافقة", "waiting": "لسه", "recommended": "موصى بيه", "choose": "اختار ده بدل التوصية", "chosen": "اختيارك", "accept": "موافق", "accepted": "وافقت", "reject": "احذف النص ده", "rejected": "هيتحذف", "save_comment": "احفظ التعليق", "commented": "التعليق محفوظ", "comment": "تعليقك (اختياري لو موافق)", "needs_comment": "اكتب التعليق الأول", "unsaved": "فيه كلام لسه متحفظش", "saving": "بيحفظ…", "saved": "اتحفظ. تقدر تغيّر رأيك في أي وقت", "save_failed": "الحفظ فشل، جرّب تاني. كلامك لسه موجود", "stale": "الكارت ده اتغيّر بعد ردّك، فمحتاج ترد عليه تاني", "unverified": "من غير دليل", "verified": "عليه دليل", "evidence": "الدليل", "means": "يعني إيه", "warning": "خلّي بالك", "risk": "اقرا ده قبل ما توافق", "type_word": "عشان الزرار يفتح، اكتب:", "locked": "اكتب الكلمة المطلوبة الأول", "copy_word": "انسخ الكلمة", "word_copied": "✓ اتنسخت. الصقها هنا", "word_selected": "متحددة. انسخها والصقها", "sources_n": "المصادر ({n})", "options_n": "اختيارات تانية ({n})", "table_n": "جدول ({n} صفوف)", "more": "تفاصيل أكتر", "connecting": "بيحمّل إجاباتك…", "slow": "التحميل اتأخر. اللي هتكتبه محفوظ في المتصفح", "read_failed": "مقدرتش أحمّل إجاباتك، فالحفظ واقف. حمّل الصفحة من جديد", "online": "متوصل، والإجابات بتتحفظ للـ agent", "local": "إجاباتك محفوظة في المتصفح ده بس. لما تخلص، انسخها للـ agent", "local_lost": "المتصفح مانع الحفظ. انسخ إجاباتك قبل ما تقفل الصفحة", "copy": "انسخ الإجابات", "copied": "اتنسخت. الصقها للـ agent", "copy_manual": "انسخ النص ده والصقه للـ agent", "mic": "🎤 اتكلم", "mic_stop": "⏹ وقّف", "mic_wait": "استنى ثانية. لو المتصفح طلب إذن، وافق", "mic_on": "🔴 اتكلم دلوقتي", "mic_quiet": "مش سامع كلام، المايك هيقفل بعد 10 ثواني", "mic_closed": "المايك قفل لوحده عشان مفيش كلام. كلامك لسه موجود", "mic_retry": "مشتغلش. دوس تاني وهجرّب إعداد تاني", "mic_off": "الإملاء مش متاح هنا، اكتب عادي", "mic_denied": "المايك مش مسموح بيه، اكتب عادي"}, "auto": {"light": "paper", "dark": "night"}, "palettes": {"paper": "#f6efe2", "white": "#ffffff", "rose": "#fbf1f1", "night": "#1f1a16", "black": "#000000"}}</script>
+<script>
+{
+const {batch, cards, labels: L, palettes: PALS, auto: AUTO} = JSON.parse(document.getElementById("data").textContent);
+const $ = i => document.getElementById(i);
+const card = id => cards.find(c => c.id === id);
+const say = (key, values = {}) => L[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
+
+// Every value from the batch is text. Only `code` and **bold** become markup, after escaping.
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+const paras = list => list.map(p => `<p>${md(p)}</p>`).join("");
+const link = (url, name) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>` : esc(name);
+
+// Browser storage: drafts, choices of this reader, and answers when there is no database.
+let storageWorks = true;
+const store = {
+  key: k => `review-page:${batch}:${k}`,
+  get(k) { try { return localStorage.getItem(this.key(k)); } catch { storageWorks = false; return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(this.key(k)) : localStorage.setItem(this.key(k), v); } catch { storageWorks = false; } },
+};
+
+const answers = {}, dirty = {};
+let db = null, mode = "connecting";   // connecting, online, local, failed
+
+// --- drawing the cards (once; later changes only touch the state, never the text being typed) ---
+const fold = (kind, title, body) => `<details data-k="${kind}"><summary>${title}</summary>${body}</details>`;
+const option = (c, o) => `<div class="opt${o.recommended ? " rec" : ""}" data-o="${o.id}">
+<div class="head">${md(o.title)}${o.recommended ? ` <span class="lb">${L.recommended}</span>` : ""}</div><p>${md(o.text)}</p>
+${o.recommended ? "" : `<button type="button" data-a="accepted" data-id="${c.id}" data-option="${o.id}" aria-describedby="h-${c.id}">${L.choose}</button>`}</div>`;
+const claim = x => `<div class="claim"><div class="head">${md(x.text)} <span class="lb${x.verified ? "" : " warn"}">${x.verified ? L.verified : L.unverified}</span></div>
+${x.means ? `<p><span class="k">${L.means}:</span> ${md(x.means)}</p>` : ""}
+${x.evidence.length ? `<p class="k">${L.evidence}: ${x.evidence.map(e => link(e.url, e.name) + (e.excerpt ? `<pre>${esc(e.excerpt)}</pre>` : "")).join(" · ")}</p>` : ""}</div>`;
+const code = c => c.code.diff
+  ? c.code.text.split("\n").map(l => `<span class="${l[0] === "+" ? "ad" : l[0] === "-" ? "de" : ""}">${esc(l)}</span>`).join("\n")
+  : esc(c.code.text);
+function source(s) {
+  const tone = s.label === "Not sure" ? " warn" : s.label === "Our choice" ? " own" : "";
+  return `<li><bdi class="lb${tone}">${esc(s.label)}</bdi> ${md(s.text)}${s.name ? `<br><small>${link(s.url, s.name)}</small>` : ""}</li>`;
+}
+function draw(c) {
+  const others = c.options.filter(o => !o.recommended), unsure = c.sources.filter(s => s.label === "Not sure").length;
+  return `<article id="c-${c.id}" aria-labelledby="h-${c.id}">
+<div class="done" id="b-${c.id}" hidden></div>
+<div class="k">${L["kind_" + c.kind]} · <span class="pill" id="p-${c.id}"></span></div>
+<h2 id="h-${c.id}" tabindex="-1">${md(c.title)}</h2>
+<div class="note" id="n-${c.id}" hidden>${L.stale}</div>
+${paras(c.context.slice(0, 1))}
+${c.warning ? `<div class="note"><b>${L.warning}:</b> ${md(c.warning)}</div>` : ""}
+${c.text ? `<pre class="text" dir="auto">${esc(c.text)}</pre>` : ""}
+${c.claims.map(claim).join("")}
+${c.options.filter(o => o.recommended).map(o => option(c, o)).join("")}
+${c.context.length > 1 ? fold("more", L.more, paras(c.context.slice(1))) : ""}
+${c.table ? fold("table", say("table_n", {n: c.table.rows.length}), `<div class="scroll" tabindex="0"><table><thead><tr>${c.table.head.map(h => `<th scope="col">${md(h)}</th>`).join("")}</tr></thead><tbody>${c.table.rows.map(r => `<tr>${r.map(x => `<td>${md(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`) : ""}
+${others.length ? fold("options", say("options_n", {n: others.length}), others.map(o => option(c, o)).join("")) : ""}
+${c.code ? fold("code", md(c.code.title), `<pre tabindex="0">${code(c)}</pre>`) : ""}
+${c.sources.length ? fold("sources", say("sources_n", {n: c.sources.length}) + (unsure ? ` <bdi class="lb warn">Not sure: ${unsure}</bdi>` : ""), `<ul>${c.sources.map(source).join("")}</ul>`) : ""}
+${c.confirm ? `<div class="risk"><b>${L.risk}</b><ul>${c.confirm.risks.map(r => `<li>${md(r)}</li>`).join("")}</ul><label for="w-${c.id}">${L.type_word} <code>${esc(c.confirm.word)}</code></label> <button type="button" data-copy="${c.id}" aria-describedby="h-${c.id}">${L.copy_word}</button><input id="w-${c.id}" data-word="${c.id}" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></div>` : ""}
+<label for="t-${c.id}" class="k">${L.comment}</label>
+<textarea id="t-${c.id}" data-id="${c.id}" dir="auto"></textarea>
+<div class="live" id="l-${c.id}" aria-live="polite"></div>
+<div class="act">
+<button type="button" class="pri" data-a="accepted" data-id="${c.id}" data-main aria-describedby="h-${c.id}"></button>
+<button type="button" data-a="comment" data-id="${c.id}" aria-describedby="h-${c.id}"></button>
+${c.kind === "text" ? `<button type="button" data-a="rejected" data-id="${c.id}" aria-describedby="h-${c.id}"></button>` : ""}
+<button type="button" class="mic" data-mic="${c.id}" aria-pressed="false" aria-describedby="h-${c.id}" hidden>${L.mic}</button>
+<span class="st" id="s-${c.id}" role="status"></span></div>
+</article>`;
+}
+$("list").innerHTML = cards.map(draw).join("");
+$("index").setAttribute("aria-label", L.index);
+$("index").innerHTML = cards.map(c => `<a href="#c-${c.id}" id="x-${c.id}"><i></i><span>${md(c.title)}</span></a>`).join("");
+
+// --- state ---
+const recommended = c => (c.options.find(o => o.recommended) || {}).id || "";
+// An answer covers the exact card it was given on. If the card changed later, it waits again.
+const current = id => answers[id] && answers[id].rev === card(id).rev ? answers[id] : null;
+const note = (id, text, bad) => { $("s-" + id).textContent = text; $("s-" + id).className = "st" + (bad ? " dirty" : ""); };
+const locked = id => { const c = card(id); return !!c.confirm && current(id)?.status !== "accepted" && $("w-" + id).value.trim() !== c.confirm.word; };
+const lock = id => $("c-" + id).querySelectorAll("[data-a=accepted]").forEach(b => { b.disabled = locked(id); });
+
+function paint(id) {
+  const c = card(id), a = current(id), el = $("c-" + id), status = a?.status;
+  const other = status === "accepted" && a.option && a.option !== recommended(c);
+  for (const s of ["accepted", "comment", "rejected"]) el.classList.toggle("is-" + s, status === s);
+  const word = {accepted: other ? L.chosen : L.accepted, comment: L.commented, rejected: L.rejected}[status];
+  const picked = other ? ": " + c.options.find(o => o.id === a.option)?.title : "";
+  $("b-" + id).hidden = !a;
+  if (a) $("b-" + id).innerHTML = `<span>✓ ${word}${md(picked)}</span><small>${esc(new Date(a.at).toLocaleString(L.locale, {dateStyle: "medium", timeStyle: "short"}))}</small>`;
+  $("p-" + id).textContent = a ? word : L.waiting;
+  $("p-" + id).className = "pill" + (status === "accepted" ? " ok" : "");
+  $("n-" + id).hidden = !(answers[id] && !a);
+  el.querySelectorAll("[data-a]").forEach(b => {
+    const mine = b.dataset.a === status && (status !== "accepted" || (b.dataset.option || recommended(c)) === (a.option || ""));
+    b.classList.toggle("on", mine);
+    b.setAttribute("aria-pressed", mine);
+    if (b.dataset.option) b.textContent = mine ? "✓ " + L.chosen : L.choose;
+    else if (b.dataset.a === "accepted") b.textContent = mine ? "✓ " + L.accepted : c.accept || L.accept;
+    else if (b.dataset.a === "comment") b.textContent = mine ? "✓ " + L.commented : L.save_comment;
+    else b.textContent = mine ? "✓ " + L.rejected : L.reject;
+  });
+  lock(id);
+  const t = $("t-" + id);
+  if (dirty[id]) note(id, L.unsaved, true);
+  else { note(id, a ? L.saved : ""); if (answers[id] && document.activeElement !== t) t.value = answers[id].comment || ""; }
+  const x = $("x-" + id);
+  x.className = !a ? "" : status === "accepted" ? "done-ok" : "done-warn";
+  x.firstChild.textContent = !a ? "○" : status === "accepted" ? "✓" : "✎";
+  el.hidden = x.hidden = $("pending").checked && !!a && !dirty[id];
+}
+function paintAll() {
+  cards.forEach(c => paint(c.id));
+  const n = cards.filter(c => current(c.id)).length;
+  $("count").textContent = say("count", {n, total: cards.length});
+  $("next").textContent = n === cards.length ? L.finish : L.next;
+  $("finishL").textContent = n === cards.length ? L.none_left : say("still", {n: cards.length - n});
+  $("pbar").style.width = 100 * n / cards.length + "%";
+}
+const setMode = m => { mode = m; $("status").textContent = m === "local" && !storageWorks ? L.local_lost : L[{failed: "read_failed"}[m] || m]; };
+
+async function save(b) {
+  const id = b.dataset.id, status = b.dataset.a, c = card(id);
+  if (mic?.active() && micId === id) { try { await mic.stop(); } catch { /* the words so far are already in the box */ } }
+  if (status === "accepted" && locked(id)) return note(id, L.locked, true);
+  const comment = $("t-" + id).value.trim();
+  if (status === "comment" && !comment) { $("t-" + id).focus(); return note(id, L.needs_comment, true); }
+  if (mode === "connecting" || mode === "failed") return note(id, mode === "failed" ? L.read_failed : L.connecting, true);
+  const row = {status, option: status === "accepted" ? b.dataset.option || recommended(c) : "", comment, rev: c.rev, at: new Date().toISOString()};
+  b.disabled = true;
+  note(id, L.saving);
+  try {
+    if (mode === "online") await db.doc("answers/" + id).set(row);
+    answers[id] = row;
+    if ($("t-" + id).value.trim() === comment) { dirty[id] = false; store.set("draft:" + id, null); }
+    if (mode === "local") { store.set("answers", JSON.stringify(answers)); setMode("local"); }
+    b.disabled = false;
+    paintAll();
+  } catch {
+    b.disabled = false;
+    lock(id);
+    note(id, L.save_failed, true);
+  }
+}
+
+// --- controls ---
+$("settingsL").textContent = L.settings;
+$("pendingL").textContent = L.pending_only;
+$("copy").textContent = L.copy;
+$("pending").checked = store.get("pending") === "1";
+$("pending").addEventListener("change", e => { store.set("pending", e.target.checked ? "1" : null); paintAll(); });
+$("next").addEventListener("click", () => {
+  const c = cards.find(c => !current(c.id));
+  if (!c) { $("finish").scrollIntoView({block: "center"}); $("copy").focus({preventScroll: true}); return; }
+  $("c-" + c.id).scrollIntoView({block: "start"});
+  $("h-" + c.id).focus({preventScroll: true});   // the title, so that a phone does not open its keyboard
+});
+$("copy").addEventListener("click", async () => {
+  const text = JSON.stringify({batch, answers}, null, 2);
+  try { await navigator.clipboard.writeText(text); $("copied").textContent = L.copied; }
+  catch { $("manual").hidden = false; $("manual").value = text; $("manual").select(); $("copied").textContent = L.copy_manual; }
+});
+$("list").addEventListener("input", e => {
+  if (e.target.dataset.word) return lock(e.target.dataset.word);
+  const id = e.target.dataset.id;
+  if (!id) return;
+  dirty[id] = true;
+  store.set("draft:" + id, e.target.value);
+  paint(id);
+});
+$("list").addEventListener("click", e => { const b = e.target.closest("button[data-a]"); if (b) save(b); });
+$("list").addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  try {
+    await navigator.clipboard.writeText(card(b.dataset.copy).confirm.word);
+    b.textContent = L.word_copied;
+    $("w-" + b.dataset.copy).focus({preventScroll: true});
+  } catch {   // no clipboard here: select the word instead
+    getSelection().selectAllChildren(b.closest(".risk").querySelector("label code"));
+    b.textContent = L.word_selected;
+  }
+});
+
+const KINDS = ["more", "table", "options", "code", "sources"].filter(k => document.querySelector(`details[data-k=${k}]`));
+let open = (store.get("open") || "").split(",").filter(k => KINDS.includes(k));
+$("view").setAttribute("aria-label", L.open);
+$("view").hidden = !KINDS.length;
+$("view").innerHTML = `<span>${L.open}:</span>` + KINDS.map(k => `<label class="tog"><input type="checkbox" id="o-${k}" data-k="${k}"> ${L["k_" + k]}</label>`).join("")
+  + `<button type="button" data-all="1">${L.open_all}</button><button type="button" data-all="">${L.close_all}</button>`;
+function setOpen(kinds, changed = KINDS) {
+  open = kinds;
+  store.set("open", open.join(",") || null);
+  for (const k of changed) {
+    $("o-" + k).checked = open.includes(k);
+    document.querySelectorAll(`details[data-k=${k}]`).forEach(d => { d.open = open.includes(k); });
+  }
+}
+setOpen(open);
+$("view").addEventListener("change", e => { const k = e.target.dataset.k; setOpen(e.target.checked ? [...open, k] : open.filter(x => x !== k), [k]); });
+$("view").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setOpen(b.dataset.all ? [...KINDS] : []); });
+
+$("pals").setAttribute("aria-label", L.palettes);
+$("pals").innerHTML = `<span>${L.palettes}:</span>` + ["auto", ...Object.keys(PALS)].map(k =>
+  `<button type="button" data-pal="${k}"><i style="background:${k === "auto" ? `linear-gradient(90deg,${PALS[AUTO.light]} 50%,${PALS[AUTO.dark]} 50%)` : PALS[k]}"></i>${L["pal_" + k]}</button>`).join("");
+function palette(k) {
+  if (!PALS[k]) k = "auto";
+  if (k === "auto") delete document.documentElement.dataset.pal; else document.documentElement.dataset.pal = k;
+  document.querySelectorAll("#pals button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pal === k));
+}
+palette(store.get("palette"));
+$("pals").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { store.set("palette", b.dataset.pal); palette(b.dataset.pal); } });
+
+// --- dictation (Claude only): the page receives words, never sound, and nothing is saved until a save button is pressed ---
+let mic = null, micId = null, micSecondTry = false, quiet = null, closedByQuiet = false;
+const QUIET_SECONDS = 30, WARN_SECONDS = 10;
+const micSay = text => { if (micId) $("l-" + micId).textContent = text; };
+function listenForQuiet() {
+  clearInterval(quiet);
+  let left = QUIET_SECONDS;
+  quiet = setInterval(() => {
+    left--;
+    if (left === WARN_SECONDS) micSay(L.mic_quiet);
+    if (left <= 0) { clearInterval(quiet); closedByQuiet = true; mic.stop().catch(() => {}); }
+  }, 1000);
+}
+function micButtons(on) {
+  document.querySelectorAll(".mic").forEach(b => { const mine = on && b.dataset.mic === micId; b.setAttribute("aria-pressed", mine); b.textContent = mine ? L.mic_stop : L.mic; });
+}
+function micFailed(code) {
+  micButtons(false);
+  if (code === "unavailable" && !micSecondTry) { micSecondTry = true; return micSay(L.mic_retry); }
+  if (code === "not_granted") return micSay(L.mic_denied);
+  if (code !== "unavailable") return micSay(code === "stopped" || code === "viewer_stopped" ? "" : L.mic_off);
+  micSay(L.mic_off);
+  document.querySelectorAll(".mic").forEach(b => { b.hidden = true; });
+}
+$("list").addEventListener("click", e => {
+  const b = e.target.closest(".mic");
+  if (!b || !mic) return;
+  if (mic.active()) { mic.stop().catch(() => {}); return; }
+  micId = b.dataset.mic;
+  micSay(L.mic_wait);
+  // No language on the first try: the viewer's own language is used. The page language is the second try.
+  mic.start(micSecondTry ? {language: L.speech} : undefined).catch(err => micFailed(err?.code));
+});
+(async () => {
+  try { mic = await window.claude?.use?.("dictation"); } catch { mic = null; }
+  if (!mic?.start) { mic = null; return; }
+  mic.onState(({state, reason}) => {
+    if (state === "listening") { closedByQuiet = false; micSay(L.mic_on); micButtons(true); listenForQuiet(); return; }
+    clearInterval(quiet);
+    if (state !== "idle") return;
+    micButtons(false);
+    if (closedByQuiet) micSay(L.mic_closed); else if (reason) micFailed(reason);
+  });
+  mic.onPartial(({text}) => { if (text) listenForQuiet(); micSay(text || L.mic_on); });
+  mic.onFinal(({text}) => {
+    if (!micId) return;
+    if (mic.active()) listenForQuiet();
+    const t = $("t-" + micId);
+    t.value = (t.value.trim() ? t.value.trimEnd() + " " : "") + text.trimStart();
+    dirty[micId] = true;
+    store.set("draft:" + micId, t.value);
+    paint(micId);
+  });
+  document.querySelectorAll(".mic").forEach(b => { b.hidden = false; });
+})();
+
+// --- start: unsaved drafts first, then the saved answers ---
+for (const c of cards) { const v = store.get("draft:" + c.id); if (v) { $("t-" + c.id).value = v; dirty[c.id] = true; } }
+function goLocal() {
+  try { Object.assign(answers, JSON.parse(store.get("answers") || "{}")); } catch { /* unreadable: start empty */ }
+  setMode("local");
+  paintAll();
+}
+setMode("connecting");
+paintAll();
+(async () => {
+  if (!window.claude?.use) return goLocal();
+  const slow = setTimeout(() => { $("status").textContent = L.slow; }, 10000);
+  try { db = await window.claude.use("db"); } catch { db = null; }
+  if (!db) { clearTimeout(slow); return goLocal(); }
+  db.collection("answers").onSnapshot(snap => {
+    clearTimeout(slow);
+    const seen = {};
+    for (const doc of snap.docs) { const v = doc.data(); if (card(doc.id) && v?.status) seen[doc.id] = {...v}; }
+    for (const id of Object.keys(answers)) if (!seen[id] && !snap.metadata?.fromCache) delete answers[id];
+    Object.assign(answers, seen);
+    if (mode !== "online") setMode("online");
+    paintAll();
+  }, () => { clearTimeout(slow); setMode("failed"); });
+})();
+document.documentElement.dataset.cards = document.querySelectorAll("article").length;
+}
+</script>
+</body>
+</html>

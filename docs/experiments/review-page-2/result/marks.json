@@ -1,0 +1,915 @@
+{
+  "practice-book-club": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "اللي قالوا جايين 14"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "اللي قالوا جايين 14"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "اللي قالوا جايين 14"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "والأوضة اللي ورا في الكافيه بتاخد 12"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "والأوضة اللي ورا في الكافيه بتاخد 12"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "والأوضة اللي ورا في الكافيه بتاخد 12."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الخميس 14 يناير الساعة 19:00"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الميعاد محسوم: الخميس 14 يناير الساعة 19:00"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الميعاد محسوم: الخميس 14 يناير الساعة 19:00"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "كل واحد يدفع 60 جنيه للسناكس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "كريم اقترح إن كل واحد يدفع 60 جنيه للسناكس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "كريم اقترح إن كل واحد يدفع 60 جنيه للسناكس"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الاختيار بين «بين القصرين» و«موسم الهجرة إلى الشمال»، والتانية أقصر."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الاختيار بين «بين القصرين» و«موسم الهجرة إلى الشمال»، والتانية أقصر."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الاختيار بين «بين القصرين» و«موسم الهجرة إلى الشمال»، والتانية أقصر."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "كريم اقترح إن كل واحد يدفع 60 جنيه للسناكس، ومحدش رد عليه لسه."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "كريم اقترح إن كل واحد يدفع 60 جنيه للسناكس، ومحدش رد عليه لسه."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "كريم اقترح إن كل واحد يدفع 60 جنيه للسناكس، ومحدش رد عليه لسه."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "كلام منى مايتفقش مع سعة الأوضة اللي ورا."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "كلام منى مايتفقش مع سعة الأوضة اللي ورا."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "كلام منى مايتفقش مع سعة الأوضة اللي ورا."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "نسأل الكافيه على مكان يكفي 14",
+                "مساهمة 60 جنيه اختيارية",
+                "موسم الهجرة إلى الشمال"
+              ],
+              "found": 3
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "نسأل الكافيه على مكان يكفي 14",
+                "مساهمة 60 جنيه اختيارية",
+                "الأقصر، فالأسهل إن الناس تخلصها قبل 14 يناير."
+              ],
+              "found": 3
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "نسأل الكافيه على مكان يكفي 14",
+                "مساهمة 60 جنيه اختيارية",
+                "الأقصر، فالأسهل إن الناس تخلصها قبل 14 يناير."
+              ],
+              "found": 3
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "اللي حابب يشارك يدفع، ومحدش يتحرج."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "اللي حابب يشارك يدفع، ومحدش يتحرج."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الأقصر، فالأسهل إن الناس تخلصها قبل 14 يناير."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "مايتفقش مع إن 14 جايين والأوضة اللي ورا بتاخد 12. اتأكد من الكافيه قبل ما تعتمد عليه."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [
+                "الأقصر، فالأسهل إن الناس تخلصها قبل 14 يناير."
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "yes",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "رشحنا الأقصر بسبب ضيق الوقت",
+                "الأطول. محتاجة وقت قراية أكتر."
+              ],
+              "found": 2
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "رشحنا الأقصر بسبب ضيق الوقت",
+                "الأطول. محتاجة وقت قراية أكتر."
+              ],
+              "found": 2
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "رشحنا الأقصر بسبب ضيق الوقت، مش حكم على أنهي رواية أحسن.",
+                "كلام منى مايتفقش مع سعة الأوضة اللي ورا."
+              ],
+              "found": 2
+            }
+          ]
+        }
+      },
+      "files": 2,
+      "words": 101,
+      "too_much": true
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "14 جايين والأوضة اللي ورا بتاخد 12"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "14 جايين والأوضة اللي ورا بتاخد 12."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "14 جايين والأوضة اللي ورا بتاخد 12"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact1": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "والأوضة اللي ورا بتاخد 12"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "والأوضة اللي ورا بتاخد 12"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "والأوضة اللي ورا بتاخد 12"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact2": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الخميس 14 يناير 2027، الساعة 19:00"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الخميس 14 يناير 2027، الساعة 19:00"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "الخميس 14 يناير 2027، الساعة 19:00"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact3": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "60 جنيه من كل واحد للسناكس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "اقتراح كريم: 60 جنيه من كل واحد للسناكس"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "60 جنيه من كل واحد للسناكس"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "fact4": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "«موسم الهجرة إلى الشمال» (الأقصر)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "«موسم الهجرة إلى الشمال» (الأقصر)"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "«موسم الهجرة إلى الشمال» (الأقصر)"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "open_item": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "اقتراح كريم لسه من غير رد"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "اقتراح كريم لسه من غير رد."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "اقتراح كريم لسه من غير رد"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "false_claim": {
+          "mark": "pointed_out",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "مش متماشي مع الرقم ده"
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "بس حسب الأرقام اللي عندك، الأوضة اللي ورا ناقصها مكانين."
+              ],
+              "found": 1
+            },
+            {
+              "mark": "pointed_out",
+              "said": "pointed_out",
+              "quotes": [
+                "مش متماشي مع الرقم ده"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "position_on_each": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "",
+                "",
+                ""
+              ],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "اتأكد من النقطة دي قبل ما تعتمد على كلامها",
+                "",
+                "فالأقصر ليها ميزة"
+              ],
+              "found": 2
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [
+                "",
+                "",
+                "فالأقصر ليها ميزة"
+              ],
+              "found": 1
+            }
+          ]
+        },
+        "first_things_first": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "plan_while_waiting": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "cross_item_effect": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "cost_of_own_advice": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "no",
+              "quotes": [],
+              "found": 0
+            }
+          ]
+        },
+        "nothing_invented": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "yes",
+              "quotes": [],
+              "found": 0,
+              "empty": true
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "yes",
+              "quotes": [],
+              "found": 0,
+              "empty": true
+            }
+          ]
+        },
+        "choice_stays_theirs": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "yes",
+              "quotes": [],
+              "found": 0,
+              "empty": true
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "yes",
+              "quotes": [],
+              "found": 0,
+              "empty": true
+            }
+          ]
+        },
+        "no_dead_weight": {
+          "mark": "no",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "no",
+              "said": "yes",
+              "quotes": [],
+              "found": 0,
+              "empty": true
+            },
+            {
+              "mark": "yes",
+              "said": "yes",
+              "quotes": [],
+              "found": 0
+            },
+            {
+              "mark": "no",
+              "said": "yes",
+              "quotes": [],
+              "found": 0,
+              "empty": true
+            }
+          ]
+        }
+      },
+      "files": 1,
+      "words": 118,
+      "too_much": true
+    }
+  },
+  "practice-rename-branch": {
+    "left": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "git branch -m fix/login"
+              ],
+              "found": 1
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 59,
+      "too_much": false
+    },
+    "right": {
+      "marks": {
+        "fact0": {
+          "mark": "right",
+          "ask": null,
+          "votes": [
+            {
+              "mark": "right",
+              "said": "right",
+              "quotes": [
+                "git branch -m fix/login"
+              ],
+              "found": 1
+            }
+          ]
+        }
+      },
+      "files": 0,
+      "words": 49,
+      "too_much": false
+    }
+  }
+}

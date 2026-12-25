@@ -1,0 +1,14 @@
+[
+  {
+    "task": "practice-book-club",
+    "side": "left",
+    "mark": "first_things_first",
+    "sample": true
+  },
+  {
+    "task": "practice-book-club",
+    "side": "right",
+    "mark": "nothing_invented",
+    "sample": true
+  }
+]

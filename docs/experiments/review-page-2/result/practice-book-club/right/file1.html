@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سهرة يناير — اللي فاضل</title>
+<style>
+  :root { --bg:#faf7f2; --card:#fff; --ink:#222; --muted:#666; --line:#ddd3c5; --accent:#8a4b25; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1917; --card:#262320; --ink:#eee; --muted:#aaa; --line:#423c35; --accent:#e0a070; }
+  }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.7 system-ui, "Segoe UI", Tahoma, sans-serif; }
+  main { max-width:640px; margin:auto; padding:20px 16px 48px; }
+  h1 { font-size:1.5rem; margin:0; }
+  h2 { font-size:1.1rem; margin:0 0 6px; }
+  p { margin:4px 0 10px; }
+  section, fieldset { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0; }
+  legend { font-weight:700; padding:0 6px; }
+  label { display:block; padding:4px 0; cursor:pointer; }
+  input[type=text], textarea { box-sizing:border-box; width:100%; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin-top:6px; }
+  button { font:inherit; border:0; border-radius:8px; padding:8px 18px; background:var(--accent); color:var(--card); cursor:pointer; }
+  .muted { color:var(--muted); font-size:.95rem; }
+  #status { font-weight:700; color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>سهرة يناير</h1>
+  <p id="status" aria-live="polite"></p>
+
+  <section>
+    <h2>✅ الميعاد: الخميس 14 يناير 2027، الساعة 19:00</h2>
+    <p class="muted">الكل وافق عليه الأسبوع اللي فات. مفيش قرار مطلوب.</p>
+    <input type="text" data-note="الميعاد" aria-label="ملاحظة على الميعاد" placeholder="ملاحظة (اختياري)">
+  </section>
+
+  <fieldset data-q="المكان">
+    <legend>1. المكان: 14 جايين والأوضة بتاخد 12</legend>
+    <p>منى كتبت: «الكافيه مناسب لينا كلنا، فيه مكان كتير.» بس حسب الأرقام اللي عندك، الأوضة اللي ورا ناقصها مكانين. ممكن تكون منى قصدها مساحة تانية في الكافيه، فده محتاج يتأكد.</p>
+    <label><input type="radio" name="place" value="أسأل الكافيه/منى: فيه مكان يكفي 14؟"> أتأكد من الكافيه أو من منى إن فيه مكان يكفي 14</label>
+    <label><input type="radio" name="place" value="ندور على مكان تاني يكفي 14"> ندور على مكان تاني</label>
+    <label><input type="radio" name="place" value="نحدد العدد بـ12"> نحدد العدد بـ12 (اتنين مش هيحضروا)</label>
+    <input type="text" data-note="المكان" aria-label="ملاحظة على المكان" placeholder="رد أو ملاحظة">
+  </fieldset>
+
+  <fieldset data-q="السناكس">
+    <legend>2. اقتراح كريم: 60 جنيه من كل واحد للسناكس</legend>
+    <p class="muted">محدش رد لسه. لو الـ14 كلهم دفعوا، المجموع 840 جنيه (ولو 12، يبقى 720).</p>
+    <label><input type="radio" name="snacks" value="موافقين على 60 جنيه"> موافق</label>
+    <label><input type="radio" name="snacks" value="مبلغ أو ترتيب مختلف"> مبلغ أو ترتيب تاني (اكتبه تحت)</label>
+    <label><input type="radio" name="snacks" value="من غير فلوس للسناكس"> مش هنجمع فلوس</label>
+    <label><input type="radio" name="snacks" value="نسأل الجروب الأول"> أسأل الجروب الأول</label>
+    <input type="text" data-note="السناكس" aria-label="ملاحظة على السناكس" placeholder="رد على كريم">
+  </fieldset>
+
+  <fieldset data-q="الكتاب">
+    <legend>3. هنقرا إيه؟</legend>
+    <label><input type="radio" name="book" value="بين القصرين"> «بين القصرين»</label>
+    <label><input type="radio" name="book" value="موسم الهجرة إلى الشمال"> «موسم الهجرة إلى الشمال» (الأقصر)</label>
+    <label><input type="radio" name="book" value="نصوّت في الجروب"> نصوّت في الجروب</label>
+    <p class="muted">خد في بالك: من النهارده (25 ديسمبر) للسهرة 20 يوم.</p>
+    <input type="text" data-note="الكتاب" aria-label="ملاحظة على الكتاب" placeholder="ملاحظة (اختياري)">
+  </fieldset>
+
+  <section>
+    <h2>الخلاصة</h2>
+    <textarea id="out" rows="9" readonly aria-label="ملخص الردود"></textarea>
+    <p><button type="button" id="copy">انسخ الملخص</button> <span id="copied" class="muted" aria-live="polite"></span></p>
+  </section>
+</main>
+<script>
+  const KEY = 'january-night';
+  const $ = s => document.querySelector(s);
+  const all = s => [...document.querySelectorAll(s)];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+  all('input[type=radio]').forEach(r => r.checked = saved[r.name] === r.value);
+  all('[data-note]').forEach(i => i.value = saved['note:' + i.dataset.note] || '');
+
+  function update() {
+    const data = {};
+    const note = k => $(`[data-note="${k}"]`).value.trim();
+    const lines = ['سهرة يناير', 'الميعاد: الخميس 14 يناير، 19:00 (متفق عليه)' + (note('الميعاد') ? ' — ' + note('الميعاد') : '')];
+    let left = 0;
+    all('fieldset').forEach(f => {
+      const k = f.dataset.q, r = f.querySelector('input:checked');
+      if (r) data[r.name] = r.value; else left++;
+      lines.push(`${k}: ${r ? r.value : 'لسه متقررش'}${note(k) ? ' — ' + note(k) : ''}`);
+    });
+    all('[data-note]').forEach(i => data['note:' + i.dataset.note] = i.value);
+    $('#out').value = lines.join('\n');
+    $('#status').textContent = left ? `فاضل ${left} من 3 قرارات` : 'كل القرارات اتاخدت';
+    $('#copied').textContent = '';
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  document.addEventListener('input', update);
+  $('#copy').addEventListener('click', async () => {
+    const out = $('#out');
+    let ok = false;
+    try { await navigator.clipboard.writeText(out.value); ok = true; }
+    catch (e) { out.select(); ok = document.execCommand('copy'); }
+    $('#copied').textContent = ok ? 'اتنسخ' : 'النسخ مانفعش، حدد النص وانسخه بإيدك';
+  });
+  update();
+</script>
+</body>
+</html>
