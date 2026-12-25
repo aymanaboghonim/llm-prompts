@@ -88,6 +88,8 @@ It cannot show that the tasks are too easy, that the judge is right about every 
 
 ## How it runs
 
+The steps below are the ones of this plan. The scripts now follow [experiment 2](../review-page-2/README.md), where nobody chooses. The scripts of this plan are in commit `871010d`.
+
 The owner starts [`experiment.yml`](../../../.github/workflows/experiment.yml) on `main`, first with `mode=rehearsal`, then with `mode=real` and the number of the rehearsal. [`experiment.py`](../../../scripts/experiment.py) does the rest:
 
 1. It copies the plugin, and gives Claude only the requests. If the notes of the judge appear in a run, nothing is saved.

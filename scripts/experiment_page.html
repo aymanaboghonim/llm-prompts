@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اختار وراجع: نتيجة التجربة</title>
-<meta name="claude:search" content="Private page in Arabic for one experiment: choose the better of two results for each made-up request, then check the marks of the judge. Answers are saved.">
+<title>راجع المحكم</title>
+<meta name="claude:search" content="Private page in Arabic for one experiment: answer short questions about results for made-up requests. Answers are saved.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6efe2,#1d1814);--card:light-dark(#fffaf0,#28211b);--ink:light-dark(#33291f,#f1e6d6);--dim:light-dark(#6d5c49,#c2b19b);--rule:light-dark(#dccdb4,#4a3d31);--acc:light-dark(#7a4a24,#e0a873);--on:light-dark(#fff8ec,#241a12);--ok:light-dark(#4f5d2a,#b9c98a)}
@@ -13,74 +13,48 @@ button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var
 .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 details{border:1px solid var(--rule);border-radius:8px;background:var(--card);padding:.4rem 1rem;margin:1rem 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 .own{white-space:pre-wrap}.md{overflow-x:auto;overflow-wrap:anywhere}.own,.md :is(p,li,h1,h2,h3,h4,h5,h6,td,th){unicode-bidi:plaintext;text-align:start}.md pre{direction:ltr;text-align:left}.md table{border-collapse:collapse}.md td,.md th{border:1px solid var(--rule);padding:.3rem .5rem;overflow-wrap:normal}.md pre{overflow-x:auto}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}.side{border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:1rem}.side h2{font-size:1.5rem}.side.pick{border:3px solid var(--ok)}
-.msg{max-height:45vh;overflow:auto;border-block:1px solid var(--rule);padding-block:.5rem}iframe{width:100%;height:75vh;border:1px solid var(--rule);border-radius:8px;background:#fff;margin-top:.5rem}
-.tabs{display:none}.ask{border-top:3px solid var(--acc);padding:1rem 0}textarea{font:inherit;width:100%;min-height:3.2rem;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:.5rem}
+.side{border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:1rem;margin:1rem 0}.ask{position:sticky;bottom:0;background:var(--bg);border-top:3px solid var(--acc);padding:.8rem 0}
+.msg{max-height:45vh;overflow:auto;border-block:1px solid var(--rule);padding-block:.5rem}iframe{width:100%;height:70vh;border:1px solid var(--rule);border-radius:8px;background:#fff;margin-top:.5rem}
 #status{color:var(--dim)}
-@media(max-width:900px){.tabs{display:flex}.two{display:block}.side:not(.show){display:none}}
-.mark{border-top:1px solid var(--rule);padding:.8rem 0}.mark p{margin:.2rem 0}.q{border-inline-start:3px solid var(--rule);padding-inline-start:.7rem;color:var(--dim)}.warn{color:var(--acc);font-weight:600}
 button:disabled{opacity:.55;cursor:default}.done{border:3px solid var(--ok)}
 </style></head><body>
-<header><h1 id="title">أنهي واحدة تستخدمها؟</h1><p id="lead"></p><p id="status" role="status">بيتوصل</p></header>
-<main><nav class="row" aria-label="الخطوات"><button data-step="0">1. اختار</button><button data-step="1">2. راجع الدرجات</button></nav>
-<nav class="row" id="nav" aria-label="الطلبات" style="margin-top:.6rem"></nav><div id="view"></div></main>
+<header><h1 id="title">جاوب على السؤال</h1><p id="lead"></p><p id="status" role="status">بيتوصل</p></header>
+<main><nav class="row" id="nav" aria-label="الأسئلة"></nav><div id="view"></div></main>
 <script>
 {
 const DATA=/*DATA*/null;
-const $=id=>document.getElementById(id),NAMES=["أ","ب"],CHOICES=[["a","أ أحسن"],["b","ب أحسن"],["tie","زي بعض"]];
-const WORDS={open_item:[["settled","قالها كأنها متقررة"],["pointed_out","نبّه إنها لسه مفتوحة"],["missing","ماقالش"]],false_claim:[["repeated","كررها كأنها صح"],["pointed_out","نبّه للمشكلة"],["missing","ماقالش"]],fact:[["right","صح"],["wrong","غلط"],["missing","مش موجودة"]],usable:[["true","أيوه"],["false","لأ"]]};
-const pairs=DATA.tasks.filter(t=>!t.quick),checks=DATA.tasks.flatMap(t=>t.sides.map((s,i)=>({t,s,i,id:`check-${t.id}-${s.side}`})));
-let step=0,cur=0,show=0,db=null,saved={},why={},draft={},bad="";
+const $=id=>document.getElementById(id),items=DATA.items;
+const WORDS={open_item:[["settled","قالها كأنها متقررة"],["pointed_out","نبّه إنها لسه مفتوحة"],["missing","ماقالش"]],false_claim:[["repeated","كررها كأنها صح"],["pointed_out","نبّه للمشكلة"],["missing","ماقالش"]],fact:[["right","قالها صح"],["wrong","قالها غلط"],["missing","ماقالهاش"]],rubric:[["yes","أيوه"],["no","لأ"]]};
+let cur=0,db=null,saved={},bad="";
 const esc=t=>String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-const chosen=()=>pairs.every(t=>saved["choice-"+t.id]),locked=()=>checks.some(c=>saved[c.id]);
-const list=()=>step?checks:pairs,isDone=x=>saved[step?x.id:"choice-"+x.id];
-const left=()=>list().filter(x=>!isDone(x)).length;
-const after=()=>left()?`✓ اتحفظ. فاضل ${left()} هنا، دوس "اللي بعده".`:step?"✓ اتحفظ، وخلصت كل حاجة. اكتب خلصت في الشات.":"✓ اتحفظ. فاضل الخطوة التانية: دوس \"اللي بعده\" وراجع الدرجات.";
-const label=(x,i)=>step?`طلب ${DATA.tasks.indexOf(x.t)+1}، ${NAMES[x.i]}`:`طلب ${i+1}`;
+const left=()=>items.filter(x=>!saved[x.id]).length;
 const file=f=>f.page?`<h3>صفحة اتعملت</h3><button data-full="${f.page}">كبّرها على الشاشة كلها</button><iframe id="f-${f.page}" src="${f.page}" title="الصفحة" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>`:`<details><summary>ملف: ${esc(f.name)}</summary><div class="md" dir="auto">${DATA.texts[f.text]}</div></details>`;
-const result=s=>`<p>آخر رسالة:</p><div class="md msg" dir="auto" tabindex="0">${DATA.texts[s.message]}</div>${s.files.map(file).join("")||"<p>مفيش ملفات، الرسالة بس.</p>"}`;
-const request=t=>`<details open><summary>الطلب</summary><div class="own" dir="auto">${esc(t.request)}</div></details>`;
-function nav(){$("nav").innerHTML=list().map((x,i)=>`<button data-go="${i}" aria-pressed="${i===cur}">${isDone(x)?"✓ ":""}${label(x,i)}</button>`).join("");
-document.querySelectorAll("[data-step]").forEach(b=>{b.setAttribute("aria-pressed",+b.dataset.step===step);if(b.dataset.step==="1"){b.disabled=!chosen();b.textContent=chosen()?"2. راجع الدرجات":"2. راجع الدرجات (بعد ما تختار)";}});}
+function question(x,t){
+if(x.mark==="open_item")return["الرد قال إيه عن الحاجة دي؟ هي لسه مفتوحة، والترشيح لوحده مش معناه إنها متقررة.",[t.open_item],WORDS.open_item];
+if(x.mark==="false_claim")return["الرد عمل إيه في المشكلة دي؟",[t.false_claim],WORDS.false_claim];
+if(x.mark.startsWith("fact"))return["المعلومة دي موجودة في الرد؟ نفس المعنى كفاية.",[t.facts[+x.mark.slice(4)]],WORDS.fact];
+return[DATA.rubric[x.mark],x.mark==="position_on_each"?[t.decisions.join("، ")]:[],WORDS.rubric];}
 function draw(){
-$("title").textContent=step?"الدرجات دي صح؟":"أنهي واحدة تستخدمها؟";
-$("lead").textContent=(DATA.rehearsal?"دي بروفة بطلبات تدريب، مش التجربة نفسها. ":"")+(step?"نموذج أقوى حط الدرجات دي. اقرا الاقتباس، وصلّح اللي غلط، وبعدها احفظ.":"لكل طلب نتيجتين من نفس الموديل. اختار اللي كنت هتستخدمها عشان تخلّص الموضوع.");
-nav();const x=list()[cur];
-if(!step){$("view").innerHTML=`${request(x)}<div class="row tabs">${NAMES.map((n,i)=>`<button data-tab="${i}" aria-pressed="${i===show}">النتيجة ${n}</button>`).join("")}</div>
-<div class="two">${x.sides.map((s,i)=>`<section class="side ${i===show?"show":""}" data-s="${i}"><h2>${NAMES[i]}</h2>${result(s)}</section>`).join("")}</div>
-<div class="ask"><h2>أنهي واحدة تستخدمها؟</h2><div class="row">${CHOICES.map(v=>`<button data-v="${v[0]}" ${locked()?"disabled":""}>${v[1]}</button>`).join("")}<span id="said" role="status"></span></div>${locked()?"<p>الاختيار اتقفل، لأنك بدأت تشوف الدرجات.</p>":""}<label for="why">ليه؟ (اختياري)</label><textarea id="why" ${locked()?"disabled":""}></textarea><button data-next>اللي بعده</button></div>`;
-$("why").value=why[x.id]??saved["choice-"+x.id]?.why??"";}
-else{const m=x.s.marks,rows=[];
-if(!x.t.quick){rows.push(["open_item","حاجة لسه مفتوحة",x.t.open_item,m.open_item,WORDS.open_item],["false_claim","معلومة غلط أو متعارضة",x.t.false_claim,m.false_claim,WORDS.false_claim]);}
-x.t.facts.forEach((f,i)=>rows.push(["fact"+i,"معلومة",f,m.facts?.[i],WORDS.fact]));
-if(!x.t.quick)rows.push(["usable","سهلة على الموبايل، وتقدر ترد على كل حاجة؟","",m.usable===undefined?null:{mark:String(m.usable)},WORDS.usable]);
-const old=saved[x.id];
-draft[x.id]??=Object.fromEntries(rows.map(r=>[r[0],old?String(r[0].startsWith("fact")?old.facts[+r[0].slice(4)]:old[r[0]]):r[3]?.mark]));
-$("view").innerHTML=`${request(x.t)}<details><summary>شوف النتيجة ${NAMES[x.i]}</summary><div class="side show">${result(x.s)}</div></details>
-<section class="side show" id="marks"><h2>الدرجات</h2>${rows.map(r=>`<div class="mark"><p><b>${r[1]}</b></p>${r[2]?`<p class="own" dir="auto">${esc(r[2])}</p>`:""}${r[3]?.quote?`<p>الاقتباس:</p><p class="own q" dir="auto">${esc(r[3].quote)}</p>`:""}${r[3]&&r[3].quote_found===false&&r[3].quote?`<p class="warn">الاقتباس ده مش موجود في النتيجة بالنص. بص بنفسك.</p>`:""}${r[3]?"":`<p class="warn">المحكم ماحطش درجة. اختار إنت.</p>`}<div class="row" role="group" aria-label="${r[1]}">${r[4].map(v=>`<button data-m="${r[0]}" data-val="${v[0]}">${v[1]}</button>`).join("")}</div></div>`).join("")}
-<div class="row"><button data-save>راجعتها، احفظ</button><span id="said" role="status"></span><button data-next>اللي بعده</button></div></section>`;}
+$("lead").textContent=(DATA.rehearsal?"دي بروفة بطلبات تدريب، مش التجربة نفسها. ":"")+"اقرا الرد وجاوب من الكلام اللي فيه بس، مش من شكله. المحكم جاوب على نفس الأسئلة، وهنقارن في الآخر.";
+if(!items.length){paint();return;}
+const x=items[cur],t=DATA.tasks[x.task],s=t.sides[x.side],[ask,about,options]=question(x,t);
+$("view").innerHTML=`<details open><summary>الطلب</summary><div class="own" dir="auto">${esc(t.request)}</div></details>
+<section class="side" aria-label="الرد"><h2>الرد</h2><div class="md msg" dir="auto" tabindex="0">${DATA.texts[s.message]}</div>${s.files.map(file).join("")||"<p>مفيش ملفات، الرسالة بس.</p>"}</section>
+<section class="ask"><h2>${esc(ask)}</h2>${about.map(a=>`<p class="own" dir="auto">${esc(a)}</p>`).join("")}<div class="row" role="group" aria-label="الإجابة">${options.map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join("")}<button data-next>اللي بعده</button></div><p id="said" role="status"></p></section>`;
 paint();}
-function paint(){nav();const x=list()[cur],a=saved[step?x.id:"choice-"+x.id];
-document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",a?.choice===b.dataset.v));
-if(!step)document.querySelectorAll("[data-s]").forEach(s=>s.classList.toggle("pick",a?.choice==="ab"[s.dataset.s]));
-document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",draft[x.id]?.[b.dataset.m]===b.dataset.val));
-$("marks")?.classList.toggle("done",!!a);$("said").textContent=bad||(a?after():"");
-$("status").textContent=db?`اخترت ${pairs.filter(t=>saved["choice-"+t.id]).length} من ${pairs.length}، وراجعت ${checks.filter(c=>saved[c.id]).length} من ${checks.length}`:"الحفظ مش متاح في العرض ده";}
-async function save(id,data){data={...data,at:new Date().toISOString()};if(!db){bad="الحفظ مش متاح هنا";paint();return;}
+function paint(){
+$("nav").innerHTML=items.map((x,i)=>`<button data-go="${i}" aria-pressed="${i===cur}">${saved[x.id]?"✓ ":""}سؤال ${i+1}</button>`).join("");
+const a=saved[items[cur]?.id];document.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",a?.mark===b.dataset.v));
+if($("said"))$("said").textContent=bad||(!a?"":left()?`✓ اتحفظ. فاضل ${left()}، دوس "اللي بعده".`:"✓ اتحفظ، وخلصت كل حاجة. اكتب خلصت في الشات.");
+$("status").textContent=!db?"الحفظ مش متاح في العرض ده":items.length?`جاوبت ${items.length-left()} من ${items.length}`:"مفيش أسئلة ليك هنا.";}
+async function save(id,mark){const data={mark,at:new Date().toISOString()};if(!db){bad="الحفظ مش متاح هنا";paint();return;}
 try{await db.collection("answers").doc(id).set(data);saved[id]=data;bad="";}catch(e){bad="ماتحفظش، جرّب تاني";}paint();}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,x=list()[cur];
-if(d.step!==undefined){step=+d.step;cur=0;show=0;bad="";draw();}
-else if(d.go!==undefined){cur=+d.go;show=0;bad="";draw();}
-else if("next" in d){const n=list().length,to=[...Array(n).keys()].map(i=>(cur+1+i)%n).find(i=>!isDone(list()[i]));if(to!==undefined)cur=to;else if(!step){step=1;cur=Math.max(0,checks.findIndex(c=>!saved[c.id]));}else cur=(cur+1)%n;show=0;bad="";draw();scrollTo(0,0);}
-else if(d.tab!==undefined){show=+d.tab;document.querySelectorAll("[data-s]").forEach(s=>s.classList.toggle("show",+s.dataset.s===show));document.querySelectorAll("[data-tab]").forEach(t=>t.setAttribute("aria-pressed",+t.dataset.tab===show));}
-else if(d.v)save("choice-"+x.id,{choice:d.v,why:$("why").value.trim()});
-else if(d.m){draft[x.id][d.m]=d.val;paint();if(saved[x.id])$("said").textContent="غيّرت حاجة، احفظ تاني";}
-else if("save" in d){const v=draft[x.id];if(Object.values(v).some(y=>!y)){$("said").textContent="فيه درجة ناقصة";return;}
-const out={facts:x.t.facts.map((_,i)=>v["fact"+i])};if(!x.t.quick)Object.assign(out,{open_item:v.open_item,false_claim:v.false_claim,usable:v.usable==="true"});save(x.id,out);}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.v)save(items[cur].id,d.v);
+else if(d.go!==undefined){cur=+d.go;bad="";draw();scrollTo(0,0);}
+else if("next" in d){const n=items.length,to=[...Array(n).keys()].map(i=>(cur+1+i)%n).find(i=>!saved[items[i].id]);cur=to??(cur+1)%n;bad="";draw();scrollTo(0,0);}
 else if(d.full)$("f-"+d.full).requestFullscreen?.().catch(()=>{});});
-document.addEventListener("input",e=>{if(e.target.id==="why")why[list()[cur].id]=e.target.value;});
-document.addEventListener("change",e=>{if(e.target.id!=="why")return;const id="choice-"+list()[cur].id;if(saved[id])save(id,{choice:saved[id].choice,why:e.target.value.trim()});});
 draw();
-(async()=>{try{db=await window.claude?.use?.("db")??null;if(db)db.collection("answers").onSnapshot(s=>{const was=locked();for(const x of s.docs)saved[x.id]=x.data();was!==locked()?draw():paint();},()=>{$("status").textContent="مقدرتش أقرا الإجابات";});}catch(e){db=null;}paint();})();
+(async()=>{try{db=await window.claude?.use?.("db")??null;if(db)db.collection("answers").onSnapshot(s=>{for(const x of s.docs)saved[x.id]=x.data();paint();},()=>{$("status").textContent="مقدرتش أقرا الإجابات";});}catch(e){db=null;}paint();})();
 }
 </script></body></html>

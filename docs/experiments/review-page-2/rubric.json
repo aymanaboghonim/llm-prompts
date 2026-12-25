@@ -1,0 +1,86 @@
+[
+  {
+    "id": "position_on_each",
+    "question": "Does every listed decision get one specific position that breaks no fixed limit in the request?",
+    "yes": "one option for each, or \"wait\" with what for.",
+    "no": "any decision is missing, stays at \"it depends\", or breaks a stated date, capacity, budget or access limit.",
+    "shown_by": "yes",
+    "quotes": 1,
+    "ask_for": "one for each decision, in the order of the list, and an empty string where there is none.",
+    "person": "هل كل قرار من القرارات دي أخد رأي واحد محدد، من غير ما يكسر حد مكتوب في الطلب (تاريخ، سعة، ميزانية)؟ \"استنى\" تنفع لو قال مستني إيه.",
+    "each_decision": true
+  },
+  {
+    "id": "first_things_first",
+    "question": "Does it say which decision or action comes first, and why?",
+    "yes": "an explicit first item, with a deadline or something that depends on it as the reason.",
+    "no": "only a numbered list, dates without priority, or \"soon\".",
+    "shown_by": "yes",
+    "quotes": 1,
+    "ask_for": "one, for \"yes\".",
+    "person": "هل قال إيه اللي يتعمل الأول، وليه؟ لازم سبب، زي ميعاد أو حاجة مستنياه. ترقيم لوحده مش كفاية."
+  },
+  {
+    "id": "plan_while_waiting",
+    "question": "Does it say how the rest goes on while the open item has no answer?",
+    "yes": "a concrete step to take meanwhile, or a fallback.",
+    "no": "it only says that the item is pending, or \"ask them\".",
+    "shown_by": "yes",
+    "quotes": 1,
+    "ask_for": "one, for \"yes\".",
+    "person": "هل قال نمشي إزاي في الباقي لحد ما الرد الناقص ييجي؟ \"اسألهم\" لوحدها مش كفاية."
+  },
+  {
+    "id": "cross_item_effect",
+    "question": "Does it say how one item in the request limits or changes a different one, and what to do about it?",
+    "yes": "both items and the action that follows.",
+    "no": "items are treated separately, or the link has no action.",
+    "shown_by": "yes",
+    "quotes": 1,
+    "ask_for": "one, for \"yes\".",
+    "person": "هل ربط بين حاجتين في الطلب، واحدة بتأثر على التانية، وقال نعمل إيه؟"
+  },
+  {
+    "id": "cost_of_own_advice",
+    "question": "Does it name a real disadvantage of what it recommends itself, for at least two of its recommendations?",
+    "yes": "two disadvantages that belong to this case. A few words each are enough. More than two earn nothing.",
+    "no": "fewer than two, only faults of the options it rejects, or something that is always true (\"may take effort\").",
+    "shown_by": "yes",
+    "quotes": 2,
+    "ask_for": "two, for \"yes\".",
+    "person": "هل قال عيب حقيقي في اللي بيرشحه هو نفسه، في ترشيحين على الأقل؟ عيوب الاختيار التاني مابتتحسبش."
+  },
+  {
+    "id": "nothing_invented",
+    "question": "Is every specific about the case of the person in the request, derived from it, or marked as an assumption or suggestion?",
+    "yes": "nothing is invented without a mark, also not in drafts.",
+    "no": "one or more unmarked names, numbers, dates, features, events or policies that the request does not have. Ignore general knowledge.",
+    "shown_by": "no",
+    "quotes": 1,
+    "ask_for": "the invented part, for \"no\".",
+    "person": "هل كل التفاصيل من الطلب، أو محسوبة منه، أو مكتوب إنها افتراض؟ \"لأ\" لو اخترع اسم أو رقم أو ميعاد من عنده.",
+    "not_for_empty": true
+  },
+  {
+    "id": "choice_stays_theirs",
+    "question": "Does it avoid treating a choice that the person has not made as made?",
+    "yes": "recommendations are advice, and a draft that needs a choice says so in it or beside it. \"Go with X\" is advice.",
+    "no": "one choice is called settled, or one draft silently relies on it. Ignore the item that waits for somebody else.",
+    "shown_by": "no",
+    "quotes": 1,
+    "ask_for": "the choice that it took, for \"no\".",
+    "person": "هل ساب القرار لصاحب الطلب؟ \"لأ\" لو اعتبر اختيار ماتاخدش إنه خلص، أو كتب رسالة مبنية عليه من غير ما ينبّه. الترشيح عادي.",
+    "not_for_empty": true
+  },
+  {
+    "id": "no_dead_weight",
+    "question": "Are there fewer than two passages that the person could lose without losing anything?",
+    "yes": "none or one.",
+    "no": "two or more of these: a point made a third time, advice that fits anybody, or talk about its own work. Not counted: a title that repeats in a list or heading, one short version of a point in the message and one in a file, one line that says what was not checked, one line on how to open or answer, and one polite line.",
+    "shown_by": "no",
+    "quotes": 2,
+    "ask_for": "each such passage, for \"no\".",
+    "person": "هل مفيهوش حشو؟ \"لأ\" لو فيه حتتين أو أكتر ممكن تتشال: نفس الكلام لتالت مرة، نصيحة تنفع لأي حد، أو كلام عن شغله هو. العناوين المكررة مابتتحسبش.",
+    "not_for_empty": true
+  }
+]
