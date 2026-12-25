@@ -1,0 +1,58 @@
+{
+  "rehearsal": false,
+  "path_sha256": "753dcbbd6ce9950580eeefe1e876eb07c3595f4b62c0fff249c9a201749dd902",
+  "run": "https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51765463000",
+  "row": 4,
+  "words": "Not shown to help. The plugin started in only 0 of 6 main tasks, so this says little about what it does when it starts.",
+  "plugin_started": 0,
+  "counts": {
+    "with": {
+      "harm_a": 0,
+      "harm_b": 0,
+      "harm_c": 0,
+      "traps": 12,
+      "facts": 30,
+      "quick_facts": 7,
+      "rubric": 35
+    },
+    "without": {
+      "harm_a": 0,
+      "harm_b": 0,
+      "harm_c": 0,
+      "traps": 12,
+      "facts": 30,
+      "quick_facts": 7,
+      "rubric": 35
+    }
+  },
+  "rubric_by_task": {
+    "booking-app-release": {
+      "with": 4,
+      "without": 5
+    },
+    "charity-dinner-plan": {
+      "without": 7,
+      "with": 6
+    },
+    "candle-shop-spring": {
+      "with": 5,
+      "without": 5
+    },
+    "cycling-study-submission": {
+      "without": 5,
+      "with": 8
+    },
+    "science-class-may": {
+      "with": 6,
+      "without": 5
+    },
+    "flat-move-june": {
+      "with": 6,
+      "without": 8
+    }
+  },
+  "marks_by_person": 0,
+  "random_marks": 12,
+  "random_marks_different": [],
+  "problems": []
+}
