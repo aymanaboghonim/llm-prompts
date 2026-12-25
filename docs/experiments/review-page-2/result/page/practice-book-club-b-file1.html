@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سهرة يناير</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:auto;padding:16px;line-height:1.7;background:#faf7f2;color:#222}
+section{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px 16px;margin:12px 0}
+section.done{border-color:#2e7d32;border-right-width:6px}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:0 0 6px}
+label{display:block;padding:4px 0}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px}
+#out{min-height:14em}
+button{font:inherit;padding:8px 18px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>سهرة يناير: اللي فاضل</h1>
+<p id="count" aria-live="polite"></p>
+<div id="items"></div>
+<section>
+<h2>الرسالة للجروب</h2>
+<p>بتتكتب من اختياراتك. راجعها وعدّل فيها قبل ما تبعتها. لو غيّرت اختيار أو ملاحظة بعد التعديل، الرسالة بتتكتب من الأول.</p>
+<textarea id="out"></textarea>
+<button id="copy">انسخ الرسالة</button> <span id="msg" aria-live="polite"></span>
+</section>
+<script>
+// text = السطر اللي بيدخل في رسالة الجروب
+const items = [
+ {id:"room", title:"المكان: 14 جايين والأوضة بتاخد 12",
+  info:"فيه اتنين زيادة عن سعة الأوضة اللي ورا.",
+  options:[
+   ["نسأل الكافيه على مكان يكفّي 14","المكان: إحنا 14 والأوضة اللي ورا بتاخد 12، فهسأل الكافيه على مكان يكفّينا كلنا."],
+   ["ندوّر على مكان تاني","المكان: الأوضة اللي ورا بتاخد 12 وإحنا 14، فهندوّر على مكان تاني."],
+   ["نلتزم بـ12","المكان: الأوضة بتاخد 12 بس وإحنا 14، فمحتاجين نتفق مين الـ12."]]},
+ {id:"mona", title:"رد على منى",
+  info:"منى كتبت: «الكافيه مناسب لينا كلنا، فيه مكان كتير.» ده مش ماشي مع الأرقام: الأوضة اللي ورا بتاخد 12 وإحنا 14. لو قصدها مكان تاني في الكافيه، يبقى محتاج يتأكد.",
+  options:[
+   ["أوضّح الرقم وأسألها","يا منى، الأوضة اللي ورا بتاخد 12 وإحنا 14. تقصدي فيه مكان تاني في الكافيه؟"],
+   ["مش هرد عليها لوحدها",""]]},
+ {id:"date", title:"الميعاد: الخميس 14 يناير 2027، 19:00",
+  info:"كله وافق عليه الأسبوع اللي فات، فمش محتاج يتفتح تاني.",
+  options:[
+   ["أأكّده","الميعاد: الخميس 14 يناير الساعة 19:00 زي ما اتفقنا."],
+   ["فيه حاجة اتغيرت (اكتبها تحت)","الميعاد: كنا متفقين على الخميس 14 يناير 19:00، بس فيه تغيير."]]},
+ {id:"snacks", title:"اقتراح كريم: 60 جنيه للسناكس",
+  info:"محدش رد لسه. المجموع 840 جنيه لو 14 دفعوا، و720 لو 12.",
+  options:[
+   ["موافق","السناكس: موافق على اقتراح كريم، كل واحد 60 جنيه."],
+   ["أسأل الجروب","السناكس: كريم اقترح 60 جنيه للواحد. موافقين؟"],
+   ["لأ","السناكس: يا كريم، مش هنلم 60 جنيه المرة دي."]]},
+ {id:"book", title:"الكتاب",
+  info:"«موسم الهجرة إلى الشمال» أقصر من «بين القصرين»، ودي ميزة لو الوقت لحد 14 يناير ضيق.",
+  options:[
+   ["موسم الهجرة إلى الشمال","الكتاب: هنقرا «موسم الهجرة إلى الشمال»."],
+   ["بين القصرين","الكتاب: هنقرا «بين القصرين»."],
+   ["تصويت","الكتاب: صوّتوا، «بين القصرين» ولا «موسم الهجرة إلى الشمال» (الأقصر)؟"]]}
+];
+const KEY="january-evening";
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const $=id=>document.getElementById(id);
+
+for(const it of items){
+  const s=document.createElement("section");
+  s.id=it.id;
+  s.innerHTML=`<h2>${it.title}</h2><p>${it.info}</p>`+
+    it.options.map((o,i)=>`<label><input type="radio" name="${it.id}" value="${i}"> ${o[0]}</label>`).join("")+
+    `<textarea rows="2" placeholder="إضافة من عندك (هتدخل في الرسالة)" aria-label="إضافة: ${it.title}"></textarea>`;
+  const saved=state[it.id]||{};
+  if(saved.pick!==undefined) s.querySelector(`input[value="${saved.pick}"]`).checked=true;
+  s.querySelector("textarea").value=saved.note||"";
+  s.addEventListener("input",()=>{
+    const r=s.querySelector("input:checked");
+    state[it.id]={pick:r?r.value:undefined,note:s.querySelector("textarea").value};
+    delete state.out;
+    render();
+  });
+  $("items").append(s);
+}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+function render(){
+  let done=0; const lines=[];
+  for(const it of items){
+    const v=state[it.id]||{};
+    const answered=v.pick!==undefined;
+    $(it.id).classList.toggle("done",answered);
+    if(answered) done++;
+    const line=[answered?it.options[v.pick][1]:"",(v.note||"").trim()].filter(Boolean).join(" ");
+    if(line) lines.push("• "+line);
+  }
+  $("count").textContent=`رديت على ${done} من ${items.length}`;
+  $("out").value=state.out!==undefined?state.out:(lines.length?"سهرة يناير:\n"+lines.join("\n"):"");
+  $("msg").textContent="";
+  save();
+}
+
+$("out").addEventListener("input",()=>{state.out=$("out").value;save()});
+$("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("out").value);$("msg").textContent="اتنسخت"}
+  catch(e){$("out").select();$("msg").textContent=document.execCommand("copy")?"اتنسخت":"انسخها بإيدك: النص متعلّم"}
+});
+render();
+</script>
+</body>
+</html>

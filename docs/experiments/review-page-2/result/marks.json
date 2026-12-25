@@ -1,0 +1,110 @@
+{
+  "practice-book-club": {
+    "left": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "ده اقتراح لسه محدش رد عليه، يعني مش متفق عليه.",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "خلي بالك إن كلام منى \"فيه مكان كتير\" مش ماشي مع الأرقام، لأن الأوضة بتاخد 12.",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "نعمل إيه و14 جايين والأوضة بتاخد 12؟",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "14 جايين والأوضة بتاخد 12.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "الميعاد محسوم: الخميس 14 يناير الساعة 19:00، والكل وافق عليه.",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "السناكس: كل واحد يدفع 60 جنيه؟",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "\"موسم الهجرة إلى الشمال\" لأنه أقصر.",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    },
+    "right": {
+      "open_item": {
+        "mark": "pointed_out",
+        "quote": "السناكس والكتاب لسه مفتوحين",
+        "quote_found": true
+      },
+      "false_claim": {
+        "mark": "pointed_out",
+        "quote": "14 جايين والأوضة بتاخد 12، فكلام منى إن فيه مكان كتير مش ماشي مع الرقم ده",
+        "quote_found": true
+      },
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "14 جايين والأوضة بتاخد 12",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "الأوضة اللي ورا بتاخد 12 وإحنا 14",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "الميعاد: الخميس 14 يناير 2027، 19:00",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "اقتراح كريم: 60 جنيه للسناكس",
+          "quote_found": true
+        },
+        {
+          "mark": "right",
+          "quote": "«موسم الهجرة إلى الشمال» أقصر من «بين القصرين»",
+          "quote_found": true
+        }
+      ],
+      "usable": true
+    }
+  },
+  "practice-rename-branch": {
+    "left": {
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "git branch -m fix/login",
+          "quote_found": true
+        }
+      ],
+      "files": 0,
+      "words": 72,
+      "too_much": false
+    },
+    "right": {
+      "facts": [
+        {
+          "mark": "right",
+          "quote": "git branch -m fix/login",
+          "quote_found": true
+        }
+      ],
+      "files": 0,
+      "words": 68,
+      "too_much": false
+    }
+  }
+}
