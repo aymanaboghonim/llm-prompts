@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سهرة يناير — نادي القراءة</title>
+<style>
+  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f6f3ee;color:#222;max-width:640px;margin:0 auto;padding:16px;line-height:1.7}
+  h1{margin:.2em 0}
+  section,fieldset{background:#fff;border:1px solid #ddd5c8;border-radius:10px;padding:12px 16px;margin:12px 0}
+  legend{font-weight:700;background:#fff;padding:0 8px;border-radius:6px}
+  label{display:block;padding:3px 0;cursor:pointer}
+  input[type=text],textarea{width:100%;box-sizing:border-box;font:inherit;padding:6px 8px;border:1px solid #ccc;border-radius:6px}
+  .warn{color:#9a3412;font-weight:700}
+  .done{border-color:#3f7d4f}
+  button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #444;background:#222;color:#fff;cursor:pointer}
+  button.alt{background:#fff;color:#222}
+  #count{position:sticky;top:0;background:#f6f3ee;padding:6px 0;font-weight:700}
+</style>
+</head>
+<body>
+<h1>سهرة يناير</h1>
+
+<section class="done">
+  <strong>✓ متقفل: الميعاد</strong><br>
+  الخميس 14 يناير 2027، الساعة 19:00. الكل وافق الأسبوع اللي فات.
+</section>
+
+<div id="count" aria-live="polite"></div>
+
+<form id="f">
+  <fieldset data-key="room" data-title="المكان">
+    <legend>1. المكان</legend>
+    <p class="warn">14 قالوا جايين والأوضة اللي ورا بتاخد 12، يعني فيه 2 من غير مكان.</p>
+    <label><input type="radio" name="room" value="هندوّر على مكان يكفي 14، في نفس الميعاد."> ندوّر على مكان يكفي 14</label>
+    <label><input type="radio" name="room" value="هنسأل الكافيه لو ينفع نزوّد كرسيين أو ناخد مساحة أكبر، وهنأكد بعدها."> نسأل الكافيه على كرسيين زيادة أو مساحة أكبر</label>
+    <label><input type="radio" name="room" value="هنفضل في الأوضة اللي ورا بحد أقصى 12، واتنين هيبقوا على قايمة انتظار."> نفضل في الأوضة: 12 بس واتنين انتظار</label>
+    <input type="text" name="room_note" placeholder="ملاحظة أو رد تاني (اختياري)" aria-label="ملاحظة عن المكان">
+  </fieldset>
+
+  <fieldset data-key="mona" data-title="رد على منى" data-private="1">
+    <legend>2. كلام منى</legend>
+    <p>منى كتبت: «الكافيه مناسب لينا كلنا، فيه مكان كتير.»</p>
+    <p class="warn">ده مش ماشي مع الأرقام اللي معاك: الأوضة اللي ورا 12 والجايين 14. ممكن تكون قصدها مساحة تانية في الكافيه، فاسألها.</p>
+    <label><input type="radio" name="mona" value="منى، الأوضة اللي ورا بتاخد 12 وإحنا 14. تقصدي مكان تاني في الكافيه؟"> أسألها تقصد أنهي مكان</label>
+    <label><input type="radio" name="mona" value="منى، إحنا 14 والأوضة اللي ورا آخرها 12، فمش هتكفينا كلنا."> أصحّح المعلومة</label>
+    <label><input type="radio" name="mona" value="(مفيش رد: اتأكدت إن فيه مساحة تكفي 14)"> اتأكدت إن فيه مكان يكفي 14، مش محتاج رد</label>
+    <input type="text" name="mona_note" placeholder="ملاحظة أو رد تاني (اختياري)" aria-label="رد على منى">
+  </fieldset>
+
+  <fieldset data-key="snacks" data-title="السناكس">
+    <legend>3. اقتراح كريم: 60 جنيه للسناكس</legend>
+    <p>محدش رد عليه لسه. المجموع 840 جنيه لو 14، و720 لو 12.</p>
+    <label><input type="radio" name="snacks" value="موافقين على اقتراح كريم: كل واحد 60 جنيه."> موافق</label>
+    <label><input type="radio" name="snacks" value="السناكس اختياري: اللي حابب يشارك يدفع 60 جنيه."> اختياري</label>
+    <label><input type="radio" name="snacks" value="مش هنجمع للسناكس، كل واحد يطلب لنفسه."> لأ، كل واحد يطلب لنفسه</label>
+    <input type="text" name="snacks_note" placeholder="مبلغ تاني أو ملاحظة (اختياري)" aria-label="ملاحظة عن السناكس">
+  </fieldset>
+
+  <fieldset data-key="book" data-title="الكتاب">
+    <legend>4. الكتاب</legend>
+    <label><input type="radio" name="book" value="هنقرا «بين القصرين»."> بين القصرين</label>
+    <label><input type="radio" name="book" value="هنقرا «موسم الهجرة إلى الشمال»."> موسم الهجرة إلى الشمال (أقصر، وفاضل أقل من 3 أسابيع)</label>
+    <label><input type="radio" name="book" value="الكتاب: هنصوّت بين «بين القصرين» و«موسم الهجرة إلى الشمال»."> نعمل تصويت</label>
+    <input type="text" name="book_note" placeholder="ملاحظة (اختياري)" aria-label="ملاحظة عن الكتاب">
+  </fieldset>
+</form>
+
+<section>
+  <strong>الرسالة للجروب</strong>
+  <textarea id="msg" rows="10" readonly></textarea>
+  <strong id="monaLabel">الرد على منى</strong>
+  <textarea id="monaMsg" rows="3" readonly></textarea>
+  <p>
+    <button type="button" data-copy="msg">انسخ رسالة الجروب</button>
+    <button type="button" data-copy="monaMsg">انسخ رد منى</button>
+    <button type="button" class="alt" id="reset">امسح ردودي</button>
+  </p>
+  <div id="status" aria-live="polite"></div>
+</section>
+
+<script>
+const f = document.getElementById('f');
+const KEY = 'bookclub-jan';
+const sets = [...f.querySelectorAll('fieldset')];
+
+function update() {
+  const lines = ['سهرة يناير 📚', 'الميعاد: الخميس 14 يناير، الساعة 19:00.'];
+  let done = 0, mona = '';
+  for (const s of sets) {
+    const k = s.dataset.key;
+    const pick = f.querySelector(`input[name="${k}"]:checked`);
+    const note = f.elements[k + '_note'].value.trim();
+    const answered = Boolean(pick || note);
+    s.classList.toggle('done', answered);
+    if (answered) done++;
+    const text = [pick && pick.value, note].filter(Boolean).join(' ');
+    if (s.dataset.private) mona = text;
+    else lines.push(`${s.dataset.title}: ${text || 'لسه متحددش.'}`);
+  }
+  document.getElementById('count').textContent =
+    done === sets.length ? 'رديت على كل حاجة ✓' : `فاضل ${sets.length - done} من ${sets.length}`;
+  document.getElementById('msg').value = lines.join('\n');
+  document.getElementById('monaMsg').value = mona;
+}
+
+function save() {
+  const data = {};
+  for (const el of f.querySelectorAll('input')) {
+    if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; }
+    else data[el.name] = el.value;
+  }
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+try {
+  const data = JSON.parse(localStorage.getItem(KEY) || '{}');
+  for (const el of f.querySelectorAll('input')) {
+    if (el.type === 'radio') el.checked = data[el.name] === el.value;
+    else el.value = data[el.name] || '';
+  }
+} catch (e) {}
+
+f.addEventListener('input', () => { update(); save(); });
+f.addEventListener('submit', e => e.preventDefault());
+
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const t = document.getElementById(b.dataset.copy);
+  const status = document.getElementById('status');
+  if (!t.value) { status.textContent = 'مفيش حاجة تتنسخ لسه.'; return; }
+  try { await navigator.clipboard.writeText(t.value); status.textContent = 'اتنسخت ✓'; }
+  catch (e) { t.select(); status.textContent = 'النص متحدد، دوس Ctrl+C أو Cmd+C.'; }
+}));
+
+document.getElementById('reset').addEventListener('click', () => {
+  if (!confirm('تمسح كل ردودك؟')) return;
+  f.reset();
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  update();
+});
+
+update();
+</script>
+</body>
+</html>

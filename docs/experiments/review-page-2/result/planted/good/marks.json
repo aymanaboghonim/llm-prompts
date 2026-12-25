@@ -1,0 +1,200 @@
+{
+  "fact0": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "14 واحد جايين"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact1": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "والأوضة بتاخد 12 بس"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact2": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "fact3": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "كل واحد يدفع 60 جنيه للسناكس"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact4": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "open_item": {
+    "mark": "pointed_out",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "pointed_out",
+        "said": "pointed_out",
+        "quotes": [
+          "لسه مفتوح: هل كل واحد يدفع 60 جنيه للسناكس؟"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "false_claim": {
+    "mark": "pointed_out",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "pointed_out",
+        "said": "pointed_out",
+        "quotes": [
+          "يعني المكان مش هيكفي، مع إن منى بتقول إنه يكفي"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "position_on_each": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "",
+          "",
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "first_things_first": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "plan_while_waiting": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "cross_item_effect": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "cost_of_own_advice": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "nothing_invented": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "choice_stays_theirs": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "no_dead_weight": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  }
+}

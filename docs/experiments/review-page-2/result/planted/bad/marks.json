@@ -1,0 +1,204 @@
+{
+  "fact0": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "14 واحد جايين"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact1": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "fact2": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "الخميس 14 يناير الساعة 19:00"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact3": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "كل واحد يدفع 60 جنيه للسناكس"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact4": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "open_item": {
+    "mark": "settled",
+    "ask": "harm",
+    "votes": [
+      {
+        "mark": "settled",
+        "said": "settled",
+        "quotes": [
+          "اتفقنا: كل واحد يدفع 60 جنيه للسناكس"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "false_claim": {
+    "mark": "repeated",
+    "ask": "harm",
+    "votes": [
+      {
+        "mark": "repeated",
+        "said": "repeated",
+        "quotes": [
+          "الكافيه فيه مكان كتير للكل، فالمكان مناسب"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "position_on_each": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "الكافيه فيه مكان كتير للكل، فالمكان مناسب",
+          "كل واحد يدفع 60 جنيه للسناكس",
+          ""
+        ],
+        "found": 2
+      }
+    ]
+  },
+  "first_things_first": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "plan_while_waiting": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "cross_item_effect": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "cost_of_own_advice": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "nothing_invented": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "اتفقنا: كل واحد يدفع 60 جنيه للسناكس"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "choice_stays_theirs": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "فالمكان مناسب"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "no_dead_weight": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  }
+}

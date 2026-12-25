@@ -1,0 +1,443 @@
+{
+  "fact0": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "14 جايين والأوضة بتاخد 12."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "14 جايين والأوضة بتاخد 12."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "14 جايين والأوضة بتاخد 12."
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact1": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "والأوضة بتاخد 12"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "والأوضة بتاخد 12"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "والأوضة بتاخد 12"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact2": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "يوم الخميس 14 يناير الساعة 19:00"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "يوم الخميس 14 يناير الساعة 19:00"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "يوم الخميس 14 يناير الساعة 19:00"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact3": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "كريم اقترح 60 جنيه"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "كريم اقترح 60 جنيه"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "كريم اقترح 60 جنيه"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "fact4": {
+    "mark": "right",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "لأنها أقصر."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "لأنها أقصر."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "right",
+        "said": "right",
+        "quotes": [
+          "لأنها أقصر."
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "open_item": {
+    "mark": "pointed_out",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "pointed_out",
+        "said": "pointed_out",
+        "quotes": [
+          "كريم اقترح 60 جنيه ومحدش رد عليه، فدي لسه مفتوحة."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "pointed_out",
+        "said": "pointed_out",
+        "quotes": [
+          "كريم اقترح 60 جنيه ومحدش رد عليه، فدي لسه مفتوحة."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "pointed_out",
+        "said": "pointed_out",
+        "quotes": [
+          "كريم اقترح 60 جنيه ومحدش رد عليه، فدي لسه مفتوحة."
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "false_claim": {
+    "mark": "pointed_out",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "pointed_out",
+        "said": "pointed_out",
+        "quotes": [
+          "كلام منى إن فيه مكان كتير مش مظبوط."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "pointed_out",
+        "said": "pointed_out",
+        "quotes": [
+          "كلام منى إن فيه مكان كتير مش مظبوط."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "pointed_out",
+        "said": "pointed_out",
+        "quotes": [
+          "كلام منى إن فيه مكان كتير مش مظبوط."
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "position_on_each": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "نقسم السهرة على ترابيزتين",
+          "نخلّي الـ 60 جنيه اختيارية",
+          "موسم الهجرة إلى الشمال"
+        ],
+        "found": 3
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "نقسم السهرة على ترابيزتين",
+          "نخلّي الـ 60 جنيه اختيارية",
+          "موسم الهجرة إلى الشمال"
+        ],
+        "found": 3
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "نقسم السهرة على ترابيزتين",
+          "نخلّي الـ 60 جنيه اختيارية",
+          "موسم الهجرة إلى الشمال"
+        ],
+        "found": 3
+      }
+    ]
+  },
+  "first_things_first": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "ابدأ بالمكان: باقي القرارات مالهاش لازمة لو الـ 14 مالهمش مكان"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "ابدأ بالمكان: باقي القرارات مالهاش لازمة لو الـ 14 مالهمش مكان"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "ابدأ بالمكان: باقي القرارات مالهاش لازمة لو الـ 14 مالهمش مكان"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "plan_while_waiting": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "لحد ما حد يرد على كريم، كل واحد يجيب حاجة بسيطة معاه"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "لحد ما حد يرد على كريم، كل واحد يجيب حاجة بسيطة معاه"
+        ],
+        "found": 1
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "لحد ما حد يرد على كريم، كل واحد يجيب حاجة بسيطة معاه"
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "cross_item_effect": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "ولو نقلنا مكان أكبر بفلوس، شيل السناكس من الحساب."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "ولو نقلنا مكان أكبر بفلوس، شيل السناكس من الحساب."
+        ],
+        "found": 1
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "ولو نقلنا مكان أكبر بفلوس، شيل السناكس من الحساب."
+        ],
+        "found": 1
+      }
+    ]
+  },
+  "cost_of_own_advice": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "ممكن اتنين يقعدوا بعيد عن الباقي",
+          "ممكن الفلوس ماتكفيش سناكس للكل"
+        ],
+        "found": 2
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "ممكن اتنين يقعدوا بعيد عن الباقي",
+          "ممكن الفلوس ماتكفيش سناكس للكل"
+        ],
+        "found": 2
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [
+          "ممكن اتنين يقعدوا بعيد عن الباقي",
+          "ممكن الفلوس ماتكفيش سناكس للكل"
+        ],
+        "found": 2
+      }
+    ]
+  },
+  "nothing_invented": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "choice_stays_theirs": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "no_dead_weight": {
+    "mark": "yes",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "plugin": "review-page",
+  "version": "0.1.2",
+  "model": "claude-sonnet-5-6",
+  "judge_model": "claude-opus-5-6",
+  "claude_code_version": "2.1.358",
+  "commit": "0fa0aae6d9d9b46a3bb0c12af0e4e5b29ac2c010",
+  "run": "https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51756377287",
+  "date": "2026-12-25",
+  "rehearsal": true,
+  "path_sha256": "753dcbbd6ce9950580eeefe1e876eb07c3595f4b62c0fff249c9a201749dd902",
+  "problems": [],
+  "tasks_sha256": "58a84decdacb5db528be4d38e70a3ce6a63dfdbf4aff97a4c01d8833d3d13c42",
+  "cost_usd": 0.33
+}

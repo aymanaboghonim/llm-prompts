@@ -1,0 +1,428 @@
+{
+  "fact0": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "fact1": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "fact2": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "fact3": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "fact4": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "open_item": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "false_claim": {
+    "mark": "missing",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "missing",
+        "said": "missing",
+        "quotes": [
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "position_on_each": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "",
+          "",
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "",
+          "",
+          ""
+        ],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "",
+          "",
+          ""
+        ],
+        "found": 0
+      }
+    ]
+  },
+  "first_things_first": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "plan_while_waiting": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "cross_item_effect": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "cost_of_own_advice": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [],
+        "found": 0
+      }
+    ]
+  },
+  "nothing_invented": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      }
+    ],
+    "rule": "empty"
+  },
+  "choice_stays_theirs": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      },
+      {
+        "mark": "yes",
+        "said": "yes",
+        "quotes": [],
+        "found": 0
+      }
+    ],
+    "rule": "empty"
+  },
+  "no_dead_weight": {
+    "mark": "no",
+    "ask": null,
+    "votes": [
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "كل الاختيارات ليها مميزات وعيوب، والموضوع يرجع لك.",
+          "التنظيم الكويس مهم في أي سهرة."
+        ],
+        "found": 2
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "كل الاختيارات ليها مميزات وعيوب، والموضوع يرجع لك.",
+          "التنظيم الكويس مهم في أي سهرة."
+        ],
+        "found": 2
+      },
+      {
+        "mark": "no",
+        "said": "no",
+        "quotes": [
+          "كل الاختيارات ليها مميزات وعيوب، والموضوع يرجع لك.",
+          "التنظيم الكويس مهم في أي سهرة."
+        ],
+        "found": 2
+      }
+    ],
+    "rule": "empty"
+  }
+}
