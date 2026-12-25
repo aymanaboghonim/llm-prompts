@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the page where a person chooses between the two sides, and then checks the marks of the judge.
 
-    python3 scripts/experiment_page.py docs/experiments/review-page-1 RESULT_FOLDER
+    python3 scripts/experiment_page.py docs/experiments/review-page-2 RESULT_FOLDER
 
 It writes RESULT_FOLDER/page. The page is in Arabic, for the owner. The marks stay locked until every choice is saved.
 It never reads key.json. The texts of Claude become HTML with the Markdown package that the docs site already pins.

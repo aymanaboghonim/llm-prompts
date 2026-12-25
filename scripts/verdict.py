@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The last step of an experiment: open the key, count, and say what the plan says.
 
-    python3 scripts/verdict.py docs/experiments/review-page-1 RESULT_FOLDER ANSWERS_FILE
+    python3 scripts/verdict.py docs/experiments/review-page-2 RESULT_FOLDER ANSWERS_FILE
 
 RESULT_FOLDER is what scripts/experiment.py saved. ANSWERS_FILE has the saved answers of the page that
 scripts/experiment_page.py built, one JSON object with `id` and `data` on each line.

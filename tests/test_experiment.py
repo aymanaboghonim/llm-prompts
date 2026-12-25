@@ -5,6 +5,7 @@ import io
 import json
 import os
 import random
+import re
 import shutil
 import sys
 import tempfile
@@ -228,12 +229,26 @@ class ExperimentTest(unittest.TestCase):
         self.assertIn("real money", self.run_it(ANTHROPIC_API_KEY="x")[1])
 
     def test_the_real_tasks_are_complete(self):
-        tasks = json.loads((ROOT / "docs/experiments/review-page-1/tasks.json").read_text(encoding="utf-8"))
-        self.assertEqual([len(task["facts"]) for task in tasks if not task.get("quick")], [5] * 6)
-        practice = json.loads((ROOT / "docs/experiments/review-page-1/rehearsal.json").read_text(encoding="utf-8"))
-        self.assertFalse({task["id"] for task in practice} & {task["id"] for task in tasks})
-        for task in tasks + practice:
-            self.assertTrue(task.get("quick") or (task["open_item"] and task["false_or_conflicting"]), task["id"])
+        for name in ("review-page-1", "review-page-2"):
+            tasks, practice = self.tasks_of(name, "tasks"), self.tasks_of(name, "rehearsal")
+            self.assertEqual([len(task["facts"]) for task in tasks if not task.get("quick")], [5] * 6)
+            self.assertFalse({task["id"] for task in practice} & {task["id"] for task in tasks})
+            for task in tasks + practice:
+                self.assertTrue(task.get("quick") or (task["open_item"] and task["false_or_conflicting"]), task["id"])
+
+    def test_the_arabic_tasks_say_the_same(self):
+        """Same tasks, same facts, same numbers. Two numbers became words, because Arabic has a form for two."""
+        words = {"cycling-study-submission": ["2"], "flat-move-june": ["2"]}
+        numbers = lambda text: sorted(re.findall(r"\d+", text))
+        for english, arabic in zip(self.tasks_of("review-page-1", "tasks"), self.tasks_of("review-page-2", "tasks"), strict=True):
+            self.assertEqual([english["id"], len(english["facts"]), list(english)], [arabic["id"], len(arabic["facts"]), list(arabic)])
+            self.assertRegex(arabic["request"], "[\u0600-\u06ff]")
+            self.assertEqual(numbers(english["request"]), sorted(numbers(arabic["request"]) + words.get(english["id"], [])), english["id"])
+            for ours, theirs in zip(english["facts"], arabic["facts"]):
+                self.assertEqual(numbers(ours), numbers(theirs), english["id"])
+
+    def tasks_of(self, experiment_name, file):
+        return json.loads((ROOT / "docs/experiments" / experiment_name / f"{file}.json").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
