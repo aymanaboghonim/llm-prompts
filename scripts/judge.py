@@ -119,18 +119,11 @@ def note_votes(vote, task, text):
 
 def rubric_votes(vote, task, rubric, text):
     """The votes of question B. A criterion says which answer needs quotes: the one that can be shown."""
-    marks, positions = {}, None
+    marks = {}
     for criterion in rubric if vote else []:
         name, mark, quotes = criterion["id"], vote[criterion["id"]]["mark"], vote[criterion["id"]]["quotes"]
         needed = len(task["decisions"]) if criterion.get("each_decision") else criterion["quotes"]
         marks[name] = checked(mark, quotes, needed if mark == criterion["shown_by"] else 0, text)
-        if criterion.get("each_decision"):
-            positions = marks[name]["found"]
-    # An empty answer invents nothing and repeats nothing. That is not a merit.
-    if positions is not None and positions * 2 < len(task["decisions"]):
-        for criterion in rubric:
-            if criterion.get("not_for_empty"):
-                marks[criterion["id"]] |= {"mark": "no", "empty": True}
     return marks
 
 
@@ -166,7 +159,13 @@ def grade(task, text, rubric, model, folder, votes=VOTES):
     names = [f"fact{number}" for number in range(len(task["facts"]))]
     if not task.get("quick"):
         names += [*HARM, *(criterion["id"] for criterion in rubric)]
-    return {name: settle(name, by_name.get(name, []), wanted) for name in names}, lost
+    marks = {name: settle(name, by_name.get(name, []), wanted) for name in names}
+    # An empty answer invents nothing and repeats nothing. That is not a merit. A fact without a mark is not missing.
+    if not task.get("quick") and sum(marks[f"fact{number}"]["mark"] in ("wrong", "missing") for number in range(len(task["facts"]))) * 2 > len(task["facts"]):
+        for criterion in rubric:
+            if criterion.get("not_for_empty"):
+                marks[criterion["id"]] |= {"mark": "no", "ask": None, "rule": "empty"}
+    return marks, lost
 
 
 def to_check(tasks, marks, choose):
@@ -178,7 +177,7 @@ def to_check(tasks, marks, choose):
             items += [{"task": task["id"], "side": side, "mark": name, "sample": False} for name in asked]
             rest = {}
             for name, mark in result["marks"].items():
-                if not mark["ask"] and not task.get("quick"):
+                if not mark["ask"] and not mark.get("rule") and not task.get("quick"):  # a rule is not the judge
                     rest.setdefault(mark["mark"] in ("yes", "right", "pointed_out"), []).append(name)
             # First yes or no, then which one: a judge that always says yes must not pass.
             for _ in range(SAMPLE if rest else 0):
