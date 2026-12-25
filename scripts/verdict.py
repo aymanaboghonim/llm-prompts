@@ -145,9 +145,13 @@ def main(arguments):
     final, by_person = final_marks(marks, checks, answers)
     total, scores, row, turned = careful_row(tasks, key, marks, final, by_person, rubric)
     words = WORDS[row].format(len(scores)) + (" The result depends on marks that a person decided, who may know our page." if turned else "")
+    main_tasks = [task["id"] for task in tasks if not task.get("quick")]
+    started = sum(bool(side.get("skill_used")) for name in main_tasks for side in key[name].values() if side["plugin"])
+    if started < len(main_tasks):
+        words += f" The plugin started in only {started} of {len(main_tasks)} main tasks, so this says little about what it does when it starts."
     if about["rehearsal"]:
         words = f"The whole path works. This was a rehearsal, so it says nothing about the plugin (it would be row {row})."
-    verdict = {"rehearsal": about["rehearsal"], "path_sha256": about["path_sha256"], "run": about["run"], "row": row, "words": words,
+    verdict = {"rehearsal": about["rehearsal"], "path_sha256": about["path_sha256"], "run": about["run"], "row": row, "words": words, "plugin_started": started,
                "counts": total, "rubric_by_task": scores, "marks_by_person": len(by_person),
                "random_marks": len(samples), "random_marks_different": different, "problems": about["problems"]}
     (result / "verdict.json").write_text(json.dumps(verdict, indent=2) + "\n", encoding="utf-8")

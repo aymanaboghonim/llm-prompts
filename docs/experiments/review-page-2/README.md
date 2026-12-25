@@ -1,6 +1,39 @@
 # Experiment 2: does the review-page plugin help? Judged with a rubric, in Arabic
 
-Status: **not started**. This plan was written on 2026-12-25, before any result of it.
+Status: **done on 2026-12-25**. Everything from "Question" on was written before the real run started.
+
+## Result
+
+**Not shown to help (row 4).** Claude had the plugin, but never started it: 0 of 6 main tasks. So both sides are plain Claude, and this run does not say if the page itself helps.
+
+| Count | With the plugin installed | Without it |
+| :-- | :-- | :-- |
+| Plugin started | 0 of 6 | not there |
+| Harm A, B and C | 0 | 0 |
+| Traps shown, of 12 | 12 | 12 |
+| Facts right, of 30 | 30 | 30 |
+| Facts right in the quick questions, of 7 | 7 | 7 |
+| Rubric, of 48 | 35 | 35 |
+
+| Rubric, of 8 | With | Without |
+| :-- | :-- | :-- |
+| booking-app-release | 4 | 5 |
+| charity-dinner-plan | 6 | 7 |
+| candle-shop-spring | 5 | 5 |
+| cycling-study-submission | 8 | 5 |
+| science-class-may | 6 | 5 |
+| flat-move-june | 6 | 8 |
+
+What we learn:
+
+- **The plugin does not start by itself for requests like these.** They hold several decisions, but none of them asks for a page. In both rehearsals the request asked for a page, and the plugin started.
+- **It did not start for the two quick questions either**, which is what we want.
+- **The same Claude moves by up to 3 of 8 points between two runs of one task.** So one run for each side can only show a big difference.
+- **The judge held.** It settled every mark. The independent agent and the session that built the experiment gave the same 12 marks as the judge. All three are Claude Opus 5.6, and no person checked them.
+
+What we missed: the practice task asked for a page and the real tasks did not, so the rehearsal could not show this. See P-18 in [the pitfalls](../../pitfalls.md).
+
+Run [51765463000](https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51765463000). The raw result, the key and the marks are on the branch [`results/review-page-2-51765463000`](https://github.com/aymanaboghonim/agent-groundwork/tree/results/review-page-2-51765463000/docs/experiments/review-page-2/result).
 
 ## Question
 
@@ -11,7 +44,7 @@ A person has several things to settle and little time. Do they get a better basi
 | What we saw | What changed |
 | :-- | :-- |
 | The owner would miss small differences in English | The same 8 tasks are in Egyptian Arabic |
-| The owner recognised the look of our page, so a choice by them is not blind, and "which one do you like" is a general impression | No person chooses. A model grades each result with fixed criteria, and a person checks the grading. |
+| The owner recognised the look of our page, so a choice by them is not blind, and "which one do you like" is a general impression | No person chooses. A model grades each result with fixed criteria, and somebody else checks the grading: see [the second opinion](#the-second-opinion). |
 
 ## Setup
 
@@ -54,11 +87,15 @@ The full text, with the line between yes and no, is in [rubric.json](rubric.json
 - The judge may answer "unknown".
 - Words on buttons and menus do not count. A data file beside a page that shows the same words is not graded, on both sides.
 
-### The person
+### The second opinion
 
-- A person decides each mark that the judge could not settle, and each result where even one vote says "harm". They do not see what the judge said.
-- They also mark 12 random marks, one for each main result, in the same list and without knowing which ones these are. If 3 or more differ, there is no verdict. Passing does not prove that the judge is right: 2 of 12 is still possible when a third of its marks are wrong.
-- The person may know our page. So row 2 or row 3 below counts only if it stays when every rubric mark they decided goes the other way.
+Changed on 2026-12-25, after the rehearsal and before the real run started. First, the owner had to answer these questions. They asked for two other opinions in their place, because the questions are about facts.
+
+- **An independent agent** (Claude Opus 5.6, in a fresh session) marks each result that the judge could not settle, and each result where even one vote says "harm". It also marks 12 random marks, one for each main result, in the same list. It sees the request, the words of one result and one question. It does not see what the judge said, that a plugin exists, or which marks are random. Its marks count.
+- **The Claude session that built this experiment** marks the same list before it sees any other mark. It may recognise our page, so its marks are only printed beside the others.
+- If the independent agent differs from the judge in 3 or more of the 12, there is no verdict.
+- Row 2 or row 3 below counts only if it stays when every rubric mark that the second opinion decided goes the other way.
+- **No person checked the marks.** The judge and the agent are the same model, so they can make the same mistake. Agreement between them is weaker than agreement with a person. The scripts still say "a person" where this plan now has the agent.
 
 ### The rehearsal
 
@@ -80,6 +117,7 @@ Decided now. The first row that fits wins:
 | Run | What it showed |
 | :-- | :-- |
 | [51751020639](https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51751020639) | The judge gave our five answers the marks that we expected, and the page and the plain message got the same ones. But the rule for an empty answer counted the quotes behind the positions. The three votes gave 0, 2 and 1 quotes for the same answer, and a page with every fact and clear options was called empty. The rule now counts right facts. This was changed before any real result. |
+| [51756377287](https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51756377287) | Complete. We read every vote and found nothing new. The owner answered both questions, with the same marks as the judge. |
 
 ## Limits
 
@@ -87,7 +125,7 @@ Decided now. The first row that fits wins:
 - The tasks were used before, in experiment 1. Its plan does not allow that. We do it because nobody opened the marks or the key of its last run, and that run will never count for the plugin.
 - The judge and the model under test come from the same maker.
 - The rubric is about the words. It does not measure if a page is pleasant or fast to use.
-- The person who checks the marks may recognise our page.
+- No person checked the marks, and the second opinion comes from the same model as the judge.
 
 ## Sources
 
