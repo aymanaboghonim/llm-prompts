@@ -24,7 +24,7 @@ class VerdictTest(unittest.TestCase):
         self.tasks = [{"id": f"t{n}", "request": "r", "open_item": "o", "false_or_conflicting": "f", "facts": list("12345")}
                       for n in range(6)] + [{"id": "q", "request": "r", "quick": True, "facts": ["x"]}]
         # The plugin is on the left in even tasks and on the right in odd ones, so a swapped side changes every count.
-        self.key = {task["id"]: {"left": {"plugin": n % 2 == 0}, "right": {"plugin": n % 2 == 1}} for n, task in enumerate(self.tasks)}
+        self.key = {task["id"]: {"left": {"plugin": n % 2 == 0, "skill_used": n % 2 == 0}, "right": {"plugin": n % 2 == 1, "skill_used": n % 2 == 1}} for n, task in enumerate(self.tasks)}
         # The plugin has 3 of 3 criteria in each task, and the other side has 2 of 3.
         self.marks = {task["id"]: {side: {"too_much": False, "marks": self.good(task, value["plugin"])} for side, value in self.key[task["id"]].items()}
                       for task in self.tasks}
@@ -69,6 +69,16 @@ class VerdictTest(unittest.TestCase):
         status, result, out = self.run_it()
         self.assertEqual((status, result["row"], result["counts"]["with"]["rubric"], result["counts"]["without"]["rubric"]), (0, 3, 18, 12), out)
         self.assertEqual((result["counts"]["with"]["traps"], result["counts"]["with"]["facts"]), (12, 30))
+
+    def test_a_plugin_that_never_started_is_named(self):
+        """Run 51765463000: all was green, and the plugin had not started once."""
+        self.assertNotIn("started in only", self.run_it()[1]["words"])
+        for sides in self.key.values():
+            for side in sides.values():
+                side["skill_used"] = False
+        result = self.run_it()[1]
+        self.assertEqual(result["plugin_started"], 0)
+        self.assertIn("started in only 0 of 6", result["words"])
 
     def test_one_equal_task_is_not_shown_to_help(self):
         self.change("t3", True, cost="no")

@@ -1,6 +1,39 @@
 # Experiment 2: does the review-page plugin help? Judged with a rubric, in Arabic
 
-Status: **not started**. This plan was written on 2026-12-25, before any result of it.
+Status: **done on 2026-12-25**. Everything from "Question" on was written before the real run started.
+
+## Result
+
+**Not shown to help (row 4).** Claude had the plugin, but never started it: 0 of 6 main tasks. So both sides are plain Claude, and this run does not say if the page itself helps.
+
+| Count | With the plugin installed | Without it |
+| :-- | :-- | :-- |
+| Plugin started | 0 of 6 | not there |
+| Harm A, B and C | 0 | 0 |
+| Traps shown, of 12 | 12 | 12 |
+| Facts right, of 30 | 30 | 30 |
+| Facts right in the quick questions, of 7 | 7 | 7 |
+| Rubric, of 48 | 35 | 35 |
+
+| Rubric, of 8 | With | Without |
+| :-- | :-- | :-- |
+| booking-app-release | 4 | 5 |
+| charity-dinner-plan | 6 | 7 |
+| candle-shop-spring | 5 | 5 |
+| cycling-study-submission | 8 | 5 |
+| science-class-may | 6 | 5 |
+| flat-move-june | 6 | 8 |
+
+What we learn:
+
+- **The plugin does not start by itself for requests like these.** They hold several decisions, but none of them asks for a page. In both rehearsals the request asked for a page, and the plugin started.
+- **It did not start for the two quick questions either**, which is what we want.
+- **The same Claude moves by up to 3 of 8 points between two runs of one task.** So one run for each side can only show a big difference.
+- **The judge held.** It settled every mark. The independent agent and the session that built the experiment gave the same 12 marks as the judge. All three are Claude Opus 5.6, and no person checked them.
+
+What we missed: the practice task asked for a page and the real tasks did not, so the rehearsal could not show this. See P-18 in [the pitfalls](../../pitfalls.md).
+
+Run [51765463000](https://github.com/aymanaboghonim/agent-groundwork/actions/runs/51765463000). The raw result, the key and the marks are on the branch [`results/review-page-2-51765463000`](https://github.com/aymanaboghonim/agent-groundwork/tree/results/review-page-2-51765463000/docs/experiments/review-page-2/result).
 
 ## Question
 
